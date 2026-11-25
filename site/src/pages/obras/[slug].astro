@@ -1,76 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
-import CapaPlaceholder from "../../componentes/CapaPlaceholder.astro";
+import FichaDaObra from "../../componentes/FichaDaObra/FichaDaObra.astro";
+import ListaDeEdicoes from "../../componentes/ListaDeEdicoes/ListaDeEdicoes.astro";
 import { carregarCatalogo } from "../../catalogo";
-import type { Modalidade, Obra } from "../../../../leitor/index.ts";
+import type { Obra } from "../../../../leitor/index.ts";
 
 export function getStaticPaths() {
   return carregarCatalogo().obras.map((obra) => ({ params: { slug: obra.slug }, props: { obra } }));
 }
 
 const { obra } = Astro.props as { obra: Obra };
-
-const nomesDaModalidade: Record<Modalidade, string> = {
-  loja: "Loja",
-  editora: "Editora",
-  gratuito: "Gratuito",
-  acervo: "Acervo",
-};
-
-function formatarData(iso: string): string {
-  const [ano, mes, dia] = iso.split("-");
-  return `${dia}/${mes}/${ano}`;
-}
 ---
 <Base titulo={obra.titulo}>
   <article>
-    <div class="cabecalho">
-      <CapaPlaceholder titulo={obra.titulo} tipo={obra.tipo.nome} />
-      <div>
-        <p class="tipo">{obra.tipo.nome}</p>
-        <h1>{obra.titulo}</h1>
-        {obra.notas && <p>{obra.notas}</p>}
-      </div>
-    </div>
-
+    <FichaDaObra obra={obra} />
     <h2>Edições</h2>
-    <ol class="edicoes">
-      {obra.edicoes.map((edicao) => (
-        <li>
-          <h3>{edicao.ano} · {edicao.idioma}</h3>
-          <h4>Onde encontrar</h4>
-          <ul class="links">
-            {edicao.ondeEncontrar.map((link) => (
-              <li class={link.estado}>
-                <span class="modalidade">{nomesDaModalidade[link.modalidade]}</span>
-                {link.estado === "ok"
-                  ? <a href={link.url} rel="noopener external">{link.url}</a>
-                  : <span class="url-quebrada">{link.url}</span>}
-                <span class="verificacao">
-                  {link.estado === "quebrado" ? "Link quebrado" : "Verificado"} em {formatarData(link.verificadoEm)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
+    <ListaDeEdicoes edicoes={obra.edicoes} />
   </article>
 </Base>
-
-<style>
-  .cabecalho { display: flex; flex-wrap: wrap; gap: var(--espaco-4); align-items: flex-start; }
-  .tipo { color: var(--cor-texto-suave); margin: 0; }
-  h1 { margin-top: var(--espaco-1); }
-  .edicoes { list-style: none; padding: 0; }
-  .edicoes > li { border-top: 1px solid var(--cor-borda); padding: var(--espaco-3) 0; }
-  h3 { margin: 0 0 var(--espaco-2); }
-  h4 { margin: 0 0 var(--espaco-2); font-size: 0.9rem; color: var(--cor-texto-suave); }
-  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-2); }
-  .links li { display: flex; flex-wrap: wrap; gap: var(--espaco-1) var(--espaco-3); align-items: baseline; }
-  .links a, .url-quebrada { overflow-wrap: anywhere; }
-  .modalidade { font-weight: 700; }
-  .verificacao { color: var(--cor-texto-suave); font-size: 0.85rem; }
-  .quebrado .url-quebrada { text-decoration: line-through; color: var(--cor-texto-suave); }
-  .quebrado .verificacao { color: var(--cor-alerta); }
-</style>

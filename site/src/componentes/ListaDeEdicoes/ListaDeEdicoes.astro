@@ -1,0 +1,43 @@
+---
+import type { Edicao, Modalidade } from "../../../../leitor/index.ts";
+import estilos from "./ListaDeEdicoes.module.css";
+
+interface Props {
+  edicoes: Edicao[];
+}
+
+const { edicoes } = Astro.props;
+
+const nomesDaModalidade: Record<Modalidade, string> = {
+  loja: "Loja",
+  editora: "Editora",
+  gratuito: "Gratuito",
+  acervo: "Acervo",
+};
+
+function formatarData(iso: string): string {
+  const [ano, mes, dia] = iso.split("-");
+  return `${dia}/${mes}/${ano}`;
+}
+---
+<ol class={estilos.edicoes}>
+  {edicoes.map((edicao) => (
+    <li class={estilos.edicao}>
+      <h3 class={estilos.cabecalho}>{edicao.ano} · {edicao.idioma}</h3>
+      <h4 class={estilos.subtitulo}>Onde encontrar</h4>
+      <ul class={estilos.links}>
+        {edicao.ondeEncontrar.map((link) => (
+          <li class:list={[estilos.link, link.estado === "quebrado" && estilos.quebrado]}>
+            <span class={estilos.modalidade}>{nomesDaModalidade[link.modalidade]}</span>
+            {link.estado === "ok"
+              ? <a class={estilos.url} href={link.url} rel="noopener external">{link.url}</a>
+              : <span class={estilos.url}>{link.url}</span>}
+            <span class={estilos.verificacao}>
+              {link.estado === "quebrado" ? "Link quebrado" : "Verificado"} em {formatarData(link.verificadoEm)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ol>

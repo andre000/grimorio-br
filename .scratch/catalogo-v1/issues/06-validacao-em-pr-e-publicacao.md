@@ -2,7 +2,7 @@
 
 **What to build:** Quando alguém abre um pull request com dados errados, a validação do Leitor falha e bloqueia o merge, com uma mensagem que diz o arquivo e o campo. Quando um pull request entra na branch principal, o site é gerado e publicado no GitHub Pages sozinho.
 
-**Pré-requisito humano:** o mantenedor precisa criar o repositório público no GitHub, enviar o código e ativar o GitHub Pages. Sem isso, o agente só consegue escrever os workflows, mas não consegue ver eles rodando.
+**Pré-requisito humano:** o mantenedor precisa criar o repositório público no GitHub, enviar o código, ativar o GitHub Pages e apontar um **domínio próprio** para ele. O site usa links que começam em `/`, então ele precisa ficar na raiz de um domínio, não numa subpasta como `usuario.github.io/grimorio-br/`. Sem isso, o agente só consegue escrever os workflows, mas não consegue ver eles rodando.
 
 **Blocked by:** 01 (Primeira Obra no ar)
 
@@ -10,5 +10,5 @@
 
 - [ ] Um workflow roda a validação e os testes em todo pull request.
 - [ ] Um pull request com dado inválido falha, e a mensagem mostra o arquivo e o campo.
-- [ ] Um merge na branch principal gera o site e publica no GitHub Pages.
+- [ ] Um merge na branch principal gera o site e publica no GitHub Pages, no domínio próprio (com o `site` do Astro e o domínio configurados).
 - [ ] O site publicado abre e mostra a página de uma Obra.

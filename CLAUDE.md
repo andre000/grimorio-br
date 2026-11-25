@@ -1,3 +1,9 @@
+## Convenções do código
+
+- Use pnpm, nunca npm. A versão do Node fica fixa em `.npmrc`.
+- Cada componente do site tem uma pasta própria em `site/src/componentes/<Nome>/`, com `<Nome>.astro` e `<Nome>.module.css`. As páginas só montam componentes e não têm `<style>`.
+- O site é publicado na raiz de um domínio próprio, então os links internos começam em `/`.
+
 ## Agent skills
 
 ### Issue tracker
