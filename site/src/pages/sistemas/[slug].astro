@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
-import WorkList from "../../components/WorkList/WorkList.astro";
+import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
+import WorkGrid from "../../components/WorkGrid/WorkGrid.astro";
 import { loadCatalog } from "../../catalog";
 import type { System } from "../../../../reader/index.ts";
 
@@ -10,11 +11,12 @@ export function getStaticPaths() {
 }
 
 const { system } = Astro.props as { system: System };
+const works = loadCatalog().works;
 ---
 <Base title={system.name}>
-  <article>
-    <EntryHeader label="Sistema" name={system.name} notes={system.notes} />
-    <h2>Obras que usam este Sistema</h2>
-    <WorkList works={system.works} />
-  </article>
+  <EntryHeader kind="Sistema" name={system.name} notes={system.notes} />
+  <section class="content">
+    <SectionHeading title="Obras que usam este Sistema" />
+    <WorkGrid works={system.works} catalog={works} />
+  </section>
 </Base>

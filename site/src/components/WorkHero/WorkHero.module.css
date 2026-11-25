@@ -1,0 +1,74 @@
+.band {
+  background: var(--color-paper-deep);
+  padding-block: var(--space-4) var(--space-6);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  grid-template-areas: "crumb" "main";
+}
+
+@media (min-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(12rem, 20rem) 1fr;
+    grid-template-areas: "crumb crumb" "cover main";
+    align-items: start;
+  }
+}
+
+.breadcrumb { grid-area: crumb; color: var(--color-ink-muted); font-size: 0.95rem; }
+
+.cover {
+  grid-area: cover;
+  display: none;
+}
+
+@media (min-width: 52rem) {
+  .cover { display: block; position: sticky; top: var(--space-4); }
+}
+
+.main {
+  grid-area: main;
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chips li {
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.chips a { text-decoration: none; }
+.chips a:hover { text-decoration: underline; }
+
+.chips .chipStrong { background: var(--color-green); color: #fff; }
+
+.title {
+  font-size: clamp(2.4rem, 1.5rem + 4vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.meta { color: var(--color-ink-muted); font-size: 1.05rem; }
+.meta a { color: var(--color-ink); }
+
+.notes { max-width: 65ch; font-size: 1.1rem; }
+
+@media (max-width: 51.99rem) {
+  .notes { order: 1; }
+}

@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-25T21:20:00+00:00",
+  "title": "Design System: Grimório BR",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel Creme",
+        "canonical": "oklch(95.9% 0.014 84.6)",
+        "tonalRamp": [
+          "oklch(15% 0.014 84.6)",
+          "oklch(25% 0.014 84.6)",
+          "oklch(35% 0.014 84.6)",
+          "oklch(45% 0.014 84.6)",
+          "oklch(58% 0.014 84.6)",
+          "oklch(70% 0.014 84.6)",
+          "oklch(82% 0.014 84.6)",
+          "oklch(95% 0.014 84.6)"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Papel Pardo",
+        "canonical": "oklch(91.8% 0.025 83.4)",
+        "tonalRamp": [
+          "oklch(15% 0.025 83.4)",
+          "oklch(25% 0.025 83.4)",
+          "oklch(35% 0.025 83.4)",
+          "oklch(45% 0.025 83.4)",
+          "oklch(58% 0.025 83.4)",
+          "oklch(70% 0.025 83.4)",
+          "oklch(82% 0.025 83.4)",
+          "oklch(95% 0.025 83.4)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(25% 0.000 89.9)",
+          "oklch(35% 0.000 89.9)",
+          "oklch(45% 0.000 89.9)",
+          "oklch(58% 0.000 89.9)",
+          "oklch(70% 0.000 89.9)",
+          "oklch(82% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta Verde",
+        "canonical": "oklch(23.5% 0.019 167.0)",
+        "tonalRamp": [
+          "oklch(15% 0.019 167.0)",
+          "oklch(25% 0.019 167.0)",
+          "oklch(35% 0.019 167.0)",
+          "oklch(45% 0.019 167.0)",
+          "oklch(58% 0.019 167.0)",
+          "oklch(70% 0.019 167.0)",
+          "oklch(82% 0.019 167.0)",
+          "oklch(95% 0.019 167.0)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Tinta Esmaecida",
+        "canonical": "oklch(45.8% 0.019 166.0)",
+        "tonalRamp": [
+          "oklch(15% 0.019 166.0)",
+          "oklch(25% 0.019 166.0)",
+          "oklch(35% 0.019 166.0)",
+          "oklch(45% 0.019 166.0)",
+          "oklch(58% 0.019 166.0)",
+          "oklch(70% 0.019 166.0)",
+          "oklch(82% 0.019 166.0)",
+          "oklch(95% 0.019 166.0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "oklch(85.8% 0.027 82.4)",
+        "tonalRamp": [
+          "oklch(15% 0.027 82.4)",
+          "oklch(25% 0.027 82.4)",
+          "oklch(35% 0.027 82.4)",
+          "oklch(45% 0.027 82.4)",
+          "oklch(58% 0.027 82.4)",
+          "oklch(70% 0.027 82.4)",
+          "oklch(82% 0.027 82.4)",
+          "oklch(95% 0.027 82.4)"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Fio Leve",
+        "canonical": "oklch(90.0% 0.025 83.4)",
+        "tonalRamp": [
+          "oklch(15% 0.025 83.4)",
+          "oklch(25% 0.025 83.4)",
+          "oklch(35% 0.025 83.4)",
+          "oklch(45% 0.025 83.4)",
+          "oklch(58% 0.025 83.4)",
+          "oklch(70% 0.025 83.4)",
+          "oklch(82% 0.025 83.4)",
+          "oklch(95% 0.025 83.4)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Verde-Bandeira",
+        "canonical": "oklch(42.4% 0.081 167.3)",
+        "tonalRamp": [
+          "oklch(15% 0.040 167.3)",
+          "oklch(25% 0.081 167.3)",
+          "oklch(35% 0.081 167.3)",
+          "oklch(45% 0.081 167.3)",
+          "oklch(58% 0.081 167.3)",
+          "oklch(70% 0.081 167.3)",
+          "oklch(82% 0.081 167.3)",
+          "oklch(95% 0.040 167.3)"
+        ]
+      },
+      "green-deep": {
+        "role": "primary",
+        "displayName": "Verde-Floresta",
+        "canonical": "oklch(35.0% 0.064 169.5)",
+        "tonalRamp": [
+          "oklch(15% 0.040 169.5)",
+          "oklch(25% 0.064 169.5)",
+          "oklch(35% 0.064 169.5)",
+          "oklch(45% 0.064 169.5)",
+          "oklch(58% 0.064 169.5)",
+          "oklch(70% 0.064 169.5)",
+          "oklch(82% 0.064 169.5)",
+          "oklch(95% 0.040 169.5)"
+        ]
+      },
+      "green-tint": {
+        "role": "neutral",
+        "displayName": "Verde-Névoa",
+        "canonical": "oklch(92.7% 0.019 162.9)",
+        "tonalRamp": [
+          "oklch(15% 0.019 162.9)",
+          "oklch(25% 0.019 162.9)",
+          "oklch(35% 0.019 162.9)",
+          "oklch(45% 0.019 162.9)",
+          "oklch(58% 0.019 162.9)",
+          "oklch(70% 0.019 162.9)",
+          "oklch(82% 0.019 162.9)",
+          "oklch(95% 0.019 162.9)"
+        ]
+      },
+      "yellow": {
+        "role": "tertiary",
+        "displayName": "Amarelo-Ipê",
+        "canonical": "oklch(81.1% 0.166 85.0)",
+        "tonalRamp": [
+          "oklch(15% 0.040 85.0)",
+          "oklch(25% 0.160 85.0)",
+          "oklch(35% 0.160 85.0)",
+          "oklch(45% 0.160 85.0)",
+          "oklch(58% 0.160 85.0)",
+          "oklch(70% 0.160 85.0)",
+          "oklch(82% 0.160 85.0)",
+          "oklch(95% 0.040 85.0)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Vermelho-Terra",
+        "canonical": "oklch(53.9% 0.151 39.1)",
+        "tonalRamp": [
+          "oklch(15% 0.040 39.1)",
+          "oklch(25% 0.151 39.1)",
+          "oklch(35% 0.151 39.1)",
+          "oklch(45% 0.151 39.1)",
+          "oklch(58% 0.151 39.1)",
+          "oklch(70% 0.151 39.1)",
+          "oklch(82% 0.151 39.1)",
+          "oklch(95% 0.040 39.1)"
+        ]
+      },
+      "red-deep": {
+        "role": "secondary",
+        "displayName": "Terra Queimada",
+        "canonical": "oklch(47.5% 0.132 39.2)",
+        "tonalRamp": [
+          "oklch(15% 0.040 39.2)",
+          "oklch(25% 0.132 39.2)",
+          "oklch(35% 0.132 39.2)",
+          "oklch(45% 0.132 39.2)",
+          "oklch(58% 0.132 39.2)",
+          "oklch(70% 0.132 39.2)",
+          "oklch(82% 0.132 39.2)",
+          "oklch(95% 0.040 39.2)"
+        ]
+      },
+      "red-ink": {
+        "role": "secondary",
+        "displayName": "Tinta Terra",
+        "canonical": "oklch(41.8% 0.114 39.2)",
+        "tonalRamp": [
+          "oklch(15% 0.040 39.2)",
+          "oklch(25% 0.114 39.2)",
+          "oklch(35% 0.114 39.2)",
+          "oklch(45% 0.114 39.2)",
+          "oklch(58% 0.114 39.2)",
+          "oklch(70% 0.114 39.2)",
+          "oklch(82% 0.114 39.2)",
+          "oklch(95% 0.040 39.2)"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Azul-Azulejo",
+        "canonical": "oklch(43.9% 0.141 259.9)",
+        "tonalRamp": [
+          "oklch(15% 0.040 259.9)",
+          "oklch(25% 0.141 259.9)",
+          "oklch(35% 0.141 259.9)",
+          "oklch(45% 0.141 259.9)",
+          "oklch(58% 0.141 259.9)",
+          "oklch(70% 0.141 259.9)",
+          "oklch(82% 0.141 259.9)",
+          "oklch(95% 0.040 259.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de Obra, de entrada e da home; uma vez por página."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de cartão, resultado, h3 e modalidade de link."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido; notas em 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, navegação, metadado forte."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Metadados esmaecidos, contagens, datas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 10px 24px -12px rgb(21 33 28 / 0.28)",
+        "purpose": "Superfícies brancas sobre o papel: Onde encontrar, resultados, campo de busca da home."
+      },
+      {
+        "name": "shadow-cover",
+        "value": "0 18px 32px -16px rgb(21 33 28 / 0.45)",
+        "purpose": "Capas geradas md e lg."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Movimento de objetos: levantar capa (220ms), leque da home (320ms), seta do painel de filtros (200ms)."
+      },
+      {
+        "name": "state-fade",
+        "value": "160ms ease-out",
+        "purpose": "Troca de cor de fundo e borda em botões, linhas de link e atalhos."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-link",
+        "value": "30rem"
+      },
+      {
+        "name": "md",
+        "value": "52rem"
+      },
+      {
+        "name": "lg",
+        "value": "60rem"
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid #f2b705; outline-offset: 2px",
+      "purpose": "Único indicador de foco."
+    },
+    "tilePattern": {
+      "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16A16 16 0 0 1 16 0v16z' fill='%23fff' fill-opacity='.22'/%3E%3Cpath d='M16 32a16 16 0 0 1 16-16v16z' fill='%23f2b705'/%3E%3C/svg%3E\")",
+      "purpose": "Quartos de círculo branco 22% e amarelo num módulo 32; usado em TileBand, capas e marca."
+    },
+    "coverColor": {
+      "algorithm": "FNV-1a 32-bit sobre o slug, módulo 3",
+      "order": [
+        "green",
+        "blue",
+        "red"
+      ],
+      "source": "site/src/cover.ts"
+    }
+  },
+  "components": [
+    {
+      "name": "Busca do hero",
+      "kind": "input",
+      "refersTo": "button-search",
+      "description": "Campo branco com botão Buscar vermelho-terra embutido; foco é o anel amarelo do contêiner.",
+      "html": "<form class=\"ds-search-hero\" role=\"search\"><input class=\"ds-search-input\" type=\"search\" placeholder=\"Título da Obra\" aria-label=\"Buscar\"><button class=\"ds-btn-search\" type=\"button\">Buscar</button></form>",
+      "css": ".ds-search-hero{display:flex;align-items:center;gap:var(--space-2,0.5rem);background:var(--color-surface,#fff);padding:0.4rem 0.4rem 0.4rem 1.25rem;border-radius:var(--radius-md,1rem);box-shadow:var(--shadow-card,0 10px 24px -12px rgb(21 33 28 / 0.28));font-family:var(--font-body,'Manrope',system-ui,sans-serif);max-width:36rem;} .ds-search-hero:focus-within{outline:3px solid var(--color-yellow,#f2b705);outline-offset:2px;} .ds-search-input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.1rem;padding-block:0.6rem;color:var(--color-ink,#15211c);caret-color:var(--color-red,#b4471f);} .ds-search-input::placeholder{color:var(--color-ink-muted,#4e5b55);} .ds-search-input:focus{outline:none;} .ds-btn-search{flex:none;padding:0.85rem 1.5rem;border:0;border-radius:calc(var(--radius-md,1rem) - 0.35rem);background:var(--color-red,#b4471f);color:#fff;font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-weight:800;font-size:1.05rem;cursor:pointer;transition:background-color 160ms ease-out;} .ds-btn-search:hover{background:var(--color-red-deep,#973b19);} .ds-btn-search:focus-visible{outline:3px solid var(--color-yellow,#f2b705);outline-offset:2px;}"
+    },
+    {
+      "name": "Busca do cabeçalho",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Campo branco com borda verde de 2px e ícone de lupa.",
+      "html": "<form class=\"ds-search-header\" role=\"search\"><span class=\"ds-search-icon\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m15.5 15.5 5 5\"/></svg></span><input class=\"ds-search-input\" type=\"search\" placeholder=\"Buscar no acervo\" aria-label=\"Buscar\"></form>",
+      "css": ".ds-icon{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;} .ds-search-header{display:flex;align-items:center;gap:0.5rem;background:var(--color-surface,#fff);padding:0.55rem 1rem;border:2px solid var(--color-green,#0f5c45);border-radius:var(--radius-md,1rem);font-family:var(--font-body,'Manrope',system-ui,sans-serif);max-width:36rem;} .ds-search-header:focus-within{outline:3px solid var(--color-yellow,#f2b705);outline-offset:1px;} .ds-search-icon{display:flex;color:var(--color-green,#0f5c45);} .ds-search-input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--color-ink,#15211c);caret-color:var(--color-red,#b4471f);} .ds-search-input::placeholder{color:var(--color-ink-muted,#4e5b55);} .ds-search-input:focus{outline:none;}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pílulas brancas de metadado; a forte, verde, marca o tipo da entrada.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip ds-chip-strong\">Livro básico</li><li class=\"ds-chip\"><a href=\"#\">Sistema de Exemplo</a></li><li class=\"ds-chip\">1994</li></ul>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:0.5rem;list-style:none;padding:0;margin:0;font-family:var(--font-body,'Manrope',system-ui,sans-serif);} .ds-chip{padding:0.3rem 0.85rem;border-radius:var(--radius-pill,999px);background:var(--color-surface,#fff);color:var(--color-ink,#15211c);font-weight:700;font-size:0.92rem;} .ds-chip a{color:inherit;text-decoration:none;} .ds-chip a:hover{text-decoration:underline;} .ds-chip a:focus-visible{outline:3px solid var(--color-yellow,#f2b705);outline-offset:2px;border-radius:4px;} .ds-chip-strong{background:var(--color-green,#0f5c45);color:#fff;}"
+    },
+    {
+      "name": "Cover Placeholder",
+      "kind": "card",
+      "refersTo": "cover-placeholder",
+      "description": "Capa gerada 3:4 com azulejo no topo, título embaixo e categoria em linha simples; cor por slug.",
+      "html": "<div class=\"ds-covers\"><div class=\"ds-cover\"><div class=\"ds-cover-tiles\"></div><span class=\"ds-cover-title\">Cordel das Marés</span><span class=\"ds-cover-category\">Fanzine</span></div><div class=\"ds-cover\" data-color=\"blue\"><div class=\"ds-cover-tiles\"></div><span class=\"ds-cover-title\">Obra de Exemplo</span><span class=\"ds-cover-category\">Livro básico</span></div><div class=\"ds-cover\" data-color=\"red\"><div class=\"ds-cover-tiles\"></div><span class=\"ds-cover-title\">Sertão das Lanternas</span><span class=\"ds-cover-category\">Aventura</span></div></div>",
+      "css": ".ds-covers{display:flex;gap:1.5rem;} .ds-cover{--cover-color:var(--color-green,#0f5c45);width:11rem;container-type:inline-size;display:flex;flex-direction:column;aspect-ratio:3/4;overflow:hidden;border-radius:var(--radius-md,1rem);background:var(--cover-color);color:#fff;box-shadow:var(--shadow-cover,0 18px 32px -16px rgb(21 33 28 / 0.45));transition:transform 220ms cubic-bezier(0.16,1,0.3,1);} .ds-cover:hover{transform:translateY(-4px) rotate(-1deg);} .ds-cover[data-color=blue]{--cover-color:var(--color-blue,#1d4e9e);} .ds-cover[data-color=red]{--cover-color:var(--color-red,#b4471f);} .ds-cover-tiles{flex:0 0 30%;background-color:var(--cover-color);background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16A16 16 0 0 1 16 0v16z' fill='%23fff' fill-opacity='.22'/%3E%3Cpath d='M16 32a16 16 0 0 1 16-16v16z' fill='%23f2b705'/%3E%3C/svg%3E\");background-size:22% auto;} .ds-cover-title{margin:auto 7cqi 2.5cqi;font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-weight:800;font-size:12.5cqi;line-height:1.02;letter-spacing:-0.02em;} .ds-cover-category{margin:0 7cqi 8cqi;font-family:var(--font-body,'Manrope',system-ui,sans-serif);font-weight:600;font-size:max(0.55rem,6.5cqi);opacity:0.85;}"
+    },
+    {
+      "name": "Linhas de Onde encontrar",
+      "kind": "custom",
+      "refersTo": "link-row",
+      "description": "Linha padrão com borda de fio, linha editora preenchida em vermelho-terra, linha quebrada tracejada e sem link.",
+      "html": "<ul class=\"ds-links\"><li><a class=\"ds-link ds-link-editora\" href=\"#\"><span class=\"ds-access\">Site da editora</span><span class=\"ds-domain\">editora.com.br <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 16 17 7\"/><path d=\"M9 7h8v8\"/></svg></span><span class=\"ds-checked\">verificado em 02/11/2026</span></a></li><li><a class=\"ds-link\" href=\"#\"><span class=\"ds-access\">Loja</span><span class=\"ds-domain\">loja.com.br <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 16 17 7\"/><path d=\"M9 7h8v8\"/></svg></span><span class=\"ds-checked\">verificado em 02/11/2026</span></a></li><li><div class=\"ds-link ds-link-broken\"><span class=\"ds-access\">Acervo</span><span class=\"ds-domain\"><s>acervo.org</s></span><span class=\"ds-checked\">link quebrado desde 14/10/2026</span></div></li></ul>",
+      "css": ".ds-icon{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;} .ds-links{display:grid;gap:0.5rem;list-style:none;padding:0;margin:0;max-width:36rem;font-family:var(--font-body,'Manrope',system-ui,sans-serif);color:var(--color-ink,#15211c);} .ds-link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0.15rem 1rem;padding:0.85rem 1.15rem;border:2px solid var(--color-line,#d9cfbd);border-radius:var(--radius-md,1rem);color:inherit;text-decoration:none;transition:border-color 160ms ease-out,background-color 160ms ease-out;} a.ds-link:hover{border-color:var(--color-green,#0f5c45);} a.ds-link:focus-visible{outline:3px solid var(--color-yellow,#f2b705);outline-offset:2px;} .ds-access{font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-weight:800;font-size:1.1rem;letter-spacing:-0.01em;} .ds-domain{display:inline-flex;align-items:center;gap:0.35rem;justify-self:end;font-size:0.95rem;} .ds-checked{grid-column:1/-1;color:var(--color-ink-muted,#4e5b55);font-size:0.82rem;} .ds-link-editora{border-color:var(--color-red,#b4471f);background:var(--color-red,#b4471f);color:#fff;} .ds-link-editora .ds-checked{color:#f7ddd2;} a.ds-link-editora:hover{border-color:var(--color-red-deep,#973b19);background:var(--color-red-deep,#973b19);} .ds-link-broken{border-style:dashed;color:var(--color-ink-muted,#4e5b55);} .ds-link-broken .ds-checked{color:var(--color-red-ink,#7e3115);font-weight:700;}"
+    },
+    {
+      "name": "Navegação do cabeçalho",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Marca de azulejo e links em Manrope 700 com sublinhado vermelho-terra no hover.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><svg class=\"ds-mark\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect width=\"32\" height=\"32\" rx=\"6\" fill=\"#1d4e9e\"/><path d=\"M0 6a6 6 0 0 1 6-6h10v16H0z\" fill=\"#0f5c45\"/><path d=\"M16 32V16h16v10a6 6 0 0 1-6 6z\" fill=\"#0f5c45\"/><path d=\"M0 16A16 16 0 0 1 16 0v16z\" fill=\"#f2b705\"/><path d=\"M16 32a16 16 0 0 1 16-16v16z\" fill=\"#f2b705\"/><path d=\"M16 16A16 16 0 0 1 32 0v16z\" fill=\"#fff\" fill-opacity=\".25\"/></svg>Grimório BR</a><nav class=\"ds-nav\"><a href=\"#\">Catálogo</a></nav></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:2rem;padding:1rem 1.5rem;background:var(--color-paper,#f6f1e7);border-bottom:1px solid var(--color-line,#d9cfbd);color:var(--color-ink,#15211c);font-family:var(--font-body,'Manrope',system-ui,sans-serif);} .ds-brand{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-weight:800;font-size:1.35rem;letter-spacing:-0.02em;color:inherit;text-decoration:none;} .ds-mark{width:2.25rem;height:2.25rem;flex:none;} .ds-nav{display:flex;gap:1.5rem;margin-left:auto;font-weight:700;} .ds-nav a{color:inherit;text-decoration:none;text-underline-offset:0.18em;} .ds-nav a:hover{text-decoration:underline;text-decoration-color:var(--color-red,#b4471f);} .ds-header a:focus-visible{outline:3px solid var(--color-yellow,#f2b705);outline-offset:2px;border-radius:4px;}"
+    },
+    {
+      "name": "Faixa de azulejo",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Faixa de 1.5rem com o azulejo sobre campo verde, acima do rodapé.",
+      "html": "<div class=\"ds-tileband\" aria-hidden=\"true\"></div><footer class=\"ds-footer\"><p class=\"ds-footer-name\">Grimório BR</p><p class=\"ds-footer-legal\">Só apontamos links.</p></footer>",
+      "css": ".ds-tileband{height:1.5rem;background-color:var(--color-green,#0f5c45);background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16A16 16 0 0 1 16 0v16z' fill='%23fff' fill-opacity='.22'/%3E%3Cpath d='M16 32a16 16 0 0 1 16-16v16z' fill='%23f2b705'/%3E%3C/svg%3E\");background-size:1.5rem 1.5rem;} .ds-footer{background:var(--color-green-deep,#0b4535);color:#fff;padding:2rem 1.5rem 3rem;font-family:var(--font-body,'Manrope',system-ui,sans-serif);} .ds-footer p{margin:0;} .ds-footer-name{font-family:var(--font-display,'Bricolage Grotesque',system-ui,sans-serif);font-weight:800;font-size:1.35rem;} .ds-footer-legal{color:#cfe2d9;font-size:0.95rem;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Azulejo do Acervo",
+    "overview": "**Creative North Star: \"O Azulejo do Acervo\"**\n\nO Grimório BR é um catálogo que se organiza como um painel de azulejos modernista brasileiro: quartos de círculo amarelos e brancos sobre campo verde-bandeira, repetidos em faixas, nas capas geradas e na marca. O padrão não é ornamento solto; é a assinatura que diz \"acervo brasileiro\" antes de qualquer palavra, e que permite um catálogo inteiro sem nenhuma capa real.\n\nO mundo é papel creme claro, tinta verde-escura e três cores de campo saturadas (verde, azul, vermelho-terra). Os títulos são Bricolage Grotesque pesada e apertada; o texto corrido é Manrope. Os cantos são generosamente arredondados e as sombras são suaves, deslocadas para baixo, nunca duras. A densidade é de consulta: grades de capas, fichas técnicas e listas de links, com uma única área de persuasão (o painel verde da home).\n\nRecusas confirmadas no próprio mundo: não há modo escuro (o \"grimório místico\" escuro é a anti-referência), não há vitrine de loja com capas reais e preço, e não há eyebrow em caixa alta acima de títulos.",
+    "keyCharacteristics": [
+      "Papel creme claro como único fundo; sem modo escuro, por decisão.",
+      "Azulejo de quartos de círculo (amarelo + branco translúcido sobre a cor de campo) como assinatura recorrente.",
+      "Capas sempre geradas, com cor determinística por slug.",
+      "Bricolage Grotesque 800 com tracking negativo nos títulos; Manrope no resto.",
+      "Cantos de 0.5rem a 1.75rem e pílulas; sombras suaves e deslocadas."
+    ],
+    "rules": [
+      {
+        "name": "The Yellow Under Glass Rule",
+        "body": "O amarelo (yellow) existe só no azulejo, na marca, no anel de foco e na seleção. Nunca em botão, nunca em realce de busca, nunca em texto. A raridade é o que faz o foco ser visível.",
+        "section": "colors"
+      },
+      {
+        "name": "The Deterministic Cover Rule",
+        "body": "A cor de cada capa vem do slug da Obra por FNV-1a módulo 3 sobre [green, blue, red]; a mesma Obra tem a mesma cor em todo lugar e em todo build. Nunca escolha a cor de capa à mão.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Only Rule",
+        "body": "Este mundo é claro. Não existe tema escuro, nem `prefers-color-scheme: dark`; não adicione um.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Category Rule",
+        "body": "A categoria aparece sob o título da capa como uma linha simples em Manrope 600, com opacidade 0.85, em caixa normal. Nunca como eyebrow em caixa alta acima do título, nem em lugar nenhum do site.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Year Rule",
+        "body": "Anos, contagens e datas usam `tabular-nums` quando aparecem em coluna (lista de edições, contagem de filtros).",
+        "section": "typography"
+      },
+      {
+        "name": "The Assembly Rule",
+        "body": "Páginas só montam componentes. Nenhuma página nem layout carrega `<style>`; todo estilo vive em `<Name>.module.css` ao lado de `<Name>.astro`, consumindo tokens de `tokens.css`.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tinted Shadow Rule",
+        "body": "Sombras são sempre da tinta verde (rgb 21 33 28), borradas e com spread negativo. Nunca preto puro, nunca sombra dura sem desfoque.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar o anel amarelo de 3px como o único indicador de foco, em todo elemento interativo.",
+      "Do gerar toda capa com o Cover Placeholder e a cor de `coverColorFor(slug)`; capas reais não existem neste mundo (ADR 0002).",
+      "Do manter \"Onde encontrar\" como o bloco mais alto da Obra no celular.",
+      "Do usar a linha preenchida vermelho-terra só para links de modalidade \"editora\".",
+      "Do marcar links quebrados com borda tracejada, domínio riscado e sem âncora.",
+      "Do criar todo estilo novo num `<Name>.module.css` de componente, consumindo os tokens de `tokens.css`."
+    ],
+    "donts": [
+      "Don't adicionar modo escuro nem fundo escuro de página.",
+      "Don't usar amarelo em botões, textos ou no realce de termos da busca; o realce é verde-névoa.",
+      "Don't usar azul como cor de link ou de interface; ele é cor de capa e de marca.",
+      "Don't colocar eyebrow ou kicker em caixa alta acima de títulos; a categoria é uma linha simples sob o título da capa.",
+      "Don't escrever `<style>` em páginas ou layouts.",
+      "Don't usar sombra dura, preta ou sem desfoque.",
+      "Don't escolher manualmente a cor de uma capa nem usar imagem de capa real."
+    ]
+  }
+}

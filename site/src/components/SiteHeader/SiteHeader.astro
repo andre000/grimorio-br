@@ -1,0 +1,24 @@
+---
+import { project } from "../../config";
+import LogoMark from "../LogoMark/LogoMark.astro";
+import SearchForm from "../SearchForm/SearchForm.astro";
+import styles from "./SiteHeader.module.css";
+
+interface Props {
+  showSearch: boolean;
+}
+
+const { showSearch } = Astro.props;
+---
+<header class={styles.header}>
+  <div class:list={["content", styles.row]}>
+    <a class={styles.brand} href="/">
+      <LogoMark />
+      <span>{project.name}</span>
+    </a>
+    {showSearch && <div class={styles.search}><SearchForm variant="header" /></div>}
+    <nav class={styles.nav} aria-label="Principal">
+      <a href="/busca/">Catálogo</a>
+    </nav>
+  </div>
+</header>

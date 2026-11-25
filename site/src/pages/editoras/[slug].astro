@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
+import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
 import EditionSummaryList from "../../components/EditionSummaryList/EditionSummaryList.astro";
 import { loadCatalog } from "../../catalog";
 import type { Publisher } from "../../../../reader/index.ts";
@@ -12,9 +13,9 @@ export function getStaticPaths() {
 const { publisher } = Astro.props as { publisher: Publisher };
 ---
 <Base title={publisher.name}>
-  <article>
-    <EntryHeader label="Editora" name={publisher.name} notes={publisher.notes} />
-    <h2>Edições publicadas</h2>
+  <EntryHeader kind="Editora" name={publisher.name} notes={publisher.notes} />
+  <section class="content">
+    <SectionHeading title="Edições publicadas" />
     <EditionSummaryList editions={publisher.editions} />
-  </article>
+  </section>
 </Base>

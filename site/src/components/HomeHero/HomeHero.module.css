@@ -1,0 +1,89 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: center;
+  margin-top: var(--space-5);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-green);
+  color: #fff;
+  overflow: hidden;
+}
+
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  max-width: 40rem;
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.3rem);
+  color: #e3f0ea;
+  max-width: 34rem;
+}
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.shortcuts a {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid rgb(255 255 255 / 0.55);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+.shortcuts a:hover { background: #fff; color: var(--color-green); }
+
+.fan {
+  position: relative;
+  translate: 14% 0;
+  min-height: 21rem;
+  display: grid;
+  place-items: center;
+}
+
+.fanItem {
+  grid-area: 1 / 1;
+  width: min(14.5rem, 50%);
+  z-index: var(--depth);
+  transform: translateX(calc(var(--offset) * 64%)) translateY(calc(var(--depth-gap) * 6%))
+    rotate(calc(var(--offset) * 8deg));
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fan:hover .fanItem {
+  transform: translateX(calc(var(--offset) * 66%)) translateY(calc(var(--depth-gap) * 6%))
+    rotate(calc(var(--offset) * 11deg));
+}
+
+@media (max-width: 59.99rem) {
+  .fan { min-height: 15rem; translate: none; }
+  .fanItem { width: min(10.5rem, 44%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fanItem { transition: none; }
+}

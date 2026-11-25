@@ -1,0 +1,6 @@
+.band {
+  height: 1.5rem;
+  background-color: var(--color-green);
+  background-image: var(--tile-green);
+  background-size: 1.5rem 1.5rem;
+}

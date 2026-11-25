@@ -1,0 +1,14 @@
+---
+import styles from "./SectionHeading.module.css";
+
+interface Props {
+  title: string;
+  link?: { href: string; label: string };
+}
+
+const { title, link } = Astro.props;
+---
+<div class={styles.row}>
+  <h2>{title}</h2>
+  {link && <a class={styles.link} href={link.href}>{link.label}</a>}
+</div>

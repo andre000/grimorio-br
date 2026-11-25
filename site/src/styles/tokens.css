@@ -1,26 +1,41 @@
 :root {
-  --color-background: #ffffff;
-  --color-text: #1a1a1a;
-  --color-text-muted: #555555;
-  --color-border: #d0d0d0;
-  --color-accent: #1a1a1a;
-  --color-alert: #a3261b;
-  --font-body: system-ui, sans-serif;
-  --font-heading: system-ui, sans-serif;
+  --color-paper: #f6f1e7;
+  --color-paper-deep: #ece3d2;
+  --color-surface: #ffffff;
+  --color-ink: #15211c;
+  --color-ink-muted: #4e5b55;
+  --color-line: #d9cfbd;
+  --color-line-soft: #e6ddcc;
+  --color-green: #0f5c45;
+  --color-green-deep: #0b4535;
+  --color-green-tint: #dcebe3;
+  --color-yellow: #f2b705;
+  --color-red: #b4471f;
+  --color-red-deep: #973b19;
+  --color-red-ink: #7e3115;
+  --color-blue: #1d4e9e;
+
+  --font-body: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Manrope Variable", system-ui, sans-serif;
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
-  --space-4: 2rem;
-  --content-width: 48rem;
-}
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4.5rem;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #141414;
-    --color-text: #ececec;
-    --color-text-muted: #a8a8a8;
-    --color-border: #3a3a3a;
-    --color-accent: #ececec;
-    --color-alert: #ff8a7d;
-  }
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 24px -12px rgb(21 33 28 / 0.28);
+  --shadow-cover: 0 18px 32px -16px rgb(21 33 28 / 0.45);
+
+  --content-width: 76rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  --tile-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 16A16 16 0 0 1 16 0v16z' fill='%23fff' fill-opacity='.22'/%3E%3Cpath d='M16 32a16 16 0 0 1 16-16v16z' fill='%23f2b705'/%3E%3C/svg%3E");
 }

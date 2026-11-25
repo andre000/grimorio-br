@@ -1,0 +1,43 @@
+---
+import type { Work } from "../../../../reader/index.ts";
+import CoverPlaceholder from "../CoverPlaceholder/CoverPlaceholder.astro";
+import SearchForm from "../SearchForm/SearchForm.astro";
+import styles from "./HomeHero.module.css";
+
+interface Props {
+  featured: Work[];
+  categories: string[];
+}
+
+const { featured, categories } = Astro.props;
+
+function fanOrder(works: Work[]): { work: Work; offset: number }[] {
+  const offsets = works.length === 1 ? [0] : works.length === 2 ? [-0.5, 0.5] : [0, -1, 1];
+  return works.map((work, index) => ({ work, offset: offsets[index] ?? 0 }));
+}
+---
+<section class:list={["content", styles.hero]}>
+  <div class={styles.text}>
+    <h1 class={styles.title}>Descubra o RPG feito no Brasil.</h1>
+    <p class={styles.lead}>
+      Livros, suplementos e aventuras nacionais e edições em português, com a indicação de onde encontrar cada um.
+    </p>
+    <SearchForm variant="hero" />
+    {categories.length > 0 && (
+      <ul class={styles.shortcuts} aria-label="Atalhos por Tipo">
+        {categories.map((category) => (
+          <li><a href={`/busca/?${new URLSearchParams({ Tipo: category })}`}>{category}</a></li>
+        ))}
+      </ul>
+    )}
+  </div>
+  {featured.length > 0 && (
+    <div class={styles.fan} aria-hidden="true">
+      {fanOrder(featured).map(({ work, offset }) => (
+        <div class={styles.fanItem} style={`--offset: ${offset}; --depth: ${10 - Math.abs(offset)}; --depth-gap: ${Math.abs(offset)}`}>
+          <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} size="lg" />
+        </div>
+      ))}
+    </div>
+  )}
+</section>

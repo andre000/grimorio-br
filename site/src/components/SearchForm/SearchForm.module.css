@@ -1,34 +1,55 @@
 .form {
-  margin: var(--space-4) 0;
-}
-
-.label {
-  display: block;
-  font-weight: 700;
-  margin-bottom: var(--space-2);
-}
-
-.row {
   display: flex;
+  align-items: center;
   gap: var(--space-2);
+  background: var(--color-surface);
 }
 
 .input {
   flex: 1;
   min-width: 0;
-  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
   font: inherit;
-  color: var(--color-text);
-  background: var(--color-background);
-  border: 2px solid var(--color-accent);
+  color: var(--color-ink);
+  caret-color: var(--color-red);
 }
 
-.button {
-  padding: var(--space-2) var(--space-3);
-  font: inherit;
-  font-weight: 700;
-  color: var(--color-background);
-  background: var(--color-accent);
-  border: 2px solid var(--color-accent);
-  cursor: pointer;
+.input::placeholder { color: var(--color-ink-muted); }
+.input:focus { outline: none; }
+
+.hero {
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
+
+.hero:focus-within { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+.hero .input { font-size: 1.1rem; padding-block: 0.6rem; }
+
+.button {
+  flex: none;
+  padding: 0.85rem 1.5rem;
+  border: 0;
+  border-radius: calc(var(--radius-md) - 0.35rem);
+  background: var(--color-red);
+  color: #fff;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 160ms ease-out;
+}
+
+.button:hover { background: var(--color-red-deep); }
+
+.header {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius-md);
+}
+
+.header:focus-within { outline: 3px solid var(--color-yellow); outline-offset: 1px; }
+
+.icon { display: flex; color: var(--color-green); }

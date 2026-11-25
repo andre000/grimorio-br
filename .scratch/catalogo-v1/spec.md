@@ -114,7 +114,7 @@ Um site estático, aberto e sem fins lucrativos, que cataloga Obras de RPG brasi
 
 ### Visual
 
-- A direção visual é a **B, "Aceno claro"**: linguagem de xerox e fanzine no cabeçalho, nos destaques e nos detalhes, com a área dos dados limpa e legível.
+- A direção visual é o **conjunto 2** do protótipo: papel creme, verde, amarelo, vermelho-terra e azul, com padrão geométrico de azulejo nas capas e nas faixas, e a área dos dados limpa e legível.
 - As cores, as fontes e os espaçamentos ficam em tokens CSS centralizados.
 - O nome do projeto fica numa configuração única, porque é provisório.
 - Nenhum elemento de "baixar" ou "download".
@@ -158,4 +158,4 @@ Um site estático, aberto e sem fins lucrativos, que cataloga Obras de RPG brasi
 
 - O tempo disponível é de 6 a 10 horas por semana. A ordem natural de trabalho é: Leitor do catálogo, páginas, busca, verificador de links, e por último a identidade visual B.
 - Os termos seguem o `GLOSSARY.md`. As decisões de arquitetura estão nos ADRs 0001 a 0003.
-- A referência visual da direção B está no protótipo das 3 direções, que fica na raiz do repositório.
+- A referência visual é o conjunto 2 do protótipo `Catálogo RPG BR — 3 direções.html`, na raiz do repositório (decisão de 2026-11-25, no lugar da direção B xerox).

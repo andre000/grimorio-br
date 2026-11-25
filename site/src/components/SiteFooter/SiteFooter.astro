@@ -1,0 +1,13 @@
+---
+import { project } from "../../config";
+import TileBand from "../TileBand/TileBand.astro";
+import styles from "./SiteFooter.module.css";
+---
+<footer class={styles.footer}>
+  <TileBand />
+  <div class:list={["content", styles.body]}>
+    <p class={styles.name}>{project.name}</p>
+    <p>Um acervo aberto e sem fins lucrativos do RPG feito no Brasil e publicado em português. Mantido por voluntários.</p>
+    <p class={styles.legal}>Só apontamos links: não hospedamos nem vendemos arquivos. Dados sob CC BY 4.0, código sob MIT.</p>
+  </div>
+</footer>

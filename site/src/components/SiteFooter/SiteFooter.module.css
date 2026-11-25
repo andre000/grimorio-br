@@ -1,0 +1,21 @@
+.footer {
+  margin-top: var(--space-7);
+  background: var(--color-green-deep);
+  color: #fff;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5) var(--space-6);
+  max-width: 44rem;
+  margin-left: max(var(--gutter), (100% - var(--content-width)) / 2);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+
+.legal { color: #cfe2d9; font-size: 0.95rem; }

@@ -1,0 +1,105 @@
+.card {
+  margin-top: var(--space-2);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.heading { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+
+.note {
+  margin-top: var(--space-1);
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
+.editions {
+  display: grid;
+  gap: var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 0;
+}
+
+.edition + .edition {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.editionHeading {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.editionMeta {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--color-ink-muted);
+}
+
+.editionMeta a { color: var(--color-ink); }
+
+.links {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.15rem var(--space-3);
+  padding: 0.85rem 1.15rem;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out;
+}
+
+a.link:hover { border-color: var(--color-green); }
+
+.access {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: end;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.checked {
+  grid-column: 1 / -1;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+}
+
+.linkPrimary {
+  border-color: var(--color-red);
+  background: var(--color-red);
+  color: #fff;
+}
+
+.linkPrimary .checked { color: #f7ddd2; }
+a.linkPrimary:hover { border-color: var(--color-red-deep); background: var(--color-red-deep); }
+
+.linkBroken {
+  border-style: dashed;
+  color: var(--color-ink-muted);
+}
+
+.linkBroken .checked { color: var(--color-red-ink); font-weight: 700; }
+
+@media (max-width: 30rem) {
+  .link { grid-template-columns: 1fr; }
+  .domain { justify-self: start; }
+}

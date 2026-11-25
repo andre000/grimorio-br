@@ -1,0 +1,46 @@
+---
+import type { Work } from "../../../../reader/index.ts";
+import PersonLinks from "../PersonLinks/PersonLinks.astro";
+import styles from "./FactSheet.module.css";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const publishers = [...new Map(work.editions.map((edition) => [edition.publisher.slug, edition.publisher])).values()];
+const languages = [...new Set(work.editions.map((edition) => edition.language))];
+---
+<section class="content" aria-labelledby="ficha-tecnica" data-pagefind-ignore>
+  <h2 class={styles.heading} id="ficha-tecnica">Ficha técnica</h2>
+  <dl class={styles.sheet}>
+    <div class={styles.fact}>
+      <dt>Sistema</dt>
+      <dd><a href={`/sistemas/${work.system.slug}/`}>{work.system.name}</a></dd>
+    </div>
+    <div class={styles.fact}>
+      <dt>Tipo</dt>
+      <dd>{work.category.name}</dd>
+    </div>
+    <div class={styles.fact}>
+      <dt>Autoria</dt>
+      <dd><PersonLinks people={work.authors} /></dd>
+    </div>
+    <div class={styles.fact}>
+      <dt>País de origem</dt>
+      <dd>{work.originCountry}{work.isForeignWork && " · Obra estrangeira"}</dd>
+    </div>
+    <div class={styles.fact}>
+      <dt>{publishers.length === 1 ? "Editora" : "Editoras"}</dt>
+      <dd>
+        {publishers.map((publisher, index) => (
+          <>{index > 0 && ", "}<a href={`/editoras/${publisher.slug}/`}>{publisher.name}</a></>
+        ))}
+      </dd>
+    </div>
+    <div class={styles.fact}>
+      <dt>Edições</dt>
+      <dd>{work.editions.length} · {languages.join(", ")}</dd>
+    </div>
+  </dl>
+</section>

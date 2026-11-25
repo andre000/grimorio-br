@@ -1,14 +1,16 @@
 ---
 import styles from "./SearchResults.module.css";
 ---
-<div class={styles.search} data-search>
+<div class:list={["content", styles.search]} data-search>
+  <h1 class={styles.pageTitle}>Catálogo</h1>
   <form class={styles.form} role="search" data-search-form>
-    <label class={styles.label} for="search-input">Buscar no catálogo</label>
+    <label class={styles.label} for="search-input">Buscar por título</label>
     <input class={styles.input} id="search-input" type="search" placeholder="Título da Obra" autocomplete="off" />
   </form>
   <div class={styles.layout}>
     <details class={styles.filterPanel} data-search-filter-panel>
       <summary class={styles.filterSummary}>Filtros</summary>
+      <button class={styles.clear} type="button" data-search-clear hidden>Limpar filtros</button>
       <div class={styles.filters} data-search-filters></div>
     </details>
     <div>
@@ -23,25 +25,43 @@ import styles from "./SearchResults.module.css";
     </fieldset>
   </template>
   <template data-filter-option-template>
-    <label class={styles.option}><input type="checkbox" /> <span></span></label>
+    <label class={styles.option}>
+      <input type="checkbox" />
+      <span class={styles.optionLabel} data-option-label></span>
+      <span class={styles.optionCount} data-option-count></span>
+    </label>
   </template>
   <template data-result-template>
     <li class={styles.result}>
-      <a class={styles.title}></a>
-      <p class={styles.excerpt}></p>
+      <div class={styles.cover} aria-hidden="true" data-result-cover>
+        <span class={styles.coverTiles}></span>
+        <span class={styles.coverTitle} data-result-cover-title></span>
+      </div>
+      <div class={styles.resultText}>
+        <a class={styles.title}></a>
+        <p class={styles.resultMeta}></p>
+        <p class={styles.excerpt}></p>
+      </div>
     </li>
   </template>
 </div>
 
 <script>
   type FilterSelection = Record<string, { any: string[] }>;
-  type ResultData = { url: string; meta: { title?: string }; excerpt: string };
+  type ResultData = {
+    url: string;
+    meta: { title?: string; category?: string; system?: string; cover?: string };
+    excerpt: string;
+  };
   type Pagefind = {
     filters: () => Promise<Record<string, Record<string, number>>>;
     search: (
       term: string | null,
       options: { filters: FilterSelection },
-    ) => Promise<{ results: { data: () => Promise<ResultData> }[] } | null>;
+    ) => Promise<{
+      results: { data: () => Promise<ResultData> }[];
+      filters: Record<string, Record<string, number>>;
+    } | null>;
   };
 
   const filterOrder = ["Tipo", "Sistema", "Editora", "Década", "Origem"];
@@ -53,10 +73,22 @@ import styles from "./SearchResults.module.css";
   }
 
   function resultCountMessage(count: number, term: string): string {
-    const suffix = term ? ` para "${term}"` : "";
+    const suffix = term ? ` para “${term}”` : "";
     if (count === 0) return `Nenhuma Obra encontrada${suffix}.`;
     if (count === 1) return `1 Obra encontrada${suffix}.`;
     return `${count} Obras encontradas${suffix}.`;
+  }
+
+  function dropLeadingText(element: HTMLElement, prefix: string) {
+    if (!element.textContent?.startsWith(prefix)) return;
+    let remaining = prefix.length;
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    while (remaining > 0 && walker.nextNode()) {
+      const node = walker.currentNode as Text;
+      const cut = Math.min(remaining, node.data.length);
+      node.data = node.data.slice(cut);
+      remaining -= cut;
+    }
   }
 
   async function start(root: HTMLElement) {
@@ -67,7 +99,11 @@ import styles from "./SearchResults.module.css";
     const resultsList = root.querySelector<HTMLElement>("[data-search-results]")!;
     const selected = new Map<string, Set<string>>();
 
-    input.value = new URLSearchParams(window.location.search).get("q") ?? "";
+    const params = new URLSearchParams(window.location.search);
+    const clearButton = root.querySelector<HTMLButtonElement>("[data-search-clear]")!;
+    const checkboxes: HTMLInputElement[] = [];
+    const countElements = new Map<string, HTMLElement>();
+    input.value = params.get("q") ?? "";
     root.querySelector<HTMLDetailsElement>("[data-search-filter-panel]")!.open = window.matchMedia(
       "(min-width: 48rem)",
     ).matches;
@@ -79,10 +115,17 @@ import styles from "./SearchResults.module.css";
       group.querySelector("legend")!.textContent = groupName;
       const options = group.querySelector("div")!;
       const values = Object.keys(available[groupName] ?? {}).sort((a, b) => a.localeCompare(b, "pt-BR"));
+      const preselected = new Set(params.getAll(groupName));
       for (const value of values) {
         const option = cloneTemplate(root, "filter-option");
         const checkbox = option.querySelector("input")!;
-        option.querySelector("span")!.textContent = value;
+        option.querySelector("[data-option-label]")!.textContent = value;
+        countElements.set(`${groupName}\u0000${value}`, option.querySelector<HTMLElement>("[data-option-count]")!);
+        checkboxes.push(checkbox);
+        if (preselected.has(value)) {
+          checkbox.checked = true;
+          selected.set(groupName, (selected.get(groupName) ?? new Set<string>()).add(value));
+        }
         checkbox.addEventListener("change", () => {
           const chosen = selected.get(groupName) ?? new Set<string>();
           if (checkbox.checked) chosen.add(value);
@@ -94,6 +137,12 @@ import styles from "./SearchResults.module.css";
       }
       filtersBox.appendChild(group);
     }
+
+    clearButton.addEventListener("click", () => {
+      for (const checkbox of checkboxes) checkbox.checked = false;
+      selected.clear();
+      void runSearch();
+    });
 
     let latestSearch = 0;
     async function runSearch() {
@@ -108,6 +157,11 @@ import styles from "./SearchResults.module.css";
       const data = await Promise.all(found.slice(0, maxResults).map((result) => result.data()));
       if (searchId !== latestSearch) return;
 
+      for (const [key, element] of countElements) {
+        const [groupName = "", value = ""] = key.split("\u0000");
+        element.textContent = String(search?.filters?.[groupName]?.[value] ?? 0);
+      }
+
       message.textContent = resultCountMessage(found.length, term);
       resultsList.replaceChildren(
         ...data.map((result) => {
@@ -115,14 +169,23 @@ import styles from "./SearchResults.module.css";
           const link = item.querySelector("a")!;
           link.href = result.url;
           link.textContent = result.meta.title ?? result.url;
-          item.querySelector("p")!.innerHTML = result.excerpt;
+          item.querySelector<HTMLElement>("[data-result-cover]")!.dataset.color = result.meta.cover ?? "green";
+          item.querySelector("[data-result-cover-title]")!.textContent = result.meta.title ?? "";
+          const [metaLine, excerpt] = item.querySelectorAll("p");
+          metaLine!.textContent = [result.meta.category, result.meta.system].filter(Boolean).join(" · ");
+          excerpt!.innerHTML = result.excerpt;
+          if (result.meta.title) dropLeadingText(excerpt!, `${result.meta.title}. `);
           return item;
         }),
       );
 
-      const url = new URL(window.location.href);
+      clearButton.hidden = Object.keys(filters).length === 0;
+
+      const url = new URL(window.location.pathname, window.location.origin);
       if (term) url.searchParams.set("q", term);
-      else url.searchParams.delete("q");
+      for (const [groupName, { any }] of Object.entries(filters)) {
+        for (const value of any) url.searchParams.append(groupName, value);
+      }
       window.history.replaceState(null, "", url);
     }
 

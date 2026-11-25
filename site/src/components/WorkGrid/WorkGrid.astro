@@ -1,0 +1,36 @@
+---
+import type { Work, WorkRef } from "../../../../reader/index.ts";
+import CoverPlaceholder from "../CoverPlaceholder/CoverPlaceholder.astro";
+import styles from "./WorkGrid.module.css";
+
+interface Props {
+  works: (Work | WorkRef)[];
+  catalog: Work[];
+}
+
+const { works, catalog } = Astro.props;
+
+const bySlug = new Map(catalog.map((work) => [work.slug, work]));
+const items = works.flatMap((ref) => {
+  const work = bySlug.get(ref.slug);
+  return work ? [work] : [];
+});
+
+function yearsOf(work: Work): string {
+  const years = work.editions.map((edition) => edition.year);
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  return first === last ? `${first}` : `${first}–${last}`;
+}
+---
+<ul class={styles.grid}>
+  {items.map((work) => (
+    <li>
+      <a class={styles.card} href={`/obras/${work.slug}/`}>
+        <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} />
+        <span class={styles.title}>{work.title}</span>
+        <span class={styles.meta}>{work.system.name} · {yearsOf(work)}</span>
+      </a>
+    </li>
+  ))}
+</ul>

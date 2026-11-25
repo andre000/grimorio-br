@@ -1,5 +1,6 @@
 ---
 import type { Work } from "../../../../reader/index.ts";
+import { coverColorFor } from "../../cover";
 import styles from "./WorkSearchData.module.css";
 
 interface Props {
@@ -15,7 +16,14 @@ const filters = [
   ...work.decades.map((decade) => `Década:Anos ${decade}`),
   `Origem:${work.isForeignWork ? "Estrangeira" : "Brasileira"}`,
 ];
+
+const meta = [
+  `category:${work.category.name}`,
+  `system:${work.system.name}`,
+  `cover:${coverColorFor(work.slug)}`,
+];
 ---
 <div class={styles.data} aria-hidden="true">
   {filters.map((filter) => <span data-pagefind-filter={filter}></span>)}
+  {meta.map((entry) => <span data-pagefind-meta={entry}></span>)}
 </div>

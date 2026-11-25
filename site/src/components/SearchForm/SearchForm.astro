@@ -1,10 +1,17 @@
 ---
+import Icon from "../Icon/Icon.astro";
 import styles from "./SearchForm.module.css";
+
+interface Props {
+  variant?: "hero" | "header";
+}
+
+const { variant = "hero" } = Astro.props;
+const inputId = `search-term-${variant}`;
 ---
-<form class={styles.form} action="/busca/" method="get" role="search">
-  <label class={styles.label} for="search-term">Buscar no catálogo</label>
-  <div class={styles.row}>
-    <input class={styles.input} id="search-term" name="q" type="search" placeholder="Título da Obra" required />
-    <button class={styles.button} type="submit">Buscar</button>
-  </div>
+<form class:list={[styles.form, styles[variant]]} action="/busca/" method="get" role="search">
+  <label class="visually-hidden" for={inputId}>Buscar no catálogo</label>
+  {variant === "header" && <span class={styles.icon}><Icon name="search" /></span>}
+  <input class={styles.input} id={inputId} name="q" type="search" placeholder="Título da Obra" required />
+  {variant === "hero" && <button class={styles.button} type="submit">Buscar</button>}
 </form>

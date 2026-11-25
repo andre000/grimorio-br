@@ -1,12 +1,28 @@
-.header {
-  margin-bottom: var(--space-4);
+.band {
+  background: var(--color-paper-deep);
+  padding-block: var(--space-5) var(--space-6);
 }
 
-.label {
-  color: var(--color-text-muted);
-  margin: 0;
+.inner {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.kind {
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
 }
 
 .name {
-  margin-top: var(--space-1);
+  font-size: clamp(2.4rem, 1.5rem + 4vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
+
+.notes { max-width: 65ch; font-size: 1.1rem; }

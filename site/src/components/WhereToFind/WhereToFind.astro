@@ -1,0 +1,77 @@
+---
+import type { Access, Edition } from "../../../../reader/index.ts";
+import Icon from "../Icon/Icon.astro";
+import PersonLinks from "../PersonLinks/PersonLinks.astro";
+import styles from "./WhereToFind.module.css";
+
+interface Props {
+  editions: Edition[];
+}
+
+const { editions } = Astro.props;
+const sorted = [...editions].sort((a, b) => a.year - b.year);
+
+const accessLabels: Record<Access, string> = {
+  loja: "Loja",
+  editora: "Site da editora",
+  gratuito: "Gratuito",
+  acervo: "Acervo",
+};
+
+function formatDate(iso: string): string {
+  const [year, month, day] = iso.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+function domainOf(url: string): string {
+  return new URL(url).hostname.replace(/^www\./, "");
+}
+---
+<section class={styles.card} aria-labelledby="onde-encontrar" data-pagefind-ignore>
+  <h2 class={styles.heading} id="onde-encontrar">Onde encontrar</h2>
+  <p class={styles.note}>Links para sites externos. Não hospedamos nem vendemos arquivos.</p>
+  <ol class={styles.editions}>
+    {sorted.map((edition) => (
+      <li class={styles.edition}>
+        <h3 class={styles.editionHeading}>
+          {edition.year} · {edition.language}
+        </h3>
+        <p class={styles.editionMeta}>
+          Editora: <a href={`/editoras/${edition.publisher.slug}/`}>{edition.publisher.name}</a>
+          {edition.translators.length > 0 && (
+            <>
+              <span aria-hidden="true"> · </span>Tradução: <PersonLinks people={edition.translators} />
+            </>
+          )}
+        </p>
+        <ul class={styles.links}>
+          {edition.whereToFind.map((link) =>
+            link.status === "ok" ? (
+              <li>
+                <a
+                  class:list={[styles.link, link.access === "editora" && styles.linkPrimary]}
+                  href={link.url}
+                  rel="noopener external"
+                >
+                  <span class={styles.access}>{accessLabels[link.access]}</span>
+                  <span class={styles.domain}>
+                    {domainOf(link.url)} <Icon name="external" />
+                  </span>
+                  <span class={styles.checked}>verificado em {formatDate(link.checkedAt)}</span>
+                </a>
+              </li>
+            ) : (
+              <li>
+                <div class:list={[styles.link, styles.linkBroken]}>
+                  <span class={styles.access}>{accessLabels[link.access]}</span>
+                  <span class={styles.domain}><s>{domainOf(link.url)}</s></span>
+                  <span class={styles.checked}>link quebrado desde {formatDate(link.checkedAt)}</span>
+                </div>
+              </li>
+            ),
+          )}
+        </ul>
+      </li>
+    ))}
+  </ol>
+</section>
