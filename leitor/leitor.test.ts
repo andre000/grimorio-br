@@ -199,6 +199,24 @@ edicoes:
     });
   });
 
+  it("recusa um Onde encontrar que não é http ou https", () => {
+    const pasta = catalogoDeTeste({
+      "tipos.yml": tipos,
+      "obras/lamina-de-cobre.md": obraValida.replace("https://loja.exemplo/lamina", "javascript:alert(1)"),
+    });
+
+    expect(lerCatalogo(pasta)).toEqual({
+      ok: false,
+      erros: [
+        {
+          arquivo: "obras/lamina-de-cobre.md",
+          campo: "edicoes[0].onde_encontrar[0].url",
+          motivo: "Formato inválido: esperado um link (https://…).",
+        },
+      ],
+    });
+  });
+
   it("recusa um frontmatter que não é YAML válido sem quebrar a leitura", () => {
     const pasta = catalogoDeTeste({
       "tipos.yml": tipos,

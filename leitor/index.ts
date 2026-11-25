@@ -4,7 +4,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 
 const linkSchema = z.object({
-  url: z.url(),
+  url: z.url({ protocol: /^https?$/ }),
   tipo: z.enum(["loja", "editora", "gratuito", "acervo"]),
   verificado_em: z.iso.date(),
   estado: z.enum(["ok", "quebrado"]),
