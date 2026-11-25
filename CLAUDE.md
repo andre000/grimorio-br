@@ -1,6 +1,6 @@
 ## Convenções do código
 
-- Use pnpm, nunca npm. A versão do Node fica fixa em `.npmrc`.
+- Use pnpm, nunca npm. A versão do Node fica fixa em `.npmrc` (para o pnpm) e em `.nvmrc` (para o nvm e o CI). As duas precisam ter o mesmo número.
 - Cada componente do site tem uma pasta própria em `site/src/components/<Name>/`, com `<Name>.astro` e `<Name>.module.css`. As páginas só montam componentes e não têm `<style>`.
 - O site é publicado na raiz de um domínio próprio, então os links internos começam em `/`.
 - A busca (`/busca`) usa o índice do Pagefind, que só existe depois de `pnpm build`. No `pnpm dev` ela não funciona: para testar, rode o build e sirva `site/dist`.
