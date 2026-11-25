@@ -1,9 +1,9 @@
 ---
-import type { PublisherEdition } from "../../../../reader/index.ts";
-import styles from "./PublisherEditionList.module.css";
+import type { EditionSummary } from "../../../../reader/index.ts";
+import styles from "./EditionSummaryList.module.css";
 
 interface Props {
-  editions: PublisherEdition[];
+  editions: EditionSummary[];
 }
 
 const { editions } = Astro.props;

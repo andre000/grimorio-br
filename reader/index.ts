@@ -5,6 +5,12 @@ import { z } from "zod";
 
 const accessOptions = ["loja", "editora", "gratuito", "acervo"] as const;
 const statusOptions = ["ok", "quebrado"] as const;
+const dataFolders = ["obras", "editoras", "pessoas"] as const;
+const homeCountry = "BR";
+
+function isForeign(originCountry: unknown): boolean {
+  return originCountry !== homeCountry;
+}
 
 const whereToFindSchema = z.object({
   url: z.url({ protocol: /^https?$/ }),
@@ -13,11 +19,13 @@ const whereToFindSchema = z.object({
   estado: z.enum(statusOptions),
 });
 
-const publisherSchema = z.object({
+const namedEntrySchema = z.object({
   nome: z.string(),
 });
 
 type NamesBySlug = Record<string, string>;
+
+type KnownSlugs = { publishers: ReadonlySet<string>; people: ReadonlySet<string> };
 
 function referenceTo(existingSlugs: ReadonlySet<string>, label: string, folder: string) {
   return z.string().refine((slug) => existingSlugs.has(slug), {
@@ -25,32 +33,53 @@ function referenceTo(existingSlugs: ReadonlySet<string>, label: string, folder: 
   });
 }
 
-function createEditionSchema(publisherSlugs: ReadonlySet<string>) {
+function createEditionSchema(known: KnownSlugs) {
   return z.object({
     ano: z.int(),
     idioma: z.string(),
-    editora: referenceTo(publisherSlugs, "Editora", "editoras"),
+    editora: referenceTo(known.publishers, "Editora", "editoras"),
+    tradutores: z.array(referenceTo(known.people, "Pessoa", "pessoas")).optional(),
     onde_encontrar: z
       .array(whereToFindSchema)
       .min(1, "A Edição precisa de ao menos um link de Onde encontrar."),
   });
 }
 
-function createWorkSchema(categories: NamesBySlug, publisherSlugs: ReadonlySet<string>) {
-  const editionSchema = createEditionSchema(publisherSlugs);
-  return z.object({
-    titulo: z.string(),
-    tipo: z.string().refine((category) => Object.hasOwn(categories, category), {
-      error: (issue) =>
-        `Tipo '${String(issue.input)}' não existe. Aceitos: ${Object.keys(categories).join(", ")}.`,
-    }),
-    edicoes: z.array(editionSchema).min(1, "A Obra precisa de ao menos uma Edição.").refine(
-      (editions) =>
-        editions.length === 0 ||
-        editions.some((edition) => typeof edition?.idioma !== "string" || /^pt(-|$)/.test(edition.idioma)),
-      { message: "A Obra precisa de ao menos uma Edição em português.", when: () => true },
-    ),
-  });
+function createWorkSchema(categories: NamesBySlug, known: KnownSlugs) {
+  const editionSchema = createEditionSchema(known);
+  return z
+    .object({
+      titulo: z.string(),
+      tipo: z.string().refine((category) => Object.hasOwn(categories, category), {
+        error: (issue) =>
+          `Tipo '${String(issue.input)}' não existe. Aceitos: ${Object.keys(categories).join(", ")}.`,
+      }),
+      pais_de_origem: z.string().regex(/^[A-Z]{2}$/, "Use o código de 2 letras do país. Ex.: BR, US, FR."),
+      autores: z
+        .array(referenceTo(known.people, "Pessoa", "pessoas"))
+        .min(1, "A Obra precisa de ao menos um Autor."),
+      edicoes: z.array(editionSchema).min(1, "A Obra precisa de ao menos uma Edição.").refine(
+        (editions) =>
+          editions.length === 0 ||
+          editions.some((edition) => typeof edition?.idioma !== "string" || /^pt(-|$)/.test(edition.idioma)),
+        { message: "A Obra precisa de ao menos uma Edição em português.", when: () => true },
+      ),
+    })
+    .superRefine(
+      (work, ctx) => {
+        if (isForeign(work.pais_de_origem) || !Array.isArray(work.edicoes)) return;
+        work.edicoes.forEach((edition, index) => {
+          if (Array.isArray(edition?.tradutores) && edition.tradutores.length > 0) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["edicoes", index, "tradutores"],
+              message: "Só Edição de Obra estrangeira tem Tradutor.",
+            });
+          }
+        });
+      },
+      { when: () => true },
+    );
 }
 
 type WorkSchema = ReturnType<typeof createWorkSchema>;
@@ -64,12 +93,15 @@ export type WhereToFind = {
   status: (typeof statusOptions)[number];
 };
 
-type NamedRef = { slug: string; name: string };
+export type NamedRef = { slug: string; name: string };
+
+export type WorkRef = { slug: string; title: string };
 
 export type Edition = {
   year: number;
   language: string;
   publisher: NamedRef;
+  translators: NamedRef[];
   whereToFind: WhereToFind[];
 };
 
@@ -77,24 +109,26 @@ export type Work = {
   slug: string;
   title: string;
   category: NamedRef;
+  originCountry: string;
+  isForeignWork: boolean;
+  authors: NamedRef[];
   notes: string;
   editions: Edition[];
 };
 
-export type PublisherEdition = {
-  work: { slug: string; title: string };
+export type EditionSummary = {
+  work: WorkRef;
   year: number;
   language: string;
 };
 
-export type Publisher = {
-  slug: string;
-  name: string;
-  notes: string;
-  editions: PublisherEdition[];
-};
+type NamedEntry = NamedRef & { notes: string };
 
-export type Catalog = { works: Work[]; publishers: Publisher[] };
+export type Publisher = NamedEntry & { editions: EditionSummary[] };
+
+export type Person = NamedEntry & { authoredWorks: WorkRef[]; translatedEditions: EditionSummary[] };
+
+export type Catalog = { works: Work[]; publishers: Publisher[]; people: Person[] };
 
 export type CatalogError = { file: string; field: string; reason: string };
 
@@ -194,18 +228,23 @@ function validate<S extends z.ZodType>(schema: S, entry: Entry): ReadResult<z.ou
   };
 }
 
-function parsePublisher(entry: Entry): ReadResult<Publisher> {
-  const result = validate(publisherSchema, entry);
+function parseNamedEntry(entry: Entry): ReadResult<NamedEntry> {
+  const result = validate(namedEntrySchema, entry);
   if (!result.ok) return result;
-  return { ok: true, value: { slug: entry.slug, name: result.value.nome, notes: entry.body.trim(), editions: [] } };
+  return { ok: true, value: { slug: entry.slug, name: result.value.nome, notes: entry.body.trim() } };
 }
 
-function parseWork(
-  entry: Entry,
-  workSchema: WorkSchema,
-  categories: NamesBySlug,
-  publishers: NamesBySlug,
-): ReadResult<Work> {
+type Names = { categories: NamesBySlug; publishers: NamesBySlug; people: NamesBySlug };
+
+function namesOf(entries: NamedEntry[]): NamesBySlug {
+  return Object.fromEntries(entries.map((entry) => [entry.slug, entry.name]));
+}
+
+function refsTo(slugs: string[], names: NamesBySlug): NamedRef[] {
+  return slugs.map((slug) => ({ slug, name: names[slug] as string }));
+}
+
+function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResult<Work> {
   const result = validate(workSchema, entry);
   if (!result.ok) return result;
   const raw = result.value;
@@ -214,12 +253,16 @@ function parseWork(
     value: {
       slug: entry.slug,
       title: raw.titulo,
-      category: { slug: raw.tipo, name: categories[raw.tipo] as string },
+      category: { slug: raw.tipo, name: names.categories[raw.tipo] as string },
+      originCountry: raw.pais_de_origem,
+      isForeignWork: isForeign(raw.pais_de_origem),
+      authors: refsTo(raw.autores, names.people),
       notes: entry.body.trim(),
       editions: raw.edicoes.map((edition) => ({
         year: edition.ano,
         language: edition.idioma,
-        publisher: { slug: edition.editora, name: publishers[edition.editora] as string },
+        publisher: { slug: edition.editora, name: names.publishers[edition.editora] as string },
+        translators: refsTo(edition.tradutores ?? [], names.people),
         whereToFind: edition.onde_encontrar.map((link) => ({
           url: link.url,
           access: link.modalidade,
@@ -231,20 +274,41 @@ function parseWork(
   };
 }
 
-function attachEditionsToPublishers(works: Work[], publishers: Publisher[]): void {
-  const bySlug = new Map(publishers.map((publisher) => [publisher.slug, publisher]));
-  for (const work of works) {
-    for (const edition of work.editions) {
-      bySlug.get(edition.publisher.slug)?.editions.push({
-        work: { slug: work.slug, title: work.title },
+function workRef(work: Work): WorkRef {
+  return { slug: work.slug, title: work.title };
+}
+
+function byTitle(a: WorkRef, b: WorkRef): number {
+  return a.title.localeCompare(b.title, "pt-BR");
+}
+
+function summarizeEditions(works: Work[], include: (edition: Edition) => boolean): EditionSummary[] {
+  return works
+    .flatMap((work) =>
+      work.editions.filter(include).map((edition) => ({
+        work: workRef(work),
         year: edition.year,
         language: edition.language,
-      });
-    }
-  }
-  for (const publisher of publishers) {
-    publisher.editions.sort((a, b) => a.year - b.year || a.work.title.localeCompare(b.work.title, "pt-BR"));
-  }
+      })),
+    )
+    .sort((a, b) => a.year - b.year || byTitle(a.work, b.work));
+}
+
+function toPublisher(entry: NamedEntry, works: Work[]): Publisher {
+  return { ...entry, editions: summarizeEditions(works, (edition) => edition.publisher.slug === entry.slug) };
+}
+
+function toPerson(entry: NamedEntry, works: Work[]): Person {
+  return {
+    ...entry,
+    authoredWorks: works
+      .filter((work) => work.authors.some((author) => author.slug === entry.slug))
+      .map(workRef)
+      .sort(byTitle),
+    translatedEditions: summarizeEditions(works, (edition) =>
+      edition.translators.some((translator) => translator.slug === entry.slug),
+    ),
+  };
 }
 
 export function readCatalog(dir: string): CatalogResult {
@@ -253,7 +317,7 @@ export function readCatalog(dir: string): CatalogResult {
   if (!existsSync(categoriesPath)) {
     errors.push({ file: "tipos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." });
   }
-  for (const folder of ["obras", "editoras"]) {
+  for (const folder of dataFolders) {
     if (!existsSync(join(dir, folder))) {
       errors.push({ file: `${folder}/`, field: "(pasta)", reason: "Pasta não encontrada." });
     }
@@ -261,14 +325,22 @@ export function readCatalog(dir: string): CatalogResult {
   if (errors.length > 0) return { ok: false, errors };
 
   const categories = parse(readFileSync(categoriesPath, "utf8")) as NamesBySlug;
-  const publishers = readEntries(dir, "editoras", errors, parsePublisher);
-  const publisherNames: NamesBySlug = Object.fromEntries(
-    publishers.map((publisher) => [publisher.slug, publisher.name]),
-  );
-  const workSchema = createWorkSchema(categories, new Set(listSlugs(dir, "editoras")));
-  const works = readEntries(dir, "obras", errors, (entry) => parseWork(entry, workSchema, categories, publisherNames));
+  const publisherEntries = readEntries(dir, "editoras", errors, parseNamedEntry);
+  const personEntries = readEntries(dir, "pessoas", errors, parseNamedEntry);
+  const names: Names = { categories, publishers: namesOf(publisherEntries), people: namesOf(personEntries) };
+  const workSchema = createWorkSchema(categories, {
+    publishers: new Set(listSlugs(dir, "editoras")),
+    people: new Set(listSlugs(dir, "pessoas")),
+  });
+  const works = readEntries(dir, "obras", errors, (entry) => parseWork(entry, workSchema, names));
   if (errors.length > 0) return { ok: false, errors };
 
-  attachEditionsToPublishers(works, publishers);
-  return { ok: true, catalog: { works, publishers } };
+  return {
+    ok: true,
+    catalog: {
+      works,
+      publishers: publisherEntries.map((entry) => toPublisher(entry, works)),
+      people: personEntries.map((entry) => toPerson(entry, works)),
+    },
+  };
 }

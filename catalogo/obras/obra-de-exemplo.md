@@ -1,6 +1,8 @@
 ---
 titulo: Obra de Exemplo
 tipo: livro-basico
+pais_de_origem: BR
+autores: [pessoa-de-exemplo]
 edicoes:
   - ano: 1994
     idioma: pt-BR

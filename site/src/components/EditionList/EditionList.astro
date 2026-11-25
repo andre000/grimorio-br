@@ -1,5 +1,6 @@
 ---
 import type { Access, Edition } from "../../../../reader/index.ts";
+import PersonLinks from "../PersonLinks/PersonLinks.astro";
 import styles from "./EditionList.module.css";
 
 interface Props {
@@ -24,9 +25,12 @@ function formatDate(iso: string): string {
   {editions.map((edition) => (
     <li class={styles.edition}>
       <h3 class={styles.heading}>{edition.year} · {edition.language}</h3>
-      <p class={styles.publisher}>
+      <p class={styles.meta}>
         Editora: <a href={`/editoras/${edition.publisher.slug}/`}>{edition.publisher.name}</a>
       </p>
+      {edition.translators.length > 0 && (
+        <p class={styles.meta}>Tradução: <PersonLinks people={edition.translators} /></p>
+      )}
       <h4 class={styles.subheading}>Onde encontrar</h4>
       <ul class={styles.links}>
         {edition.whereToFind.map((link) => (

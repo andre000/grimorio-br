@@ -13,3 +13,7 @@
 .title {
   margin-top: var(--space-1);
 }
+
+.meta {
+  margin: 0 0 var(--space-2);
+}

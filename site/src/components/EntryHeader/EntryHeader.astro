@@ -1,0 +1,16 @@
+---
+import styles from "./EntryHeader.module.css";
+
+interface Props {
+  label: string;
+  name: string;
+  notes: string;
+}
+
+const { label, name, notes } = Astro.props;
+---
+<div class={styles.header}>
+  <p class={styles.label}>{label}</p>
+  <h1 class={styles.name}>{name}</h1>
+  {notes && <p>{notes}</p>}
+</div>

@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
+import WorkList from "../../components/WorkList/WorkList.astro";
+import EditionSummaryList from "../../components/EditionSummaryList/EditionSummaryList.astro";
+import { loadCatalog } from "../../catalog";
+import type { Person } from "../../../../reader/index.ts";
+
+export function getStaticPaths() {
+  return loadCatalog().people.map((person) => ({ params: { slug: person.slug }, props: { person } }));
+}
+
+const { person } = Astro.props as { person: Person };
+---
+<Base title={person.name}>
+  <article>
+    <EntryHeader label="Pessoa" name={person.name} notes={person.notes} />
+    {person.authoredWorks.length > 0 && (
+      <section>
+        <h2>Autor de</h2>
+        <WorkList works={person.authoredWorks} />
+      </section>
+    )}
+    {person.translatedEditions.length > 0 && (
+      <section>
+        <h2>Tradutor de</h2>
+        <EditionSummaryList editions={person.translatedEditions} />
+      </section>
+    )}
+  </article>
+</Base>

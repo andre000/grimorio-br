@@ -22,11 +22,14 @@ suplemento: Suplemento
 const defaultFiles: Record<string, string> = {
   "tipos.yml": categories,
   "editoras/dragao-de-papel.md": "---\nnome: Dragão de Papel\n---\n",
+  "pessoas/ana-lima.md": "---\nnome: Ana Lima\n---\n",
 };
 
 const validWork = `---
 titulo: Lâmina de Cobre
 tipo: livro-basico
+pais_de_origem: BR
+autores: [ana-lima]
 edicoes:
   - ano: 1994
     idioma: pt-BR
@@ -56,12 +59,16 @@ describe("readCatalog", () => {
             slug: "lamina-de-cobre",
             title: "Lâmina de Cobre",
             category: { slug: "livro-basico", name: "Livro básico" },
+            originCountry: "BR",
+            isForeignWork: false,
+            authors: [{ slug: "ana-lima", name: "Ana Lima" }],
             notes: "Primeiro RPG da editora.",
             editions: [
               {
                 year: 1994,
                 language: "pt-BR",
                 publisher: { slug: "dragao-de-papel", name: "Dragão de Papel" },
+                translators: [],
                 whereToFind: [
                   {
                     url: "https://loja.exemplo/lamina",
@@ -82,6 +89,15 @@ describe("readCatalog", () => {
             editions: [
               { work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" }, year: 1994, language: "pt-BR" },
             ],
+          },
+        ],
+        people: [
+          {
+            slug: "ana-lima",
+            name: "Ana Lima",
+            notes: "",
+            authoredWorks: [{ slug: "lamina-de-cobre", title: "Lâmina de Cobre" }],
+            translatedEditions: [],
           },
         ],
       },
@@ -126,6 +142,8 @@ describe("readCatalog", () => {
       "obras/lamina-de-cobre.md": `---
 titulo: Lâmina de Cobre
 tipo: livro-basico
+pais_de_origem: BR
+autores: [ana-lima]
 edicoes:
   - ano: 1994
     idioma: pt-BR
@@ -228,7 +246,7 @@ edicoes:
 
   it("rejects a Work without any Edition with the right message", () => {
     const dir = createTestCatalog({
-      "obras/lamina-de-cobre.md": "---\ntitulo: Lâmina de Cobre\ntipo: livro-basico\nedicoes: []\n---\n",
+      "obras/lamina-de-cobre.md": "---\ntitulo: Lâmina de Cobre\ntipo: livro-basico\npais_de_origem: BR\nautores: [ana-lima]\nedicoes: []\n---\n",
     });
 
     expect(readCatalog(dir)).toEqual({
@@ -311,6 +329,118 @@ edicoes:
     ]);
   });
 
+  it("rejects a Work without Author or origin country", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("pais_de_origem: BR\n", "").replace("autores: [ana-lima]", "autores: []"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        { file: "obras/lamina-de-cobre.md", field: "pais_de_origem", reason: "Campo obrigatório." },
+        { file: "obras/lamina-de-cobre.md", field: "autores", reason: "A Obra precisa de ao menos um Autor." },
+      ],
+    });
+  });
+
+  it("rejects an origin country that is not a 2-letter code", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("pais_de_origem: BR", "pais_de_origem: Brasil"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "pais_de_origem",
+          reason: "Use o código de 2 letras do país. Ex.: BR, US, FR.",
+        },
+      ],
+    });
+  });
+
+  it("rejects an Author that does not exist", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("autores: [ana-lima]", "autores: [ana-lima, joao-sem-cadastro]"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "autores[1]",
+          reason: "Pessoa 'joao-sem-cadastro' não existe. Cadastre em pessoas/joao-sem-cadastro.md.",
+        },
+      ],
+    });
+  });
+
+  it("rejects a Translator that does not exist", () => {
+    const dir = createTestCatalog({
+      "obras/blade-of-iron.md": validWork
+        .replace("pais_de_origem: BR", "pais_de_origem: US")
+        .replace("    editora: dragao-de-papel\n", "    editora: dragao-de-papel\n    tradutores: [carla-sem-cadastro]\n"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/blade-of-iron.md",
+          field: "edicoes[0].tradutores[0]",
+          reason: "Pessoa 'carla-sem-cadastro' não existe. Cadastre em pessoas/carla-sem-cadastro.md.",
+        },
+      ],
+    });
+  });
+
+  it("rejects a Translator on an Edition of a Brazilian Work", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("    editora: dragao-de-papel\n", "    editora: dragao-de-papel\n    tradutores: [ana-lima]\n"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].tradutores",
+          reason: "Só Edição de Obra estrangeira tem Tradutor.",
+        },
+      ],
+    });
+  });
+
+  it("shows the same Person as Author of one Work and Translator of a ForeignWork", () => {
+    const dir = createTestCatalog({
+      "pessoas/bruno-reis.md": "---\nnome: Bruno Reis\n---\n",
+      "obras/lamina-de-cobre.md": validWork,
+      "obras/blade-of-iron.md": validWork
+        .replace("titulo: Lâmina de Cobre", "titulo: Blade of Iron")
+        .replace("pais_de_origem: BR", "pais_de_origem: US")
+        .replace("autores: [ana-lima]", "autores: [bruno-reis]")
+        .replace("    editora: dragao-de-papel\n", "    editora: dragao-de-papel\n    tradutores: [ana-lima]\n"),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.people.find((person) => person.slug === "ana-lima")).toEqual({
+      slug: "ana-lima",
+      name: "Ana Lima",
+      notes: "",
+      authoredWorks: [{ slug: "lamina-de-cobre", title: "Lâmina de Cobre" }],
+      translatedEditions: [
+        { work: { slug: "blade-of-iron", title: "Blade of Iron" }, year: 1994, language: "pt-BR" },
+      ],
+    });
+    expect(result.ok && result.catalog.works.find((work) => work.slug === "blade-of-iron")).toMatchObject({
+      isForeignWork: true,
+      editions: [{ translators: [{ slug: "ana-lima", name: "Ana Lima" }] }],
+    });
+  });
+
   it("reports every error in a file at once", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork
@@ -343,7 +473,7 @@ edicoes:
     });
   });
 
-  it("reports a missing categories file, works folder or publishers folder", () => {
+  it("reports a missing categories file or data folder", () => {
     const dir = createTestCatalog({}, {});
 
     expect(readCatalog(dir)).toEqual({
@@ -352,6 +482,7 @@ edicoes:
         { file: "tipos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." },
         { file: "obras/", field: "(pasta)", reason: "Pasta não encontrada." },
         { file: "editoras/", field: "(pasta)", reason: "Pasta não encontrada." },
+        { file: "pessoas/", field: "(pasta)", reason: "Pasta não encontrada." },
       ],
     });
   });

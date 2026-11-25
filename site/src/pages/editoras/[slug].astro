@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import PublisherHeader from "../../components/PublisherHeader/PublisherHeader.astro";
-import PublisherEditionList from "../../components/PublisherEditionList/PublisherEditionList.astro";
+import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
+import EditionSummaryList from "../../components/EditionSummaryList/EditionSummaryList.astro";
 import { loadCatalog } from "../../catalog";
 import type { Publisher } from "../../../../reader/index.ts";
 
@@ -13,8 +13,8 @@ const { publisher } = Astro.props as { publisher: Publisher };
 ---
 <Base title={publisher.name}>
   <article>
-    <PublisherHeader publisher={publisher} />
+    <EntryHeader label="Editora" name={publisher.name} notes={publisher.notes} />
     <h2>Edições publicadas</h2>
-    <PublisherEditionList editions={publisher.editions} />
+    <EditionSummaryList editions={publisher.editions} />
   </article>
 </Base>
