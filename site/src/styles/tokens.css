@@ -1,26 +1,26 @@
 :root {
-  --cor-fundo: #ffffff;
-  --cor-texto: #1a1a1a;
-  --cor-texto-suave: #555555;
-  --cor-borda: #d0d0d0;
-  --cor-destaque: #1a1a1a;
-  --cor-alerta: #a3261b;
-  --fonte-texto: system-ui, sans-serif;
-  --fonte-titulo: system-ui, sans-serif;
-  --espaco-1: 0.25rem;
-  --espaco-2: 0.5rem;
-  --espaco-3: 1rem;
-  --espaco-4: 2rem;
-  --largura-conteudo: 48rem;
+  --color-background: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #555555;
+  --color-border: #d0d0d0;
+  --color-accent: #1a1a1a;
+  --color-alert: #a3261b;
+  --font-body: system-ui, sans-serif;
+  --font-heading: system-ui, sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+  --content-width: 48rem;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --cor-fundo: #141414;
-    --cor-texto: #ececec;
-    --cor-texto-suave: #a8a8a8;
-    --cor-borda: #3a3a3a;
-    --cor-destaque: #ececec;
-    --cor-alerta: #ff8a7d;
+    --color-background: #141414;
+    --color-text: #ececec;
+    --color-text-muted: #a8a8a8;
+    --color-border: #3a3a3a;
+    --color-accent: #ececec;
+    --color-alert: #ff8a7d;
   }
 }

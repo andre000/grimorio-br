@@ -1,0 +1,19 @@
+---
+import type { Work } from "../../../../reader/index.ts";
+import CoverPlaceholder from "../CoverPlaceholder/CoverPlaceholder.astro";
+import styles from "./WorkHeader.module.css";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+---
+<div class={styles.header}>
+  <CoverPlaceholder title={work.title} category={work.category.name} />
+  <div>
+    <p class={styles.category}>{work.category.name}</p>
+    <h1 class={styles.title}>{work.title}</h1>
+    {work.notes && <p>{work.notes}</p>}
+  </div>
+</div>

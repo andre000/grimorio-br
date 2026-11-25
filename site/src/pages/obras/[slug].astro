@@ -1,20 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
-import FichaDaObra from "../../componentes/FichaDaObra/FichaDaObra.astro";
-import ListaDeEdicoes from "../../componentes/ListaDeEdicoes/ListaDeEdicoes.astro";
-import { carregarCatalogo } from "../../catalogo";
-import type { Obra } from "../../../../leitor/index.ts";
+import WorkHeader from "../../components/WorkHeader/WorkHeader.astro";
+import EditionList from "../../components/EditionList/EditionList.astro";
+import { loadCatalog } from "../../catalog";
+import type { Work } from "../../../../reader/index.ts";
 
 export function getStaticPaths() {
-  return carregarCatalogo().obras.map((obra) => ({ params: { slug: obra.slug }, props: { obra } }));
+  return loadCatalog().works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
 }
 
-const { obra } = Astro.props as { obra: Obra };
+const { work } = Astro.props as { work: Work };
 ---
-<Base titulo={obra.titulo}>
+<Base title={work.title}>
   <article>
-    <FichaDaObra obra={obra} />
+    <WorkHeader work={work} />
     <h2>Edições</h2>
-    <ListaDeEdicoes edicoes={obra.edicoes} />
+    <EditionList editions={work.editions} />
   </article>
 </Base>

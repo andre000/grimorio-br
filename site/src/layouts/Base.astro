@@ -1,26 +1,26 @@
 ---
 import "../styles/tokens.css";
 import "../styles/base.css";
-import { projeto } from "../config";
+import { project } from "../config";
 
 interface Props {
-  titulo?: string;
+  title?: string;
 }
 
-const { titulo } = Astro.props;
+const { title } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titulo ? `${titulo} · ${projeto.nome}` : projeto.nome}</title>
+    <title>{title ? `${title} · ${project.name}` : project.name}</title>
   </head>
   <body>
-    <header class="conteudo">
-      <a href="/">{projeto.nome}</a>
+    <header class="content">
+      <a href="/">{project.name}</a>
     </header>
-    <main class="conteudo">
+    <main class="content">
       <slot />
     </main>
   </body>

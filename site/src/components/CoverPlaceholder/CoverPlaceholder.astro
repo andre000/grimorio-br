@@ -1,0 +1,14 @@
+---
+import styles from "./CoverPlaceholder.module.css";
+
+interface Props {
+  title: string;
+  category: string;
+}
+
+const { title, category } = Astro.props;
+---
+<div class={styles.cover} aria-hidden="true">
+  <span class={styles.category}>{category}</span>
+  <span class={styles.title}>{title}</span>
+</div>

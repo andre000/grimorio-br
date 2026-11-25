@@ -1,3 +1,3 @@
-export const projeto = {
-  nome: "Grimório BR",
+export const project = {
+  name: "Grimório BR",
 };

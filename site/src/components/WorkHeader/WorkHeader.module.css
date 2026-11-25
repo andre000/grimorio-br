@@ -1,0 +1,15 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.category {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.title {
+  margin-top: var(--space-1);
+}

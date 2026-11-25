@@ -1,21 +1,21 @@
-.capa {
+.cover {
   aspect-ratio: 3 / 4;
   width: 10rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--espaco-3);
-  border: 2px solid var(--cor-destaque);
-  font-family: var(--fonte-titulo);
+  padding: var(--space-3);
+  border: 2px solid var(--color-accent);
+  font-family: var(--font-heading);
 }
 
-.tipo {
+.category {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
-.titulo {
+.title {
   font-size: 1.1rem;
   font-weight: 700;
 }

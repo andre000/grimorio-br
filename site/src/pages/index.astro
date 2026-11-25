@@ -1,12 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
-import { carregarCatalogo } from "../catalogo";
+import { loadCatalog } from "../catalog";
 
-const obras = [...carregarCatalogo().obras].sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+const works = [...loadCatalog().works].sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
 ---
 <Base>
   <h1>Obras</h1>
   <ul>
-    {obras.map((obra) => <li><a href={`/obras/${obra.slug}/`}>{obra.titulo}</a> · {obra.tipo.nome}</li>)}
+    {works.map((work) => <li><a href={`/obras/${work.slug}/`}>{work.title}</a> · {work.category.name}</li>)}
   </ul>
 </Base>

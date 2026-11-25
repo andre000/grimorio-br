@@ -9,5 +9,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["leitor/**/*.ts"]
+  "include": ["reader/**/*.ts"]
 }

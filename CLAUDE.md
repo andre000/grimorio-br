@@ -1,8 +1,27 @@
 ## Convenções do código
 
 - Use pnpm, nunca npm. A versão do Node fica fixa em `.npmrc`.
-- Cada componente do site tem uma pasta própria em `site/src/componentes/<Nome>/`, com `<Nome>.astro` e `<Nome>.module.css`. As páginas só montam componentes e não têm `<style>`.
+- Cada componente do site tem uma pasta própria em `site/src/components/<Name>/`, com `<Name>.astro` e `<Name>.module.css`. As páginas só montam componentes e não têm `<style>`.
 - O site é publicado na raiz de um domínio próprio, então os links internos começam em `/`.
+
+## Idioma dos nomes
+
+- Código em inglês: componentes, variáveis, funções, tipos, classes e variáveis CSS, pastas de código e nomes de testes.
+- Em português: os dados em `catalogo/` (pastas, campos e valores), as URLs do site, os textos da interface e as mensagens de erro.
+- Termos do glossário no código:
+
+| Glossário | Código |
+|---|---|
+| Obra | `Work` |
+| Edição | `Edition` |
+| Onde encontrar | `WhereToFind` |
+| Modalidade | `Access` |
+| Tipo | `Category` |
+| Sistema | `System` |
+| Editora | `Publisher` |
+| Pessoa / Autor / Tradutor | `Person` / `Author` / `Translator` |
+| Obra estrangeira | `ForeignWork` |
+| Catálogo / Leitor do catálogo | `Catalog` / `readCatalog` |
 
 ## Agent skills
 
