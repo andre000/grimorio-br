@@ -8,7 +8,7 @@ interface Props {
 
 const { title, category } = Astro.props;
 ---
-<div class={styles.cover} aria-hidden="true">
+<div class={styles.cover} aria-hidden="true" data-pagefind-ignore>
   <span class={styles.category}>{category}</span>
   <span class={styles.title}>{title}</span>
 </div>

@@ -64,6 +64,7 @@ describe("readCatalog", () => {
             system: { slug: "regras-de-cobre", name: "Regras de Cobre" },
             originCountry: "BR",
             isForeignWork: false,
+            decades: [1990],
             authors: [{ slug: "ana-lima", name: "Ana Lima" }],
             notes: "Primeiro RPG da editora.",
             editions: [
@@ -493,6 +494,18 @@ edicoes:
       { slug: "lamina-de-cobre", title: "Lâmina de Cobre" },
     ]);
     expect(worksOf("sistema-livre")).toEqual([{ slug: "torre-de-sal", title: "Torre de Sal" }]);
+  });
+
+  it("gives each Work the decades of its Editions, without repeats, oldest first", () => {
+    const edition = (year: number) =>
+      `  - ano: ${year}\n    idioma: pt-BR\n    editora: dragao-de-papel\n    onde_encontrar:\n      - url: https://loja.exemplo/x\n        modalidade: loja\n        verificado_em: 2026-11-01\n        estado: ok\n`;
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("edicoes:\n", `edicoes:\n${edition(2015)}${edition(1999)}${edition(2010)}`),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.works[0]?.decades).toEqual([1990, 2010]);
   });
 
   it("reports every error in a file at once", () => {

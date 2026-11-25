@@ -1,0 +1,10 @@
+---
+import styles from "./SearchForm.module.css";
+---
+<form class={styles.form} action="/busca/" method="get" role="search">
+  <label class={styles.label} for="search-term">Buscar no catálogo</label>
+  <div class={styles.row}>
+    <input class={styles.input} id="search-term" name="q" type="search" placeholder="Título da Obra" required />
+    <button class={styles.button} type="submit">Buscar</button>
+  </div>
+</form>

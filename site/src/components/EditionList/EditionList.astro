@@ -21,7 +21,7 @@ function formatDate(iso: string): string {
   return `${day}/${month}/${year}`;
 }
 ---
-<ol class={styles.editions}>
+<ol class={styles.editions} data-pagefind-ignore>
   {editions.map((edition) => (
     <li class={styles.edition}>
       <h3 class={styles.heading}>{edition.year} · {edition.language}</h3>

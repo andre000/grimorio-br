@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import WorkHeader from "../../components/WorkHeader/WorkHeader.astro";
 import EditionList from "../../components/EditionList/EditionList.astro";
+import WorkSearchData from "../../components/WorkSearchData/WorkSearchData.astro";
 import { loadCatalog } from "../../catalog";
 import type { Work } from "../../../../reader/index.ts";
 
@@ -12,8 +13,9 @@ export function getStaticPaths() {
 const { work } = Astro.props as { work: Work };
 ---
 <Base title={work.title}>
-  <article>
+  <article data-pagefind-body>
     <WorkHeader work={work} />
+    <WorkSearchData work={work} />
     <h2>Edições</h2>
     <EditionList editions={work.editions} />
   </article>

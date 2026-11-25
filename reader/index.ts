@@ -122,6 +122,7 @@ export type Work = {
   system: NamedRef;
   originCountry: string;
   isForeignWork: boolean;
+  decades: number[];
   authors: NamedRef[];
   notes: string;
   editions: Edition[];
@@ -253,6 +254,10 @@ function namesOf(entries: NamedEntry[]): NamesBySlug {
   return Object.fromEntries(entries.map((entry) => [entry.slug, entry.name]));
 }
 
+function decadesOf(years: number[]): number[] {
+  return [...new Set(years.map((year) => Math.floor(year / 10) * 10))].sort((a, b) => a - b);
+}
+
 function refsTo(slugs: string[], names: NamesBySlug): NamedRef[] {
   return slugs.map((slug) => ({ slug, name: names[slug] as string }));
 }
@@ -270,6 +275,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
       system: { slug: raw.sistema, name: names.systems[raw.sistema] as string },
       originCountry: raw.pais_de_origem,
       isForeignWork: isForeign(raw.pais_de_origem),
+      decades: decadesOf(raw.edicoes.map((edition) => edition.ano)),
       authors: refsTo(raw.autores, names.people),
       notes: entry.body.trim(),
       editions: raw.edicoes.map((edition) => ({

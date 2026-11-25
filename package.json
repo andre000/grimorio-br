@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --root site",
-    "build": "astro build --root site",
+    "build": "astro build --root site && pagefind --site site/dist",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.10",
+    "pagefind": "1.6.0",
     "typescript": "^7.0.2",
     "vitest": "^3.2.7"
   },

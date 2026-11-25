@@ -1,0 +1,144 @@
+---
+import styles from "./SearchResults.module.css";
+---
+<div class={styles.search} data-search>
+  <form class={styles.form} role="search" data-search-form>
+    <label class={styles.label} for="search-input">Buscar no catálogo</label>
+    <input class={styles.input} id="search-input" type="search" placeholder="Título da Obra" autocomplete="off" />
+  </form>
+  <div class={styles.layout}>
+    <details class={styles.filterPanel} data-search-filter-panel>
+      <summary class={styles.filterSummary}>Filtros</summary>
+      <div class={styles.filters} data-search-filters></div>
+    </details>
+    <div>
+      <p class={styles.message} data-search-message aria-live="polite">Carregando…</p>
+      <ol class={styles.results} data-search-results></ol>
+    </div>
+  </div>
+  <template data-filter-group-template>
+    <fieldset class={styles.group}>
+      <legend class={styles.legend}></legend>
+      <div class={styles.options}></div>
+    </fieldset>
+  </template>
+  <template data-filter-option-template>
+    <label class={styles.option}><input type="checkbox" /> <span></span></label>
+  </template>
+  <template data-result-template>
+    <li class={styles.result}>
+      <a class={styles.title}></a>
+      <p class={styles.excerpt}></p>
+    </li>
+  </template>
+</div>
+
+<script>
+  type FilterSelection = Record<string, { any: string[] }>;
+  type ResultData = { url: string; meta: { title?: string }; excerpt: string };
+  type Pagefind = {
+    filters: () => Promise<Record<string, Record<string, number>>>;
+    search: (
+      term: string | null,
+      options: { filters: FilterSelection },
+    ) => Promise<{ results: { data: () => Promise<ResultData> }[] } | null>;
+  };
+
+  const filterOrder = ["Tipo", "Sistema", "Editora", "Década", "Origem"];
+  const maxResults = 50;
+
+  function cloneTemplate(root: HTMLElement, name: string): HTMLElement {
+    const template = root.querySelector<HTMLTemplateElement>(`[data-${name}-template]`)!;
+    return template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+  }
+
+  function resultCountMessage(count: number, term: string): string {
+    const suffix = term ? ` para "${term}"` : "";
+    if (count === 0) return `Nenhuma Obra encontrada${suffix}.`;
+    if (count === 1) return `1 Obra encontrada${suffix}.`;
+    return `${count} Obras encontradas${suffix}.`;
+  }
+
+  async function start(root: HTMLElement) {
+    const pagefind: Pagefind = await import(/* @vite-ignore */ "/pagefind/pagefind.js");
+    const input = root.querySelector<HTMLInputElement>("#search-input")!;
+    const filtersBox = root.querySelector<HTMLElement>("[data-search-filters]")!;
+    const message = root.querySelector<HTMLElement>("[data-search-message]")!;
+    const resultsList = root.querySelector<HTMLElement>("[data-search-results]")!;
+    const selected = new Map<string, Set<string>>();
+
+    input.value = new URLSearchParams(window.location.search).get("q") ?? "";
+    root.querySelector<HTMLDetailsElement>("[data-search-filter-panel]")!.open = window.matchMedia(
+      "(min-width: 48rem)",
+    ).matches;
+
+    const available = await pagefind.filters();
+    const groupNames = Object.keys(available).sort((a, b) => filterOrder.indexOf(a) - filterOrder.indexOf(b));
+    for (const groupName of groupNames) {
+      const group = cloneTemplate(root, "filter-group");
+      group.querySelector("legend")!.textContent = groupName;
+      const options = group.querySelector("div")!;
+      const values = Object.keys(available[groupName] ?? {}).sort((a, b) => a.localeCompare(b, "pt-BR"));
+      for (const value of values) {
+        const option = cloneTemplate(root, "filter-option");
+        const checkbox = option.querySelector("input")!;
+        option.querySelector("span")!.textContent = value;
+        checkbox.addEventListener("change", () => {
+          const chosen = selected.get(groupName) ?? new Set<string>();
+          if (checkbox.checked) chosen.add(value);
+          else chosen.delete(value);
+          selected.set(groupName, chosen);
+          void runSearch();
+        });
+        options.appendChild(option);
+      }
+      filtersBox.appendChild(group);
+    }
+
+    let latestSearch = 0;
+    async function runSearch() {
+      const searchId = ++latestSearch;
+      const term = input.value.trim();
+      const filters: FilterSelection = {};
+      for (const [groupName, values] of selected) {
+        if (values.size > 0) filters[groupName] = { any: [...values] };
+      }
+      const search = await pagefind.search(term || null, { filters });
+      const found = search?.results ?? [];
+      const data = await Promise.all(found.slice(0, maxResults).map((result) => result.data()));
+      if (searchId !== latestSearch) return;
+
+      message.textContent = resultCountMessage(found.length, term);
+      resultsList.replaceChildren(
+        ...data.map((result) => {
+          const item = cloneTemplate(root, "result");
+          const link = item.querySelector("a")!;
+          link.href = result.url;
+          link.textContent = result.meta.title ?? result.url;
+          item.querySelector("p")!.innerHTML = result.excerpt;
+          return item;
+        }),
+      );
+
+      const url = new URL(window.location.href);
+      if (term) url.searchParams.set("q", term);
+      else url.searchParams.delete("q");
+      window.history.replaceState(null, "", url);
+    }
+
+    let typingTimer: number | undefined;
+    input.addEventListener("input", () => {
+      window.clearTimeout(typingTimer);
+      typingTimer = window.setTimeout(() => void runSearch(), 200);
+    });
+    root.querySelector("form")!.addEventListener("submit", (event) => {
+      event.preventDefault();
+      void runSearch();
+    });
+
+    await runSearch();
+  }
+
+  const root = document.querySelector<HTMLElement>("[data-search]");
+  if (root) void start(root);
+</script>

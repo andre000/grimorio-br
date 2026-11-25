@@ -1,11 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
+import SearchForm from "../components/SearchForm/SearchForm.astro";
 import { loadCatalog } from "../catalog";
 
 const works = [...loadCatalog().works].sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
 ---
 <Base>
   <h1>Obras</h1>
+  <SearchForm />
   <ul>
     {works.map((work) => <li><a href={`/obras/${work.slug}/`}>{work.title}</a> · {work.category.name}</li>)}
   </ul>
