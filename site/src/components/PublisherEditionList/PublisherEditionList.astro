@@ -1,0 +1,19 @@
+---
+import type { PublisherEdition } from "../../../../reader/index.ts";
+import styles from "./PublisherEditionList.module.css";
+
+interface Props {
+  editions: PublisherEdition[];
+}
+
+const { editions } = Astro.props;
+---
+<ol class={styles.editions}>
+  {editions.map((edition) => (
+    <li class={styles.edition}>
+      <span class={styles.year}>{edition.year}</span>
+      <a href={`/obras/${edition.work.slug}/`}>{edition.work.title}</a>
+      <span class={styles.language}>{edition.language}</span>
+    </li>
+  ))}
+</ol>

@@ -12,6 +12,10 @@
   margin: 0 0 var(--space-2);
 }
 
+.publisher {
+  margin: 0 0 var(--space-3);
+}
+
 .subheading {
   margin: 0 0 var(--space-2);
   font-size: 0.9rem;

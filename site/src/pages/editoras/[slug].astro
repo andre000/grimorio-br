@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import PublisherHeader from "../../components/PublisherHeader/PublisherHeader.astro";
+import PublisherEditionList from "../../components/PublisherEditionList/PublisherEditionList.astro";
+import { loadCatalog } from "../../catalog";
+import type { Publisher } from "../../../../reader/index.ts";
+
+export function getStaticPaths() {
+  return loadCatalog().publishers.map((publisher) => ({ params: { slug: publisher.slug }, props: { publisher } }));
+}
+
+const { publisher } = Astro.props as { publisher: Publisher };
+---
+<Base title={publisher.name}>
+  <article>
+    <PublisherHeader publisher={publisher} />
+    <h2>Edições publicadas</h2>
+    <PublisherEditionList editions={publisher.editions} />
+  </article>
+</Base>

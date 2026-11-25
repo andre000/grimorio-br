@@ -4,6 +4,7 @@ tipo: livro-basico
 edicoes:
   - ano: 1994
     idioma: pt-BR
+    editora: editora-de-exemplo
     onde_encontrar:
       - url: https://example.com/
         modalidade: acervo
@@ -11,6 +12,7 @@ edicoes:
         estado: ok
   - ano: 2015
     idioma: pt-BR
+    editora: editora-de-exemplo
     onde_encontrar:
       - url: https://example.org/
         modalidade: loja

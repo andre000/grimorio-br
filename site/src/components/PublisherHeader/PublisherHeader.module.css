@@ -1,0 +1,12 @@
+.header {
+  margin-bottom: var(--space-4);
+}
+
+.label {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.name {
+  margin-top: var(--space-1);
+}

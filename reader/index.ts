@@ -13,15 +13,31 @@ const whereToFindSchema = z.object({
   estado: z.enum(statusOptions),
 });
 
-const editionSchema = z.object({
-  ano: z.int(),
-  idioma: z.string(),
-  onde_encontrar: z
-    .array(whereToFindSchema)
-    .min(1, "A Edição precisa de ao menos um link de Onde encontrar."),
+const publisherSchema = z.object({
+  nome: z.string(),
 });
 
-function createWorkSchema(categories: Record<string, string>) {
+type NamesBySlug = Record<string, string>;
+
+function referenceTo(existingSlugs: ReadonlySet<string>, label: string, folder: string) {
+  return z.string().refine((slug) => existingSlugs.has(slug), {
+    error: (issue) => `${label} '${String(issue.input)}' não existe. Cadastre em ${folder}/${String(issue.input)}.md.`,
+  });
+}
+
+function createEditionSchema(publisherSlugs: ReadonlySet<string>) {
+  return z.object({
+    ano: z.int(),
+    idioma: z.string(),
+    editora: referenceTo(publisherSlugs, "Editora", "editoras"),
+    onde_encontrar: z
+      .array(whereToFindSchema)
+      .min(1, "A Edição precisa de ao menos um link de Onde encontrar."),
+  });
+}
+
+function createWorkSchema(categories: NamesBySlug, publisherSlugs: ReadonlySet<string>) {
+  const editionSchema = createEditionSchema(publisherSlugs);
   return z.object({
     titulo: z.string(),
     tipo: z.string().refine((category) => Object.hasOwn(categories, category), {
@@ -48,21 +64,37 @@ export type WhereToFind = {
   status: (typeof statusOptions)[number];
 };
 
+type NamedRef = { slug: string; name: string };
+
 export type Edition = {
   year: number;
   language: string;
+  publisher: NamedRef;
   whereToFind: WhereToFind[];
 };
 
 export type Work = {
   slug: string;
   title: string;
-  category: { slug: string; name: string };
+  category: NamedRef;
   notes: string;
   editions: Edition[];
 };
 
-export type Catalog = { works: Work[] };
+export type PublisherEdition = {
+  work: { slug: string; title: string };
+  year: number;
+  language: string;
+};
+
+export type Publisher = {
+  slug: string;
+  name: string;
+  notes: string;
+  editions: PublisherEdition[];
+};
+
+export type Catalog = { works: Work[]; publishers: Publisher[] };
 
 export type CatalogError = { file: string; field: string; reason: string };
 
@@ -104,49 +136,90 @@ function fieldName(path: readonly PropertyKey[]): string {
     .join("");
 }
 
-type WorkReadResult = { ok: true; work: Work } | { ok: false; errors: CatalogError[] };
+type Entry = { slug: string; file: string; data: unknown; body: string };
 
-function readWork(
-  worksDir: string,
-  fileName: string,
-  workSchema: WorkSchema,
-  categories: Record<string, string>,
-): WorkReadResult {
-  const file = `obras/${fileName}`;
-  const fail = (field: string, reason: string): WorkReadResult => ({ ok: false, errors: [{ file, field, reason }] });
+type ReadResult<T> = { ok: true; value: T } | { ok: false; errors: CatalogError[] };
+
+function readEntry(dir: string, folder: string, fileName: string): ReadResult<Entry> {
+  const file = `${folder}/${fileName}`;
+  const fail = (field: string, reason: string): ReadResult<Entry> => ({ ok: false, errors: [{ file, field, reason }] });
 
   const slug = basename(fileName, ".md");
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
     return fail("(nome do arquivo)", "Use só letras minúsculas sem acento, números e hífens. Ex.: lamina-de-cobre.md");
   }
 
-  let data: unknown;
-  let body: string;
   try {
-    ({ data, body } = splitFrontmatter(readFileSync(join(worksDir, fileName), "utf8")));
+    const { data, body } = splitFrontmatter(readFileSync(join(dir, folder, fileName), "utf8"));
+    return { ok: true, value: { slug, file, data, body } };
   } catch (error) {
     return fail("(frontmatter)", `O bloco entre --- não é YAML válido: ${(error as Error).message.split("\n")[0]}`);
   }
+}
 
-  const validation = workSchema.safeParse(data, { error: errorMessage });
-  if (!validation.success) {
-    return {
-      ok: false,
-      errors: validation.error.issues.map((issue) => ({ file, field: fieldName(issue.path), reason: issue.message })),
-    };
+function listMarkdownFiles(dir: string, folder: string): string[] {
+  return readdirSync(join(dir, folder)).filter((name) => name.endsWith(".md"));
+}
+
+function listSlugs(dir: string, folder: string): string[] {
+  return listMarkdownFiles(dir, folder).map((fileName) => basename(fileName, ".md"));
+}
+
+function readEntries<T>(
+  dir: string,
+  folder: string,
+  errors: CatalogError[],
+  parseEntry: (entry: Entry) => ReadResult<T>,
+): T[] {
+  const values: T[] = [];
+  for (const fileName of listMarkdownFiles(dir, folder)) {
+    const entry = readEntry(dir, folder, fileName);
+    const result = entry.ok ? parseEntry(entry.value) : entry;
+    if (result.ok) values.push(result.value);
+    else errors.push(...result.errors);
   }
+  return values;
+}
 
-  const raw = validation.data;
+function validate<S extends z.ZodType>(schema: S, entry: Entry): ReadResult<z.output<S>> {
+  const validation = schema.safeParse(entry.data, { error: errorMessage });
+  if (validation.success) return { ok: true, value: validation.data };
+  return {
+    ok: false,
+    errors: validation.error.issues.map((issue) => ({
+      file: entry.file,
+      field: fieldName(issue.path),
+      reason: issue.message,
+    })),
+  };
+}
+
+function parsePublisher(entry: Entry): ReadResult<Publisher> {
+  const result = validate(publisherSchema, entry);
+  if (!result.ok) return result;
+  return { ok: true, value: { slug: entry.slug, name: result.value.nome, notes: entry.body.trim(), editions: [] } };
+}
+
+function parseWork(
+  entry: Entry,
+  workSchema: WorkSchema,
+  categories: NamesBySlug,
+  publishers: NamesBySlug,
+): ReadResult<Work> {
+  const result = validate(workSchema, entry);
+  if (!result.ok) return result;
+  const raw = result.value;
   return {
     ok: true,
-    work: {
-      slug,
+    value: {
+      slug: entry.slug,
       title: raw.titulo,
       category: { slug: raw.tipo, name: categories[raw.tipo] as string },
-      notes: body.trim(),
+      notes: entry.body.trim(),
       editions: raw.edicoes.map((edition) => ({
         year: edition.ano,
         language: edition.idioma,
+        publisher: { slug: edition.editora, name: publishers[edition.editora] as string },
         whereToFind: edition.onde_encontrar.map((link) => ({
           url: link.url,
           access: link.modalidade,
@@ -158,26 +231,44 @@ function readWork(
   };
 }
 
+function attachEditionsToPublishers(works: Work[], publishers: Publisher[]): void {
+  const bySlug = new Map(publishers.map((publisher) => [publisher.slug, publisher]));
+  for (const work of works) {
+    for (const edition of work.editions) {
+      bySlug.get(edition.publisher.slug)?.editions.push({
+        work: { slug: work.slug, title: work.title },
+        year: edition.year,
+        language: edition.language,
+      });
+    }
+  }
+  for (const publisher of publishers) {
+    publisher.editions.sort((a, b) => a.year - b.year || a.work.title.localeCompare(b.work.title, "pt-BR"));
+  }
+}
+
 export function readCatalog(dir: string): CatalogResult {
-  const categoriesPath = join(dir, "tipos.yml");
-  const worksDir = join(dir, "obras");
   const errors: CatalogError[] = [];
+  const categoriesPath = join(dir, "tipos.yml");
   if (!existsSync(categoriesPath)) {
     errors.push({ file: "tipos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." });
   }
-  if (!existsSync(worksDir)) {
-    errors.push({ file: "obras/", field: "(pasta)", reason: "Pasta não encontrada." });
+  for (const folder of ["obras", "editoras"]) {
+    if (!existsSync(join(dir, folder))) {
+      errors.push({ file: `${folder}/`, field: "(pasta)", reason: "Pasta não encontrada." });
+    }
   }
   if (errors.length > 0) return { ok: false, errors };
 
-  const categories = parse(readFileSync(categoriesPath, "utf8")) as Record<string, string>;
-  const workSchema = createWorkSchema(categories);
-  const works: Work[] = [];
-  for (const fileName of readdirSync(worksDir).filter((name) => name.endsWith(".md"))) {
-    const result = readWork(worksDir, fileName, workSchema, categories);
-    if (result.ok) works.push(result.work);
-    else errors.push(...result.errors);
-  }
+  const categories = parse(readFileSync(categoriesPath, "utf8")) as NamesBySlug;
+  const publishers = readEntries(dir, "editoras", errors, parsePublisher);
+  const publisherNames: NamesBySlug = Object.fromEntries(
+    publishers.map((publisher) => [publisher.slug, publisher.name]),
+  );
+  const workSchema = createWorkSchema(categories, new Set(listSlugs(dir, "editoras")));
+  const works = readEntries(dir, "obras", errors, (entry) => parseWork(entry, workSchema, categories, publisherNames));
   if (errors.length > 0) return { ok: false, errors };
-  return { ok: true, catalog: { works } };
+
+  attachEditionsToPublishers(works, publishers);
+  return { ok: true, catalog: { works, publishers } };
 }

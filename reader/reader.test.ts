@@ -4,9 +4,9 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { readCatalog } from "./index.js";
 
-function createTestCatalog(files: Record<string, string>): string {
+function createTestCatalog(files: Record<string, string>, defaults = defaultFiles): string {
   const dir = mkdtempSync(join(tmpdir(), "catalog-"));
-  for (const [path, content] of Object.entries(files)) {
+  for (const [path, content] of Object.entries({ ...defaults, ...files })) {
     const fullPath = join(dir, path);
     mkdirSync(dirname(fullPath), { recursive: true });
     writeFileSync(fullPath, content);
@@ -19,12 +19,18 @@ livro-basico: Livro básico
 suplemento: Suplemento
 `;
 
+const defaultFiles: Record<string, string> = {
+  "tipos.yml": categories,
+  "editoras/dragao-de-papel.md": "---\nnome: Dragão de Papel\n---\n",
+};
+
 const validWork = `---
 titulo: Lâmina de Cobre
 tipo: livro-basico
 edicoes:
   - ano: 1994
     idioma: pt-BR
+    editora: dragao-de-papel
     onde_encontrar:
       - url: https://loja.exemplo/lamina
         modalidade: loja
@@ -37,7 +43,6 @@ Primeiro RPG da editora.
 describe("readCatalog", () => {
   it("resolves a valid Work with its Editions and links", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork,
     });
 
@@ -56,6 +61,7 @@ describe("readCatalog", () => {
               {
                 year: 1994,
                 language: "pt-BR",
+                publisher: { slug: "dragao-de-papel", name: "Dragão de Papel" },
                 whereToFind: [
                   {
                     url: "https://loja.exemplo/lamina",
@@ -68,13 +74,22 @@ describe("readCatalog", () => {
             ],
           },
         ],
+        publishers: [
+          {
+            slug: "dragao-de-papel",
+            name: "Dragão de Papel",
+            notes: "",
+            editions: [
+              { work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" }, year: 1994, language: "pt-BR" },
+            ],
+          },
+        ],
       },
     });
   });
 
   it("rejects a Category outside the list, naming the file and field", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork.replace("tipo: livro-basico", "tipo: supl."),
     });
 
@@ -92,7 +107,6 @@ describe("readCatalog", () => {
 
   it("rejects missing required fields, including inside an Edition", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork
         .replace("titulo: Lâmina de Cobre\n", "")
         .replace("    idioma: pt-BR\n", ""),
@@ -109,13 +123,13 @@ describe("readCatalog", () => {
 
   it("rejects an Edition without any WhereToFind", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": `---
 titulo: Lâmina de Cobre
 tipo: livro-basico
 edicoes:
   - ano: 1994
     idioma: pt-BR
+    editora: dragao-de-papel
     onde_encontrar: []
 ---
 `,
@@ -135,7 +149,6 @@ edicoes:
 
   it("rejects a Work without any Edition in Portuguese", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork.replace("idioma: pt-BR", "idioma: en"),
     });
 
@@ -153,10 +166,9 @@ edicoes:
 
   it("accepts Editions in other languages when one is in Portuguese", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork.replace(
         "edicoes:\n",
-        "edicoes:\n  - ano: 2001\n    idioma: en\n    onde_encontrar:\n      - url: https://store.example/blade\n        modalidade: loja\n        verificado_em: 2026-11-01\n        estado: ok\n",
+        "edicoes:\n  - ano: 2001\n    idioma: en\n    editora: dragao-de-papel\n    onde_encontrar:\n      - url: https://store.example/blade\n        modalidade: loja\n        verificado_em: 2026-11-01\n        estado: ok\n",
       ),
     });
 
@@ -165,7 +177,6 @@ edicoes:
 
   it("rejects a file name that is not a valid slug", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/Lâmina de Cobre.md": validWork,
     });
 
@@ -183,7 +194,6 @@ edicoes:
 
   it("explains in Portuguese when a value is not an accepted option", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork.replace("modalidade: loja", "modalidade: sebo"),
     });
 
@@ -201,7 +211,6 @@ edicoes:
 
   it("rejects a WhereToFind that is not http or https", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork.replace("https://loja.exemplo/lamina", "javascript:alert(1)"),
     });
 
@@ -219,7 +228,6 @@ edicoes:
 
   it("rejects a Work without any Edition with the right message", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": "---\ntitulo: Lâmina de Cobre\ntipo: livro-basico\nedicoes: []\n---\n",
     });
 
@@ -235,9 +243,76 @@ edicoes:
     });
   });
 
+  it("rejects an Edition whose Publisher does not exist", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("editora: dragao-de-papel", "editora: dragao-de-pano"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].editora",
+          reason: "Editora 'dragao-de-pano' não existe. Cadastre em editoras/dragao-de-pano.md.",
+        },
+      ],
+    });
+  });
+
+  it("rejects an Edition without a Publisher", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("    editora: dragao-de-papel\n", ""),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [{ file: "obras/lamina-de-cobre.md", field: "edicoes[0].editora", reason: "Campo obrigatório." }],
+    });
+  });
+
+  it("rejects an invalid Publisher file", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "editoras/sem-nome.md": "---\nfundada: 1990\n---\n",
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [{ file: "editoras/sem-nome.md", field: "nome", reason: "Campo obrigatório." }],
+    });
+  });
+
+  it("does not blame the Work when its Publisher file exists but is invalid", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "editoras/dragao-de-papel.md": "---\nfundada: 1990\n---\n",
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [{ file: "editoras/dragao-de-papel.md", field: "nome", reason: "Campo obrigatório." }],
+    });
+  });
+
+  it("lists every Edition of a Publisher across Works, oldest first", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "obras/cripta-de-vidro.md": validWork
+        .replace("titulo: Lâmina de Cobre", "titulo: Cripta de Vidro")
+        .replace("ano: 1994", "ano: 1990"),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.publishers[0]?.editions).toEqual([
+      { work: { slug: "cripta-de-vidro", title: "Cripta de Vidro" }, year: 1990, language: "pt-BR" },
+      { work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" }, year: 1994, language: "pt-BR" },
+    ]);
+  });
+
   it("reports every error in a file at once", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": validWork
         .replace("titulo: Lâmina de Cobre\n", "")
         .replace("tipo: livro-basico", "tipo: supl.")
@@ -268,21 +343,21 @@ edicoes:
     });
   });
 
-  it("reports a missing categories file or works folder", () => {
-    const dir = createTestCatalog({});
+  it("reports a missing categories file, works folder or publishers folder", () => {
+    const dir = createTestCatalog({}, {});
 
     expect(readCatalog(dir)).toEqual({
       ok: false,
       errors: [
         { file: "tipos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." },
         { file: "obras/", field: "(pasta)", reason: "Pasta não encontrada." },
+        { file: "editoras/", field: "(pasta)", reason: "Pasta não encontrada." },
       ],
     });
   });
 
   it("rejects invalid YAML frontmatter without crashing", () => {
     const dir = createTestCatalog({
-      "tipos.yml": categories,
       "obras/lamina-de-cobre.md": "---\ntitulo: [aberto\n---\n",
     });
 
