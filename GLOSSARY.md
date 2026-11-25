@@ -19,7 +19,7 @@ A categoria de uma Obra dentro de uma lista fixa (livro básico, suplemento, ave
 _Evitar_: Formato, categoria
 
 **Sistema**:
-O conjunto de regras que uma Obra usa, escolhido de uma lista fixa. É o principal jeito de agrupar Obras no catálogo.
+O conjunto de regras que uma Obra usa. Cada Sistema tem cadastro próprio, e é o principal jeito de agrupar Obras no catálogo.
 _Evitar_: Regras, engine, linha, jogo
 
 **Onde encontrar**:

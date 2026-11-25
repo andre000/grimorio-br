@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
+import WorkList from "../../components/WorkList/WorkList.astro";
+import { loadCatalog } from "../../catalog";
+import type { System } from "../../../../reader/index.ts";
+
+export function getStaticPaths() {
+  return loadCatalog().systems.map((system) => ({ params: { slug: system.slug }, props: { system } }));
+}
+
+const { system } = Astro.props as { system: System };
+---
+<Base title={system.name}>
+  <article>
+    <EntryHeader label="Sistema" name={system.name} notes={system.notes} />
+    <h2>Obras que usam este Sistema</h2>
+    <WorkList works={system.works} />
+  </article>
+</Base>

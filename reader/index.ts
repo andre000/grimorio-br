@@ -5,7 +5,15 @@ import { z } from "zod";
 
 const accessOptions = ["loja", "editora", "gratuito", "acervo"] as const;
 const statusOptions = ["ok", "quebrado"] as const;
-const dataFolders = ["obras", "editoras", "pessoas"] as const;
+const folders = { works: "obras", publishers: "editoras", people: "pessoas", systems: "sistemas" } as const;
+
+type ReferenceKind = Exclude<keyof typeof folders, "works">;
+
+const referenceLabels: Record<ReferenceKind, string> = {
+  publishers: "Editora",
+  people: "Pessoa",
+  systems: "Sistema",
+};
 const homeCountry = "BR";
 
 function isForeign(originCountry: unknown): boolean {
@@ -25,11 +33,12 @@ const namedEntrySchema = z.object({
 
 type NamesBySlug = Record<string, string>;
 
-type KnownSlugs = { publishers: ReadonlySet<string>; people: ReadonlySet<string> };
+type KnownSlugs = Record<ReferenceKind, ReadonlySet<string>>;
 
-function referenceTo(existingSlugs: ReadonlySet<string>, label: string, folder: string) {
-  return z.string().refine((slug) => existingSlugs.has(slug), {
-    error: (issue) => `${label} '${String(issue.input)}' não existe. Cadastre em ${folder}/${String(issue.input)}.md.`,
+function referenceTo(known: KnownSlugs, kind: ReferenceKind) {
+  return z.string().refine((slug) => known[kind].has(slug), {
+    error: (issue) =>
+      `${referenceLabels[kind]} '${String(issue.input)}' não existe. Confira a grafia ou cadastre em ${folders[kind]}/${String(issue.input)}.md.`,
   });
 }
 
@@ -37,8 +46,8 @@ function createEditionSchema(known: KnownSlugs) {
   return z.object({
     ano: z.int(),
     idioma: z.string(),
-    editora: referenceTo(known.publishers, "Editora", "editoras"),
-    tradutores: z.array(referenceTo(known.people, "Pessoa", "pessoas")).optional(),
+    editora: referenceTo(known, "publishers"),
+    tradutores: z.array(referenceTo(known, "people")).optional(),
     onde_encontrar: z
       .array(whereToFindSchema)
       .min(1, "A Edição precisa de ao menos um link de Onde encontrar."),
@@ -54,9 +63,10 @@ function createWorkSchema(categories: NamesBySlug, known: KnownSlugs) {
         error: (issue) =>
           `Tipo '${String(issue.input)}' não existe. Aceitos: ${Object.keys(categories).join(", ")}.`,
       }),
+      sistema: referenceTo(known, "systems"),
       pais_de_origem: z.string().regex(/^[A-Z]{2}$/, "Use o código de 2 letras do país. Ex.: BR, US, FR."),
       autores: z
-        .array(referenceTo(known.people, "Pessoa", "pessoas"))
+        .array(referenceTo(known, "people"))
         .min(1, "A Obra precisa de ao menos um Autor."),
       edicoes: z.array(editionSchema).min(1, "A Obra precisa de ao menos uma Edição.").refine(
         (editions) =>
@@ -109,6 +119,7 @@ export type Work = {
   slug: string;
   title: string;
   category: NamedRef;
+  system: NamedRef;
   originCountry: string;
   isForeignWork: boolean;
   authors: NamedRef[];
@@ -128,7 +139,9 @@ export type Publisher = NamedEntry & { editions: EditionSummary[] };
 
 export type Person = NamedEntry & { authoredWorks: WorkRef[]; translatedEditions: EditionSummary[] };
 
-export type Catalog = { works: Work[]; publishers: Publisher[]; people: Person[] };
+export type System = NamedEntry & { works: WorkRef[] };
+
+export type Catalog = { works: Work[]; publishers: Publisher[]; people: Person[]; systems: System[] };
 
 export type CatalogError = { file: string; field: string; reason: string };
 
@@ -234,7 +247,7 @@ function parseNamedEntry(entry: Entry): ReadResult<NamedEntry> {
   return { ok: true, value: { slug: entry.slug, name: result.value.nome, notes: entry.body.trim() } };
 }
 
-type Names = { categories: NamesBySlug; publishers: NamesBySlug; people: NamesBySlug };
+type Names = Record<ReferenceKind | "categories", NamesBySlug>;
 
 function namesOf(entries: NamedEntry[]): NamesBySlug {
   return Object.fromEntries(entries.map((entry) => [entry.slug, entry.name]));
@@ -254,6 +267,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
       slug: entry.slug,
       title: raw.titulo,
       category: { slug: raw.tipo, name: names.categories[raw.tipo] as string },
+      system: { slug: raw.sistema, name: names.systems[raw.sistema] as string },
       originCountry: raw.pais_de_origem,
       isForeignWork: isForeign(raw.pais_de_origem),
       authors: refsTo(raw.autores, names.people),
@@ -298,6 +312,13 @@ function toPublisher(entry: NamedEntry, works: Work[]): Publisher {
   return { ...entry, editions: summarizeEditions(works, (edition) => edition.publisher.slug === entry.slug) };
 }
 
+function toSystem(entry: NamedEntry, works: Work[]): System {
+  return {
+    ...entry,
+    works: works.filter((work) => work.system.slug === entry.slug).map(workRef).sort(byTitle),
+  };
+}
+
 function toPerson(entry: NamedEntry, works: Work[]): Person {
   return {
     ...entry,
@@ -317,7 +338,7 @@ export function readCatalog(dir: string): CatalogResult {
   if (!existsSync(categoriesPath)) {
     errors.push({ file: "tipos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." });
   }
-  for (const folder of dataFolders) {
+  for (const folder of Object.values(folders)) {
     if (!existsSync(join(dir, folder))) {
       errors.push({ file: `${folder}/`, field: "(pasta)", reason: "Pasta não encontrada." });
     }
@@ -325,22 +346,35 @@ export function readCatalog(dir: string): CatalogResult {
   if (errors.length > 0) return { ok: false, errors };
 
   const categories = parse(readFileSync(categoriesPath, "utf8")) as NamesBySlug;
-  const publisherEntries = readEntries(dir, "editoras", errors, parseNamedEntry);
-  const personEntries = readEntries(dir, "pessoas", errors, parseNamedEntry);
-  const names: Names = { categories, publishers: namesOf(publisherEntries), people: namesOf(personEntries) };
-  const workSchema = createWorkSchema(categories, {
-    publishers: new Set(listSlugs(dir, "editoras")),
-    people: new Set(listSlugs(dir, "pessoas")),
-  });
-  const works = readEntries(dir, "obras", errors, (entry) => parseWork(entry, workSchema, names));
+  const readNamed = (kind: ReferenceKind) => readEntries(dir, folders[kind], errors, parseNamedEntry);
+  const entries: Record<ReferenceKind, NamedEntry[]> = {
+    publishers: readNamed("publishers"),
+    people: readNamed("people"),
+    systems: readNamed("systems"),
+  };
+  const existingSlugs = (kind: ReferenceKind) => new Set(listSlugs(dir, folders[kind]));
+  const known: KnownSlugs = {
+    publishers: existingSlugs("publishers"),
+    people: existingSlugs("people"),
+    systems: existingSlugs("systems"),
+  };
+  const names: Names = {
+    categories,
+    publishers: namesOf(entries.publishers),
+    people: namesOf(entries.people),
+    systems: namesOf(entries.systems),
+  };
+  const workSchema = createWorkSchema(categories, known);
+  const works = readEntries(dir, folders.works, errors, (entry) => parseWork(entry, workSchema, names));
   if (errors.length > 0) return { ok: false, errors };
 
   return {
     ok: true,
     catalog: {
       works,
-      publishers: publisherEntries.map((entry) => toPublisher(entry, works)),
-      people: personEntries.map((entry) => toPerson(entry, works)),
+      publishers: entries.publishers.map((entry) => toPublisher(entry, works)),
+      people: entries.people.map((entry) => toPerson(entry, works)),
+      systems: entries.systems.map((entry) => toSystem(entry, works)),
     },
   };
 }

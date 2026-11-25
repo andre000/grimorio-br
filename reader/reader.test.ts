@@ -23,11 +23,13 @@ const defaultFiles: Record<string, string> = {
   "tipos.yml": categories,
   "editoras/dragao-de-papel.md": "---\nnome: Dragão de Papel\n---\n",
   "pessoas/ana-lima.md": "---\nnome: Ana Lima\n---\n",
+  "sistemas/regras-de-cobre.md": "---\nnome: Regras de Cobre\n---\n",
 };
 
 const validWork = `---
 titulo: Lâmina de Cobre
 tipo: livro-basico
+sistema: regras-de-cobre
 pais_de_origem: BR
 autores: [ana-lima]
 edicoes:
@@ -59,6 +61,7 @@ describe("readCatalog", () => {
             slug: "lamina-de-cobre",
             title: "Lâmina de Cobre",
             category: { slug: "livro-basico", name: "Livro básico" },
+            system: { slug: "regras-de-cobre", name: "Regras de Cobre" },
             originCountry: "BR",
             isForeignWork: false,
             authors: [{ slug: "ana-lima", name: "Ana Lima" }],
@@ -98,6 +101,14 @@ describe("readCatalog", () => {
             notes: "",
             authoredWorks: [{ slug: "lamina-de-cobre", title: "Lâmina de Cobre" }],
             translatedEditions: [],
+          },
+        ],
+        systems: [
+          {
+            slug: "regras-de-cobre",
+            name: "Regras de Cobre",
+            notes: "",
+            works: [{ slug: "lamina-de-cobre", title: "Lâmina de Cobre" }],
           },
         ],
       },
@@ -142,6 +153,7 @@ describe("readCatalog", () => {
       "obras/lamina-de-cobre.md": `---
 titulo: Lâmina de Cobre
 tipo: livro-basico
+sistema: regras-de-cobre
 pais_de_origem: BR
 autores: [ana-lima]
 edicoes:
@@ -246,7 +258,7 @@ edicoes:
 
   it("rejects a Work without any Edition with the right message", () => {
     const dir = createTestCatalog({
-      "obras/lamina-de-cobre.md": "---\ntitulo: Lâmina de Cobre\ntipo: livro-basico\npais_de_origem: BR\nautores: [ana-lima]\nedicoes: []\n---\n",
+      "obras/lamina-de-cobre.md": "---\ntitulo: Lâmina de Cobre\ntipo: livro-basico\nsistema: regras-de-cobre\npais_de_origem: BR\nautores: [ana-lima]\nedicoes: []\n---\n",
     });
 
     expect(readCatalog(dir)).toEqual({
@@ -272,7 +284,7 @@ edicoes:
         {
           file: "obras/lamina-de-cobre.md",
           field: "edicoes[0].editora",
-          reason: "Editora 'dragao-de-pano' não existe. Cadastre em editoras/dragao-de-pano.md.",
+          reason: "Editora 'dragao-de-pano' não existe. Confira a grafia ou cadastre em editoras/dragao-de-pano.md.",
         },
       ],
     });
@@ -371,7 +383,7 @@ edicoes:
         {
           file: "obras/lamina-de-cobre.md",
           field: "autores[1]",
-          reason: "Pessoa 'joao-sem-cadastro' não existe. Cadastre em pessoas/joao-sem-cadastro.md.",
+          reason: "Pessoa 'joao-sem-cadastro' não existe. Confira a grafia ou cadastre em pessoas/joao-sem-cadastro.md.",
         },
       ],
     });
@@ -390,7 +402,7 @@ edicoes:
         {
           file: "obras/blade-of-iron.md",
           field: "edicoes[0].tradutores[0]",
-          reason: "Pessoa 'carla-sem-cadastro' não existe. Cadastre em pessoas/carla-sem-cadastro.md.",
+          reason: "Pessoa 'carla-sem-cadastro' não existe. Confira a grafia ou cadastre em pessoas/carla-sem-cadastro.md.",
         },
       ],
     });
@@ -441,6 +453,48 @@ edicoes:
     });
   });
 
+  it("rejects a Work without a System or with one that does not exist", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("sistema: regras-de-cobre\n", ""),
+      "obras/cripta-de-vidro.md": validWork.replace("sistema: regras-de-cobre", "sistema: regras-de-vidro"),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok).toBe(false);
+    expect(!result.ok && result.errors).toEqual(
+      expect.arrayContaining([
+        { file: "obras/lamina-de-cobre.md", field: "sistema", reason: "Campo obrigatório." },
+        {
+          file: "obras/cripta-de-vidro.md",
+          field: "sistema",
+          reason: "Sistema 'regras-de-vidro' não existe. Confira a grafia ou cadastre em sistemas/regras-de-vidro.md.",
+        },
+      ]),
+    );
+    expect(!result.ok && result.errors).toHaveLength(2);
+  });
+
+  it("lists the Works of each System by title", () => {
+    const dir = createTestCatalog({
+      "sistemas/sistema-livre.md": "---\nnome: Sistema Livre\n---\n",
+      "obras/lamina-de-cobre.md": validWork,
+      "obras/cripta-de-vidro.md": validWork.replace("titulo: Lâmina de Cobre", "titulo: Cripta de Vidro"),
+      "obras/torre-de-sal.md": validWork
+        .replace("titulo: Lâmina de Cobre", "titulo: Torre de Sal")
+        .replace("sistema: regras-de-cobre", "sistema: sistema-livre"),
+    });
+
+    const result = readCatalog(dir);
+    const worksOf = (slug: string) => result.ok && result.catalog.systems.find((system) => system.slug === slug)?.works;
+
+    expect(worksOf("regras-de-cobre")).toEqual([
+      { slug: "cripta-de-vidro", title: "Cripta de Vidro" },
+      { slug: "lamina-de-cobre", title: "Lâmina de Cobre" },
+    ]);
+    expect(worksOf("sistema-livre")).toEqual([{ slug: "torre-de-sal", title: "Torre de Sal" }]);
+  });
+
   it("reports every error in a file at once", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork
@@ -483,6 +537,7 @@ edicoes:
         { file: "obras/", field: "(pasta)", reason: "Pasta não encontrada." },
         { file: "editoras/", field: "(pasta)", reason: "Pasta não encontrada." },
         { file: "pessoas/", field: "(pasta)", reason: "Pasta não encontrada." },
+        { file: "sistemas/", field: "(pasta)", reason: "Pasta não encontrada." },
       ],
     });
   });

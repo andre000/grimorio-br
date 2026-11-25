@@ -1,6 +1,7 @@
 ---
 titulo: Obra de Exemplo
 tipo: livro-basico
+sistema: sistema-de-exemplo
 pais_de_origem: BR
 autores: [pessoa-de-exemplo]
 edicoes:

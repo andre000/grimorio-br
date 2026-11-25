@@ -16,6 +16,7 @@ const { work } = Astro.props;
     <p class={styles.category}>{work.category.name}</p>
     <h1 class={styles.title}>{work.title}</h1>
     <p class={styles.meta}>Autoria: <PersonLinks people={work.authors} /></p>
+    <p class={styles.meta}>Sistema: <a href={`/sistemas/${work.system.slug}/`}>{work.system.name}</a></p>
     <p class={styles.meta}>País de origem: {work.originCountry}{work.isForeignWork && " · Obra estrangeira"}</p>
     {work.notes && <p>{work.notes}</p>}
   </div>
