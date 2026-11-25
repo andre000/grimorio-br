@@ -27,7 +27,7 @@ edicoes:
     idioma: pt-BR
     onde_encontrar:
       - url: https://loja.exemplo/lamina
-        tipo: loja
+        modalidade: loja
         verificado_em: 2026-11-01
         estado: ok
 ---
@@ -59,7 +59,7 @@ describe("lerCatalogo", () => {
                 ondeEncontrar: [
                   {
                     url: "https://loja.exemplo/lamina",
-                    tipo: "loja",
+                    modalidade: "loja",
                     verificadoEm: "2026-11-01",
                     estado: "ok",
                   },
@@ -156,7 +156,7 @@ edicoes:
       "tipos.yml": tipos,
       "obras/lamina-de-cobre.md": obraValida.replace(
         "edicoes:\n",
-        "edicoes:\n  - ano: 2001\n    idioma: en\n    onde_encontrar:\n      - url: https://store.example/blade\n        tipo: loja\n        verificado_em: 2026-11-01\n        estado: ok\n",
+        "edicoes:\n  - ano: 2001\n    idioma: en\n    onde_encontrar:\n      - url: https://store.example/blade\n        modalidade: loja\n        verificado_em: 2026-11-01\n        estado: ok\n",
       ),
     });
 
@@ -184,7 +184,7 @@ edicoes:
   it("explica em português quando um valor está fora das opções aceitas", () => {
     const pasta = catalogoDeTeste({
       "tipos.yml": tipos,
-      "obras/lamina-de-cobre.md": obraValida.replace("tipo: loja", "tipo: sebo"),
+      "obras/lamina-de-cobre.md": obraValida.replace("modalidade: loja", "modalidade: sebo"),
     });
 
     expect(lerCatalogo(pasta)).toEqual({
@@ -192,7 +192,7 @@ edicoes:
       erros: [
         {
           arquivo: "obras/lamina-de-cobre.md",
-          campo: "edicoes[0].onde_encontrar[0].tipo",
+          campo: "edicoes[0].onde_encontrar[0].modalidade",
           motivo: "Valor 'sebo' não aceito. Aceitos: loja, editora, gratuito, acervo.",
         },
       ],
@@ -213,6 +213,69 @@ edicoes:
           campo: "edicoes[0].onde_encontrar[0].url",
           motivo: "Formato inválido: esperado um link (https://…).",
         },
+      ],
+    });
+  });
+
+  it("recusa uma Obra sem nenhuma Edição com a mensagem certa", () => {
+    const pasta = catalogoDeTeste({
+      "tipos.yml": tipos,
+      "obras/lamina-de-cobre.md": "---\ntitulo: Lâmina de Cobre\ntipo: livro-basico\nedicoes: []\n---\n",
+    });
+
+    expect(lerCatalogo(pasta)).toEqual({
+      ok: false,
+      erros: [
+        {
+          arquivo: "obras/lamina-de-cobre.md",
+          campo: "edicoes",
+          motivo: "A Obra precisa de ao menos uma Edição.",
+        },
+      ],
+    });
+  });
+
+  it("mostra todos os erros de um arquivo de uma vez", () => {
+    const pasta = catalogoDeTeste({
+      "tipos.yml": tipos,
+      "obras/lamina-de-cobre.md": obraValida
+        .replace("titulo: Lâmina de Cobre\n", "")
+        .replace("tipo: livro-basico", "tipo: supl.")
+        .replace("idioma: pt-BR", "idioma: en")
+        .replace("estado: ok", "estado: talvez"),
+    });
+
+    expect(lerCatalogo(pasta)).toEqual({
+      ok: false,
+      erros: [
+        { arquivo: "obras/lamina-de-cobre.md", campo: "titulo", motivo: "Campo obrigatório." },
+        {
+          arquivo: "obras/lamina-de-cobre.md",
+          campo: "tipo",
+          motivo: "Tipo 'supl.' não existe. Aceitos: livro-basico, suplemento.",
+        },
+        {
+          arquivo: "obras/lamina-de-cobre.md",
+          campo: "edicoes[0].onde_encontrar[0].estado",
+          motivo: "Valor 'talvez' não aceito. Aceitos: ok, quebrado.",
+        },
+        {
+          arquivo: "obras/lamina-de-cobre.md",
+          campo: "edicoes",
+          motivo: "A Obra precisa de ao menos uma Edição em português.",
+        },
+      ],
+    });
+  });
+
+  it("avisa quando falta o arquivo de Tipos ou a pasta de Obras", () => {
+    const pasta = catalogoDeTeste({});
+
+    expect(lerCatalogo(pasta)).toEqual({
+      ok: false,
+      erros: [
+        { arquivo: "tipos.yml", campo: "(arquivo)", motivo: "Arquivo não encontrado." },
+        { arquivo: "obras/", campo: "(pasta)", motivo: "Pasta não encontrada." },
       ],
     });
   });

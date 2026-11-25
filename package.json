@@ -17,5 +17,11 @@
     "@types/node": "^26.6.10",
     "typescript": "^7.0.2",
     "vitest": "^3.2.7"
+  },
+  "packageManager": "pnpm@10.3.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }

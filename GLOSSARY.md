@@ -23,8 +23,12 @@ O conjunto de regras que uma Obra usa, escolhido de uma lista fixa. É o princip
 _Evitar_: Regras, engine, linha, jogo
 
 **Onde encontrar**:
-Um link externo de uma Edição, com um tipo (loja, editora, gratuito, acervo) e a data da última verificação. Nunca é um arquivo hospedado pelo catálogo.
+Um link externo de uma Edição, com uma Modalidade e a data da última verificação. Nunca é um arquivo hospedado pelo catálogo.
 _Evitar_: Download, baixar, link de compra
+
+**Modalidade**:
+O jeito de acessar uma Edição por um Onde encontrar: loja, editora, gratuito ou acervo.
+_Evitar_: Tipo de link, canal
 
 **Obra estrangeira**:
 Uma Obra criada fora do Brasil.

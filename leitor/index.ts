@@ -1,45 +1,54 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 
-const linkSchema = z.object({
+const modalidades = ["loja", "editora", "gratuito", "acervo"] as const;
+const estados = ["ok", "quebrado"] as const;
+
+const ondeEncontrarSchema = z.object({
   url: z.url({ protocol: /^https?$/ }),
-  tipo: z.enum(["loja", "editora", "gratuito", "acervo"]),
+  modalidade: z.enum(modalidades),
   verificado_em: z.iso.date(),
-  estado: z.enum(["ok", "quebrado"]),
+  estado: z.enum(estados),
 });
 
 const edicaoSchema = z.object({
   ano: z.int(),
   idioma: z.string(),
   onde_encontrar: z
-    .array(linkSchema)
+    .array(ondeEncontrarSchema)
     .min(1, "A Edição precisa de ao menos um link de Onde encontrar."),
 });
 
-const obraSchema = z.object({
-  titulo: z.string(),
-  tipo: z.string(),
-  edicoes: z
-    .array(edicaoSchema)
-    .refine(
-      (edicoes) => edicoes.some((edicao) => /^pt(-|$)/.test(edicao.idioma)),
-      "A Obra precisa de ao menos uma Edição em português.",
+function criarObraSchema(tipos: Record<string, string>) {
+  return z.object({
+    titulo: z.string(),
+    tipo: z.string().refine((tipo) => Object.hasOwn(tipos, tipo), {
+      error: (issue) => `Tipo '${String(issue.input)}' não existe. Aceitos: ${Object.keys(tipos).join(", ")}.`,
+    }),
+    edicoes: z.array(edicaoSchema).min(1, "A Obra precisa de ao menos uma Edição.").refine(
+      (edicoes) =>
+        edicoes.length === 0 ||
+        edicoes.some((edicao) => typeof edicao?.idioma !== "string" || /^pt(-|$)/.test(edicao.idioma)),
+      { message: "A Obra precisa de ao menos uma Edição em português.", when: () => true },
     ),
-});
+  });
+}
 
-export type Link = {
+export type Modalidade = (typeof modalidades)[number];
+
+export type OndeEncontrar = {
   url: string;
-  tipo: "loja" | "editora" | "gratuito" | "acervo";
+  modalidade: Modalidade;
   verificadoEm: string;
-  estado: "ok" | "quebrado";
+  estado: (typeof estados)[number];
 };
 
 export type Edicao = {
   ano: number;
   idioma: string;
-  ondeEncontrar: Link[];
+  ondeEncontrar: OndeEncontrar[];
 };
 
 export type Obra = {
@@ -92,68 +101,80 @@ function nomeDoCampo(caminho: readonly PropertyKey[]): string {
     .join("");
 }
 
+type ObraLida = { ok: true; obra: Obra } | { ok: false; erros: Erro[] };
+
+function lerObra(
+  pastaObras: string,
+  nome: string,
+  obraSchema: ReturnType<typeof criarObraSchema>,
+  tipos: Record<string, string>,
+): ObraLida {
+  const arquivo = `obras/${nome}`;
+  const falha = (campo: string, motivo: string): ObraLida => ({ ok: false, erros: [{ arquivo, campo, motivo }] });
+
+  const slug = basename(nome, ".md");
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
+    return falha("(nome do arquivo)", "Use só letras minúsculas sem acento, números e hífens. Ex.: lamina-de-cobre.md");
+  }
+
+  let dados: unknown;
+  let corpo: string;
+  try {
+    ({ dados, corpo } = separarFrontmatter(readFileSync(join(pastaObras, nome), "utf8")));
+  } catch (erro) {
+    return falha("(frontmatter)", `O bloco entre --- não é YAML válido: ${(erro as Error).message.split("\n")[0]}`);
+  }
+
+  const validacao = obraSchema.safeParse(dados, { error: mensagemDeErro });
+  if (!validacao.success) {
+    return {
+      ok: false,
+      erros: validacao.error.issues.map((issue) => ({ arquivo, campo: nomeDoCampo(issue.path), motivo: issue.message })),
+    };
+  }
+
+  const obra = validacao.data;
+  return {
+    ok: true,
+    obra: {
+      slug,
+      titulo: obra.titulo,
+      tipo: { slug: obra.tipo, nome: tipos[obra.tipo] as string },
+      notas: corpo.trim(),
+      edicoes: obra.edicoes.map((edicao) => ({
+        ano: edicao.ano,
+        idioma: edicao.idioma,
+        ondeEncontrar: edicao.onde_encontrar.map((link) => ({
+          url: link.url,
+          modalidade: link.modalidade,
+          verificadoEm: link.verificado_em,
+          estado: link.estado,
+        })),
+      })),
+    },
+  };
+}
+
 export function lerCatalogo(pasta: string): Resultado {
-  const tipos = parse(readFileSync(join(pasta, "tipos.yml"), "utf8")) as Record<string, string>;
+  const caminhoTipos = join(pasta, "tipos.yml");
   const pastaObras = join(pasta, "obras");
   const erros: Erro[] = [];
-  const obras = readdirSync(pastaObras)
-    .filter((nome) => nome.endsWith(".md"))
-    .flatMap((nome): Obra[] => {
-      const arquivo = `obras/${nome}`;
-      const slug = basename(nome, ".md");
-      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
-        erros.push({
-          arquivo,
-          campo: "(nome do arquivo)",
-          motivo: "Use só letras minúsculas sem acento, números e hífens. Ex.: lamina-de-cobre.md",
-        });
-        return [];
-      }
-      let dados: unknown;
-      let corpo: string;
-      try {
-        ({ dados, corpo } = separarFrontmatter(readFileSync(join(pastaObras, nome), "utf8")));
-      } catch (erro) {
-        erros.push({
-          arquivo,
-          campo: "(frontmatter)",
-          motivo: `O bloco entre --- não é YAML válido: ${(erro as Error).message.split("\n")[0]}`,
-        });
-        return [];
-      }
-      const validacao = obraSchema.safeParse(dados, { error: mensagemDeErro });
-      if (!validacao.success) {
-        for (const issue of validacao.error.issues) {
-          erros.push({ arquivo, campo: nomeDoCampo(issue.path), motivo: issue.message });
-        }
-        return [];
-      }
-      const obra = validacao.data;
-      if (!Object.hasOwn(tipos, obra.tipo)) {
-        erros.push({
-          arquivo,
-          campo: "tipo",
-          motivo: `Tipo '${obra.tipo}' não existe. Aceitos: ${Object.keys(tipos).join(", ")}.`,
-        });
-        return [];
-      }
-      return [{
-        slug,
-        titulo: obra.titulo,
-        tipo: { slug: obra.tipo, nome: tipos[obra.tipo] ?? obra.tipo },
-        notas: corpo.trim(),
-        edicoes: obra.edicoes.map((edicao) => ({
-          ano: edicao.ano,
-          idioma: edicao.idioma,
-          ondeEncontrar: edicao.onde_encontrar.map((link) => ({
-            url: link.url,
-            tipo: link.tipo,
-            verificadoEm: link.verificado_em,
-            estado: link.estado,
-          })),
-        })),
-      }];
-    });
+  if (!existsSync(caminhoTipos)) {
+    erros.push({ arquivo: "tipos.yml", campo: "(arquivo)", motivo: "Arquivo não encontrado." });
+  }
+  if (!existsSync(pastaObras)) {
+    erros.push({ arquivo: "obras/", campo: "(pasta)", motivo: "Pasta não encontrada." });
+  }
+  if (erros.length > 0) return { ok: false, erros };
+
+  const tipos = parse(readFileSync(caminhoTipos, "utf8")) as Record<string, string>;
+  const obraSchema = criarObraSchema(tipos);
+  const obras: Obra[] = [];
+  for (const nome of readdirSync(pastaObras).filter((nome) => nome.endsWith(".md"))) {
+    const lida = lerObra(pastaObras, nome, obraSchema, tipos);
+    if (lida.ok) obras.push(lida.obra);
+    else erros.push(...lida.erros);
+  }
   if (erros.length > 0) return { ok: false, erros };
   return { ok: true, catalogo: { obras } };
 }

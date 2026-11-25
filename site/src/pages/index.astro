@@ -1,8 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import { catalogo } from "../catalogo";
+import { carregarCatalogo } from "../catalogo";
 
-const obras = [...catalogo().obras].sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+const obras = [...carregarCatalogo().obras].sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
 ---
 <Base>
   <h1>Obras</h1>

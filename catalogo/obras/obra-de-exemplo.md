@@ -6,14 +6,14 @@ edicoes:
     idioma: pt-BR
     onde_encontrar:
       - url: https://example.com/
-        tipo: acervo
+        modalidade: acervo
         verificado_em: 2026-11-25
         estado: ok
   - ano: 2015
     idioma: pt-BR
     onde_encontrar:
       - url: https://example.org/
-        tipo: loja
+        modalidade: loja
         verificado_em: 2026-11-25
         estado: quebrado
 ---

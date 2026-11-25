@@ -24,7 +24,7 @@ Um site estático, aberto e sem fins lucrativos, que cataloga Obras de RPG brasi
 4. Como jogador, quero filtrar só Obras brasileiras, para conhecer a produção nacional.
 5. Como jogador, quero ver Obras estrangeiras que têm Edição em português, para saber o que posso ler no meu idioma.
 6. Como jogador, quero ver na página da Obra todos os links de "Onde encontrar" de cada Edição, para saber onde comprar ou acessar.
-7. Como jogador, quero ver o tipo de cada link (loja, editora, gratuito, acervo), para saber antes de clicar se é pago ou grátis.
+7. Como jogador, quero ver a Modalidade de cada link (loja, editora, gratuito, acervo), para saber antes de clicar se é pago ou grátis.
 8. Como jogador, quero ver quando cada link foi verificado pela última vez, para saber se posso confiar nele.
 9. Como jogador, quero saber quando um link está quebrado, para não perder tempo clicando nele.
 10. Como jogador, quero abrir a página de um Sistema e ver todas as Obras que o usam, para explorar um jogo de que gostei.
@@ -77,7 +77,7 @@ Um site estático, aberto e sem fins lucrativos, que cataloga Obras de RPG brasi
 - **Autor** e **Tradutor** são papéis de uma Pessoa, não cadastros separados.
 - Campos obrigatórios da Obra: título, Tipo, Sistema, ao menos um Autor, país de origem, ao menos uma Edição. Opcionais: ambientação/gênero e notas.
 - Campos obrigatórios da Edição: ano, Editora, idioma e ao menos um "Onde encontrar". Opcionais: número da edição, Tradutor, ISBN e notas.
-- Cada "Onde encontrar" tem: URL, tipo (loja, editora, gratuito ou acervo), data de "verificado em" e um estado (ok ou quebrado).
+- Cada "Onde encontrar" tem: URL, Modalidade (loja, editora, gratuito ou acervo), data de "verificado em" e um estado (ok ou quebrado).
 - Uma **Obra estrangeira** é uma Obra cujo país de origem não é o Brasil.
 - Toda Obra, brasileira ou estrangeira, só entra no catálogo se tiver ao menos uma Edição em português.
 - O Tradutor só pode aparecer em Edição de Obra estrangeira.
