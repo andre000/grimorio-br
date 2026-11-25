@@ -1,0 +1,186 @@
+# Como contribuir com o Grimório BR
+
+O Grimório BR é um catálogo aberto de RPGs brasileiros e de Edições publicadas em português. Ele só aponta para fora: guarda informações e links, nunca arquivos.
+
+Você não precisa saber programar para contribuir. Cada Obra é um arquivo de texto, e você edita esse arquivo direto pelo site do GitHub.
+
+## O que entra no catálogo
+
+- Obras brasileiras e Obras estrangeiras que tenham ao menos uma Edição em português.
+- Links para onde encontrar cada Edição: lojas, sites de editoras, páginas gratuitas e acervos.
+
+## O que não entra
+
+- PDFs, imagens de capa ou qualquer arquivo de terceiros.
+- Links para cópias não autorizadas.
+- Obras sem nenhuma Edição em português.
+
+## As palavras que usamos
+
+| Termo | O que é |
+|---|---|
+| **Obra** | Um livro de RPG como criação: o livro básico de um jogo, um suplemento, uma aventura. |
+| **Edição** | Uma publicação concreta de uma Obra, com ano, Editora e idioma. Uma Obra pode ter várias. |
+| **Onde encontrar** | Um link externo de uma Edição. |
+| **Modalidade** | O jeito de acessar a Edição por um link: `loja`, `editora`, `gratuito` ou `acervo`. |
+| **Tipo** | A classe da Obra: livro básico, suplemento, aventura… A lista fica em `catalogo/tipos.yml`. |
+| **Sistema** | O conjunto de regras que a Obra usa. |
+| **Editora** | Quem publica uma Edição. |
+| **Pessoa** | Alguém que participa de Obras, como **Autor** ou como **Tradutor**. |
+| **Obra estrangeira** | Uma Obra criada fora do Brasil. |
+
+O glossário completo está em [`GLOSSARY.md`](GLOSSARY.md).
+
+## Onde ficam os arquivos
+
+```
+catalogo/
+├── obras/       uma Obra por arquivo, com as suas Edições dentro
+├── editoras/    uma Editora por arquivo
+├── pessoas/     uma Pessoa por arquivo
+├── sistemas/    um Sistema por arquivo
+├── tipos.yml    a lista de Tipos aceitos
+├── modelos/     modelos para copiar
+└── LICENSE      a licença dos dados (CC BY 4.0)
+```
+
+## O nome do arquivo
+
+O nome do arquivo vira o endereço da página e **nunca muda** depois de publicado. Use só letras minúsculas sem acento, números e hífens, sem hífen no começo, no fim ou repetido:
+
+- ✅ `lamina-de-cobre.md`
+- ❌ `Lâmina de Cobre.md`
+
+Para citar uma Editora, Pessoa ou Sistema dentro de uma Obra, use o nome do arquivo dela, sem o `.md`. Por exemplo, `editora: dragao-de-papel` aponta para `catalogo/editoras/dragao-de-papel.md`.
+
+## Cadastrar uma Obra
+
+1. Confira na busca do site se a Obra já existe. Se existir, veja [Adicionar uma Edição](#adicionar-uma-edição).
+2. Confira se a Editora, as Pessoas e o Sistema já existem em `catalogo/`. Se faltar algum, cadastre antes. Veja [Cadastrar uma Editora, Pessoa ou Sistema](#cadastrar-uma-editora-pessoa-ou-sistema).
+3. No GitHub, abra a pasta `catalogo/obras/` e clique em **Add file → Create new file**.
+4. Dê o nome do arquivo, por exemplo `lamina-de-cobre.md`.
+5. Copie o conteúdo de [`catalogo/modelos/obra.md`](catalogo/modelos/obra.md) e troque os valores.
+6. Clique em **Commit changes**. Se o GitHub perguntar, escolha **Create a new branch and start a pull request**. Se você não faz parte do projeto, o botão se chama **Propose changes**: o GitHub cria uma cópia do repositório para você (um *fork*) e abre o pull request a partir dela.
+
+### Os campos da Obra
+
+| Campo | Obrigatório | Exemplo | Observação |
+|---|---|---|---|
+| `titulo` | sim | `Lâmina de Cobre` | |
+| `tipo` | sim | `livro-basico` | Um dos valores de `catalogo/tipos.yml`. |
+| `sistema` | sim | `regras-de-cobre` | O nome do arquivo em `catalogo/sistemas/`. |
+| `pais_de_origem` | sim | `BR` | O código de 2 letras do país, em maiúsculas: `BR`, `US`, `FR`. |
+| `autores` | sim | `[ana-lima, bruno-reis]` | Ao menos uma Pessoa. |
+| `edicoes` | sim | | Ao menos uma Edição, e ao menos uma delas em português. |
+
+O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
+
+### Os campos de cada Edição
+
+| Campo | Obrigatório | Exemplo | Observação |
+|---|---|---|---|
+| `ano` | sim | `1995` | |
+| `idioma` | sim | `pt-BR` | Para português, use um código que comece com `pt`, como `pt-BR` ou `pt-PT`. |
+| `editora` | sim | `dragao-de-papel` | O nome do arquivo em `catalogo/editoras/`. |
+| `tradutores` | não | `[carla-souza]` | **Só em Obra estrangeira.** |
+| `onde_encontrar` | sim | | Ao menos um link. |
+
+### Os campos de cada link de Onde encontrar
+
+| Campo | Obrigatório | Exemplo | Observação |
+|---|---|---|---|
+| `url` | sim | `https://loja.exemplo/lamina` | Precisa começar com `https://` ou `http://`. |
+| `modalidade` | sim | `loja` | `loja`, `editora`, `gratuito` ou `acervo`. |
+| `verificado_em` | sim | `2026-11-25` | A data em que você abriu o link, no formato `AAAA-MM-DD`. |
+| `estado` | sim | `ok` | `ok` ou `quebrado`. |
+
+### Obra estrangeira
+
+Use [`catalogo/modelos/obra-estrangeira.md`](catalogo/modelos/obra-estrangeira.md). A diferença é o `pais_de_origem` e o campo `tradutores` na Edição em português.
+
+## Adicionar uma Edição
+
+Uma Edição nova de uma Obra que já existe **não** ganha um arquivo novo. Abra o arquivo da Obra, clique no lápis (**Edit**) e acrescente a Edição na lista `edicoes`, com o mesmo recuo das outras:
+
+```yaml
+edicoes:
+  - ano: 1995
+    idioma: pt-BR
+    editora: dragao-de-papel
+    onde_encontrar:
+      - url: https://acervo.exemplo/lamina-1995
+        modalidade: acervo
+        verificado_em: 2026-11-25
+        estado: ok
+  - ano: 2015
+    idioma: pt-BR
+    editora: casa-do-dado
+    onde_encontrar:
+      - url: https://loja.exemplo/lamina-2015
+        modalidade: loja
+        verificado_em: 2026-11-25
+        estado: ok
+```
+
+Nunca apague uma Edição esgotada. Se o link parou de funcionar, troque o `estado` para `quebrado` ou coloque um link novo. O catálogo também é memória.
+
+## Cadastrar uma Editora, Pessoa ou Sistema
+
+Crie um arquivo na pasta certa, partindo do modelo:
+
+| Para cadastrar | Pasta | Modelo |
+|---|---|---|
+| Editora | `catalogo/editoras/` | [`catalogo/modelos/editora.md`](catalogo/modelos/editora.md) |
+| Pessoa | `catalogo/pessoas/` | [`catalogo/modelos/pessoa.md`](catalogo/modelos/pessoa.md) |
+| Sistema | `catalogo/sistemas/` | [`catalogo/modelos/sistema.md`](catalogo/modelos/sistema.md) |
+
+O único campo obrigatório é `nome`. O texto depois do segundo `---` são as notas, e elas são opcionais.
+
+Antes de criar, procure na pasta se já existe. Uma mesma Pessoa pode ser Autor de uma Obra e Tradutor de outra: ela tem um arquivo só.
+
+## Quando a validação recusa
+
+Todo pull request passa por uma validação automática. Se algo estiver errado, o pull request ganha um ❌ no check **Validação**. Clique em **Details** ao lado dele, ou abra a aba **Checks**, para ver as mensagens. Elas seguem sempre o mesmo formato:
+
+```
+catalogo/obras/lamina-de-cobre.md → tipo: Tipo 'supl.' não existe. Aceitos: livro-basico, suplemento, aventura, cenario, fanzine.
+```
+
+Leia assim: **arquivo → campo: o que está errado**. Os campos dentro de listas aparecem com a posição, contando do zero. Por exemplo, `edicoes[1].onde_encontrar[0].url` é a URL do primeiro link da segunda Edição.
+
+As recusas mais comuns:
+
+| Mensagem | O que fazer |
+|---|---|
+| `Campo obrigatório.` | Preencha o campo indicado. |
+| `Campo 'x' não existe. Confira a grafia.` | O nome do campo está errado (por exemplo, `titlo` em vez de `titulo`) ou o campo não faz parte do catálogo. |
+| `Valor 'x' não aceito. Aceitos: …` | Use um dos valores listados. Atenção às maiúsculas: é `loja`, não `Loja`. |
+| `Formato inválido: esperado …` | Links começam com `https://`. Datas são `AAAA-MM-DD`, como `2026-11-25`. |
+| `Tipo de valor errado: esperado …` | Por exemplo, o `ano` precisa ser um número, sem aspas. |
+| `Tipo 'x' não existe.` | Use um dos valores listados na mensagem. |
+| `Editora 'x' não existe. Confira a grafia ou cadastre em editoras/x.md.` | Corrija o nome. Se a Editora for nova, cadastre-a. O mesmo vale para Pessoa e Sistema. |
+| `A Edição precisa de ao menos um link de Onde encontrar.` | Toda Edição precisa de ao menos um link. |
+| `A Obra precisa de ao menos uma Edição em português.` | O catálogo só aceita Obras com Edição em português. |
+| `A Obra precisa de ao menos um Autor.` | Preencha `autores` com ao menos uma Pessoa. |
+| `Use o código de 2 letras do país.` | Escreva `BR`, `US`, `FR`… em maiúsculas, não o nome do país. |
+| `Só Edição de Obra estrangeira tem Tradutor.` | Tire o `tradutores` ou confira o `pais_de_origem`. |
+| `Use só letras minúsculas sem acento, números e hífens.` | Renomeie o arquivo. |
+| `O bloco entre --- não é YAML válido` | Confira o recuo e os dois-pontos. Copiar o modelo de novo ajuda. |
+
+Corrija no mesmo pull request: a validação roda de novo a cada alteração.
+
+### Validar no seu computador (opcional)
+
+Se você tem o projeto na sua máquina, com Node e pnpm:
+
+```sh
+pnpm install
+pnpm validate
+```
+
+## Licença
+
+Ao contribuir, você concorda com as licenças do projeto:
+
+- **Dados** (tudo em `catalogo/`): [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](catalogo/LICENSE). Qualquer pessoa pode reusar os dados, desde que cite o Grimório BR.
+- **Código** (todo o resto): [MIT](LICENSE).

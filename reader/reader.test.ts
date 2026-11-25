@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -310,7 +310,10 @@ edicoes:
 
     expect(readCatalog(dir)).toEqual({
       ok: false,
-      errors: [{ file: "editoras/sem-nome.md", field: "nome", reason: "Campo obrigatório." }],
+      errors: [
+        { file: "editoras/sem-nome.md", field: "nome", reason: "Campo obrigatório." },
+        { file: "editoras/sem-nome.md", field: "fundada", reason: "Campo 'fundada' não existe. Confira a grafia." },
+      ],
     });
   });
 
@@ -322,7 +325,10 @@ edicoes:
 
     expect(readCatalog(dir)).toEqual({
       ok: false,
-      errors: [{ file: "editoras/dragao-de-papel.md", field: "nome", reason: "Campo obrigatório." }],
+      errors: [
+        { file: "editoras/dragao-de-papel.md", field: "nome", reason: "Campo obrigatório." },
+        { file: "editoras/dragao-de-papel.md", field: "fundada", reason: "Campo 'fundada' não existe. Confira a grafia." },
+      ],
     });
   });
 
@@ -508,6 +514,30 @@ edicoes:
     expect(result.ok && result.catalog.works[0]?.decades).toEqual([1990, 2010]);
   });
 
+  it("rejects unknown fields instead of silently dropping them", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork
+        .replace("titulo: Lâmina de Cobre", "titlo: Lâmina de Cobre")
+        .replace("    editora: dragao-de-papel\n", "    editora: dragao-de-papel\n    isbn: 978-85-0000-000-0\n"),
+      "editoras/dragao-de-papel.md": "---\nnome: Dragão de Papel\nsite: https://exemplo.com\n---\n",
+    });
+
+    const result = readCatalog(dir);
+
+    expect(!result.ok && result.errors).toEqual(
+      expect.arrayContaining([
+        { file: "editoras/dragao-de-papel.md", field: "site", reason: "Campo 'site' não existe. Confira a grafia." },
+        { file: "obras/lamina-de-cobre.md", field: "titlo", reason: "Campo 'titlo' não existe. Confira a grafia." },
+        { file: "obras/lamina-de-cobre.md", field: "titulo", reason: "Campo obrigatório." },
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].isbn",
+          reason: "Campo 'isbn' não existe. Confira a grafia.",
+        },
+      ]),
+    );
+  });
+
   it("reports every error in a file at once", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork
@@ -567,5 +597,23 @@ edicoes:
       file: "obras/lamina-de-cobre.md",
       field: "(frontmatter)",
     });
+  });
+
+  it("accepts the contribution templates as a valid catalog", () => {
+    const template = (name: string) => readFileSync(join(import.meta.dirname, "../catalogo/modelos", name), "utf8");
+    const dir = createTestCatalog(
+      {
+        "tipos.yml": readFileSync(join(import.meta.dirname, "../catalogo/tipos.yml"), "utf8"),
+        "obras/titulo-da-obra.md": template("obra.md"),
+        "obras/titulo-da-obra-estrangeira.md": template("obra-estrangeira.md"),
+        "editoras/nome-da-editora.md": template("editora.md"),
+        "pessoas/nome-da-pessoa.md": template("pessoa.md"),
+        "pessoas/nome-da-tradutora.md": template("pessoa.md"),
+        "sistemas/nome-do-sistema.md": template("sistema.md"),
+      },
+      {},
+    );
+
+    expect(readCatalog(dir)).toMatchObject({ ok: true });
   });
 });

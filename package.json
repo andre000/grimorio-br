@@ -1,6 +1,7 @@
 {
   "name": "grimorio-br",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "astro dev --root site",

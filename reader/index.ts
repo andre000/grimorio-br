@@ -20,14 +20,14 @@ function isForeign(originCountry: unknown): boolean {
   return originCountry !== homeCountry;
 }
 
-const whereToFindSchema = z.object({
+const whereToFindSchema = z.strictObject({
   url: z.url({ protocol: /^https?$/ }),
   modalidade: z.enum(accessOptions),
   verificado_em: z.iso.date(),
   estado: z.enum(statusOptions),
 });
 
-const namedEntrySchema = z.object({
+const namedEntrySchema = z.strictObject({
   nome: z.string(),
 });
 
@@ -43,7 +43,7 @@ function referenceTo(known: KnownSlugs, kind: ReferenceKind) {
 }
 
 function createEditionSchema(known: KnownSlugs) {
-  return z.object({
+  return z.strictObject({
     ano: z.int(),
     idioma: z.string(),
     editora: referenceTo(known, "publishers"),
@@ -57,7 +57,7 @@ function createEditionSchema(known: KnownSlugs) {
 function createWorkSchema(categories: NamesBySlug, known: KnownSlugs) {
   const editionSchema = createEditionSchema(known);
   return z
-    .object({
+    .strictObject({
       titulo: z.string(),
       tipo: z.string().refine((category) => Object.hasOwn(categories, category), {
         error: (issue) =>
@@ -229,17 +229,21 @@ function readEntries<T>(
   return values;
 }
 
+function toCatalogErrors(file: string, issue: z.core.$ZodIssue): CatalogError[] {
+  if (issue.code === "unrecognized_keys") {
+    return issue.keys.map((key) => ({
+      file,
+      field: fieldName([...issue.path, key]),
+      reason: `Campo '${key}' não existe. Confira a grafia.`,
+    }));
+  }
+  return [{ file, field: fieldName(issue.path), reason: issue.message }];
+}
+
 function validate<S extends z.ZodType>(schema: S, entry: Entry): ReadResult<z.output<S>> {
   const validation = schema.safeParse(entry.data, { error: errorMessage });
   if (validation.success) return { ok: true, value: validation.data };
-  return {
-    ok: false,
-    errors: validation.error.issues.map((issue) => ({
-      file: entry.file,
-      field: fieldName(issue.path),
-      reason: issue.message,
-    })),
-  };
+  return { ok: false, errors: validation.error.issues.flatMap((issue) => toCatalogErrors(entry.file, issue)) };
 }
 
 function parseNamedEntry(entry: Entry): ReadResult<NamedEntry> {
