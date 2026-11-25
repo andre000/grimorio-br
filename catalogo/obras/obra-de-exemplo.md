@@ -1,0 +1,20 @@
+---
+titulo: Obra de Exemplo
+tipo: livro-basico
+edicoes:
+  - ano: 1994
+    idioma: pt-BR
+    onde_encontrar:
+      - url: https://example.com/
+        tipo: acervo
+        verificado_em: 2026-11-25
+        estado: ok
+  - ano: 2015
+    idioma: pt-BR
+    onde_encontrar:
+      - url: https://example.org/
+        tipo: loja
+        verificado_em: 2026-11-25
+        estado: quebrado
+---
+Obra fictícia, só para demonstrar o formato. Remover antes de publicar o catálogo de verdade.

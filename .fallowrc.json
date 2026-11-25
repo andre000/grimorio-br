@@ -1,0 +1,4 @@
+{
+  "entry": ["site/src/pages/**/*.astro", "site/astro.config.mjs"],
+  "ignoreDependencies": ["astro"]
+}
