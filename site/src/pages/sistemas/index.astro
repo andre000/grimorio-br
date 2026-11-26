@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "../../catalog";
+
+const entries = loadCatalog().systems.map((system) => ({
+  name: system.name,
+  href: `/sistemas/${system.slug}/`,
+  detail: system.works.length === 1 ? "1 Obra" : `${system.works.length} Obras`,
+}));
+---
+<Base title="Sistemas">
+  <EntryIndex title="Sistemas" intro="Os conjuntos de regras que as Obras do catálogo usam." entries={entries} />
+</Base>

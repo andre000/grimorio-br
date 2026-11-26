@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "../../catalog";
+
+const entries = loadCatalog().publishers.map((publisher) => ({
+  name: publisher.name,
+  href: `/editoras/${publisher.slug}/`,
+  detail: publisher.editions.length === 1 ? "1 Edição" : `${publisher.editions.length} Edições`,
+}));
+---
+<Base title="Editoras">
+  <EntryIndex title="Editoras" intro="Quem publicou as Edições do catálogo: empresas, coletivos e gente que publica por conta própria." entries={entries} />
+</Base>

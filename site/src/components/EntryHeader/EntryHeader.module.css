@@ -9,14 +9,7 @@
   justify-items: start;
 }
 
-.kind {
-  padding: 0.3rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-green);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.92rem;
-}
+.breadcrumb { color: var(--color-ink-muted); font-size: 0.95rem; }
 
 .name {
   font-size: clamp(2.4rem, 1.5rem + 4vw, 4.5rem);

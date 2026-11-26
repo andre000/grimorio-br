@@ -30,6 +30,10 @@ import styles from "./SearchResults.module.css";
         <ul class={styles.activeList} aria-label="Filtros ativos" data-search-active-list></ul>
         <button class={styles.clear} type="button" data-search-clear>Limpar filtros</button>
       </div>
+      <section class={styles.entries} aria-labelledby="busca-entradas" data-search-entries hidden>
+        <h2 class={styles.entriesTitle} id="busca-entradas">Editoras, Pessoas e Sistemas</h2>
+        <ul class={styles.entriesList} data-search-entries-list></ul>
+      </section>
       <div class={styles.empty} data-search-empty hidden>
         <span class={styles.emptyTiles} aria-hidden="true"></span>
         <p class={styles.emptyHint} data-search-empty-hint></p>
@@ -52,6 +56,14 @@ import styles from "./SearchResults.module.css";
         <span data-active-value></span>
         <Icon name="close" />
       </button>
+    </li>
+  </template>
+  <template data-entry-template>
+    <li>
+      <a class={styles.entryLink}>
+        <span class={styles.entryKind} data-entry-kind></span>
+        <span data-entry-name></span>
+      </a>
     </li>
   </template>
   <template data-filter-group-template>
@@ -94,6 +106,7 @@ import styles from "./SearchResults.module.css";
     excerpt: string;
   };
   type SearchResult = { data: () => Promise<ResultData> };
+  type SearchableEntry = { kind: string; name: string; url: string };
   type Pagefind = {
     filters: () => Promise<FilterCounts>;
     search: (
@@ -122,6 +135,7 @@ import styles from "./SearchResults.module.css";
   const pageSize = 50;
   const collapsedSize = 6;
   const searchableGroupSize = 10;
+  const maxEntries = 6;
 
   function cloneTemplate(root: HTMLElement, name: string): HTMLElement {
     const template = root.querySelector<HTMLTemplateElement>(`[data-${name}-template]`)!;
@@ -222,6 +236,11 @@ import styles from "./SearchResults.module.css";
       return;
     }
 
+    const entries: SearchableEntry[] = await fetch("/busca/entradas.json")
+      .then((response) => (response.ok ? response.json() : []))
+      .catch(() => []);
+    const entriesBox = root.querySelector<HTMLElement>("[data-search-entries]")!;
+    const entriesList = root.querySelector<HTMLElement>("[data-search-entries-list]")!;
     const input = root.querySelector<HTMLInputElement>("#search-input")!;
     const filtersBox = root.querySelector<HTMLElement>("[data-search-filters]")!;
     const resultsList = root.querySelector<HTMLElement>("[data-search-results]")!;
@@ -415,6 +434,20 @@ import styles from "./SearchResults.module.css";
       emptyTermButton.hidden = !term;
       emptyFiltersButton.hidden = filterCount === 0;
       resultsList.replaceChildren(...data.map((result) => renderResult(root, result)));
+      const query = term ? normalize(term) : "";
+      const matchingEntries = query
+        ? entries.filter((entry) => normalize(entry.name).includes(query)).slice(0, maxEntries)
+        : [];
+      entriesBox.hidden = matchingEntries.length === 0;
+      entriesList.replaceChildren(
+        ...matchingEntries.map((entry) => {
+          const item = cloneTemplate(root, "entry");
+          item.querySelector("a")!.href = entry.url;
+          item.querySelector("[data-entry-kind]")!.textContent = entry.kind;
+          item.querySelector("[data-entry-name]")!.textContent = entry.name;
+          return item;
+        }),
+      );
       updateMore();
 
       const url = new URL(window.location.pathname, window.location.origin);

@@ -1,0 +1,46 @@
+---
+import { groupByInitial } from "../../entries.ts";
+import styles from "./EntryIndex.module.css";
+
+interface Props {
+  title: string;
+  intro: string;
+  entries: { name: string; href: string; detail: string }[];
+}
+
+const { title, intro, entries } = Astro.props;
+const groups = groupByInitial(entries);
+---
+<section class={styles.band}>
+  <div class:list={["content", styles.inner]}>
+    <h1 class={styles.title}>{title}</h1>
+    <p class={styles.intro}>{intro}</p>
+    {groups.length > 1 && (
+      <nav aria-label="Ir para a letra">
+        <ul class={styles.letters}>
+          {groups.map((group) => (
+            <li><a href={`#letra-${group.initial === "#" ? "outros" : group.initial}`}>{group.initial}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</section>
+<div class:list={["content", styles.groups]}>
+  {groups.length === 0 && <p class={styles.empty}>Ainda não há nada cadastrado aqui.</p>}
+  {groups.map((group) => (
+    <section class={styles.group} aria-labelledby={`letra-${group.initial === "#" ? "outros" : group.initial}`}>
+      <h2 class={styles.initial} id={`letra-${group.initial === "#" ? "outros" : group.initial}`}>
+        {group.initial === "#" ? <><span aria-hidden="true">#</span><span class="visually-hidden">Outros</span></> : group.initial}
+      </h2>
+      <ul class={styles.list}>
+        {group.items.map((entry) => (
+          <li class={styles.item}>
+            <a href={entry.href}>{entry.name}</a>
+            <span class={styles.detail}>{entry.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

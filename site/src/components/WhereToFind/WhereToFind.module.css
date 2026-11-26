@@ -14,6 +14,8 @@
   font-size: 0.95rem;
 }
 
+.note a { color: var(--color-ink); white-space: nowrap; }
+
 .editions {
   display: grid;
   gap: var(--space-5);

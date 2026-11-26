@@ -1,6 +1,6 @@
 ---
-import type { Access, Edition } from "../../../../reader/index.ts";
-import { languageName } from "../../labels.ts";
+import type { Edition } from "../../../../reader/index.ts";
+import { accessLabels, languageName } from "../../labels.ts";
 import Icon from "../Icon/Icon.astro";
 import PersonLinks from "../PersonLinks/PersonLinks.astro";
 import styles from "./WhereToFind.module.css";
@@ -11,13 +11,6 @@ interface Props {
 
 const { editions } = Astro.props;
 const sorted = [...editions].sort((a, b) => a.year - b.year);
-
-const accessLabels: Record<Access, string> = {
-  loja: "Loja",
-  editora: "Site da editora",
-  gratuito: "Gratuito",
-  acervo: "Acervo",
-};
 
 function formatDate(iso: string): string {
   const [year, month, day] = iso.split("-");
@@ -30,7 +23,10 @@ function domainOf(url: string): string {
 ---
 <section class={styles.card} aria-labelledby="onde-encontrar" data-pagefind-ignore>
   <h2 class={styles.heading} id="onde-encontrar">Onde encontrar</h2>
-  <p class={styles.note}>Links para sites externos. Não hospedamos nem vendemos arquivos.</p>
+  <p class={styles.note}>
+    Links para sites externos. Não hospedamos nem vendemos arquivos.
+    <a href="/sobre/#modalidades">O que cada tipo de link quer dizer</a>
+  </p>
   <ol class={styles.editions}>
     {sorted.map((edition) => (
       <li class={styles.edition}>

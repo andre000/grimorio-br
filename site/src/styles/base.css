@@ -6,6 +6,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   margin: 0;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -64,6 +67,7 @@ a:hover { text-decoration-color: var(--color-red); }
 
 .skip-link:focus-visible { transform: none; }
 
+main { flex: 1; }
 main:focus { outline: none; }
 
 main:has(> * > [data-flush-footer]:last-child) + footer { margin-top: 0; }

@@ -1,0 +1,59 @@
+.band {
+  background: var(--color-paper-deep);
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: clamp(2.4rem, 1.5rem + 4vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  max-width: 60ch;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 65ch;
+  scroll-margin-top: var(--space-4);
+}
+
+.modes {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-1) 0;
+}
+
+.mode {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.mode dt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.mode dd { margin: 0; color: var(--color-ink-muted); }
+
+@media (min-width: 40rem) {
+  .mode { grid-template-columns: 10rem 1fr; align-items: baseline; gap: var(--space-4); }
+}

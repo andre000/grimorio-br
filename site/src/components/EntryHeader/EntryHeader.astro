@@ -2,16 +2,18 @@
 import styles from "./EntryHeader.module.css";
 
 interface Props {
-  kind: string;
+  index: { href: string; label: string };
   name: string;
   notes: string;
 }
 
-const { kind, name, notes } = Astro.props;
+const { index, name, notes } = Astro.props;
 ---
 <section class={styles.band}>
   <div class:list={["content", styles.inner]}>
-    <p class={styles.kind}>{kind}</p>
+    <nav class={styles.breadcrumb} aria-label="Você está em">
+      <a href={index.href}>{index.label}</a> <span aria-hidden="true">›</span> <span>{name}</span>
+    </nav>
     <h1 class={styles.name}>{name}</h1>
     {notes && <p class={styles.notes}>{notes}</p>}
   </div>

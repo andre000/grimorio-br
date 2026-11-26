@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "../../catalog";
+
+function count(total: number, one: string, many: string): string {
+  return total === 1 ? `1 ${one}` : `${total} ${many}`;
+}
+
+const entries = loadCatalog().people.map((person) => ({
+  name: person.name,
+  href: `/pessoas/${person.slug}/`,
+  detail: [
+    person.authoredWorks.length > 0 && count(person.authoredWorks.length, "Obra", "Obras"),
+    person.translatedEditions.length > 0 && count(person.translatedEditions.length, "tradução", "traduções"),
+  ]
+    .filter(Boolean)
+    .join(" · "),
+}));
+---
+<Base title="Pessoas">
+  <EntryIndex title="Pessoas" intro="Quem escreveu ou traduziu as Obras do catálogo." entries={entries} />
+</Base>
