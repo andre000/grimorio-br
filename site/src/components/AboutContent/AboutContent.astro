@@ -1,6 +1,7 @@
 ---
 import { project } from "../../config";
 import { accessDescriptions, accessLabels, accessOrder } from "../../labels.ts";
+import AboutMural from "../AboutMural/AboutMural.astro";
 import styles from "./AboutContent.module.css";
 ---
 <section class={styles.band}>
@@ -51,4 +52,7 @@ import styles from "./AboutContent.module.css";
       código do site usa a licença MIT.
     </p>
   </section>
+  <div class={styles.mural}>
+    <AboutMural />
+  </div>
 </div>

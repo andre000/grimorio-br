@@ -1,0 +1,71 @@
+.mural {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-deep);
+  view-timeline: --about-mural block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.tile,
+.missing {
+  aspect-ratio: 1;
+  border-radius: 12%;
+}
+
+.tile {
+  --tile-color: var(--color-green);
+  background: var(--tile-color) var(--tile-green) 0 0 / 100% auto;
+  transform: rotate(var(--rotation));
+}
+
+.tile[data-color="blue"] { --tile-color: var(--color-blue); }
+.tile[data-color="red"] { --tile-color: var(--color-red); }
+
+.missing { border: 2px dashed var(--color-line); }
+
+@keyframes lay {
+  from {
+    opacity: 0.28;
+    transform: rotate(calc(var(--rotation) - 90deg)) scale(0.55);
+  }
+}
+
+@media (min-width: 60rem) {
+  .mural {
+    position: sticky;
+    top: var(--space-5);
+    view-timeline: none;
+  }
+
+  .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      animation-name: lay;
+      animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .grid > .tile {
+      animation-timeline: --about-mural;
+      animation-range: cover calc(var(--step) * 0.9%) cover calc(var(--step) * 0.9% + 15%);
+    }
+
+    @media (min-width: 60rem) {
+      .grid > .tile {
+        animation-timeline: scroll(root block);
+        animation-range: calc((var(--step) - 5) * 2.3%) calc((var(--step) - 5) * 2.3% + 18%);
+      }
+    }
+  }
+}
