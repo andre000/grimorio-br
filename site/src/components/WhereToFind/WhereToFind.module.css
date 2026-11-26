@@ -107,6 +107,12 @@ a.linkPrimary:hover { border-color: var(--color-red-deep); background: var(--col
 
 .linkBroken .checked { color: var(--color-red-ink); font-weight: 700; }
 
+.noActiveLink {
+  margin-top: var(--space-2);
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
 @media (max-width: 30rem) {
   .link { grid-template-columns: 1fr; }
   .domain { justify-self: start; }

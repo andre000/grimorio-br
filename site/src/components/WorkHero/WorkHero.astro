@@ -1,5 +1,6 @@
 ---
 import type { Work } from "../../../../reader/index.ts";
+import { countryName } from "../../labels.ts";
 import CoverPlaceholder from "../CoverPlaceholder/CoverPlaceholder.astro";
 import PersonLinks from "../PersonLinks/PersonLinks.astro";
 import WhereToFind from "../WhereToFind/WhereToFind.astro";
@@ -12,7 +13,7 @@ interface Props {
 const { work } = Astro.props;
 const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a, b) => a - b);
 ---
-<section class={styles.band}>
+<section class={styles.band} data-flush-footer>
   <div class:list={["content", styles.layout]}>
     <nav class={styles.breadcrumb} aria-label="Você está em" data-pagefind-ignore>
       <a href="/busca/">Catálogo</a> <span aria-hidden="true">›</span> <span>{work.title}</span>
@@ -25,7 +26,7 @@ const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a
         <li class={styles.chipStrong}>{work.category.name}</li>
         {work.genres.map((genre) => <li>{genre.name}</li>)}
         <li><a href={`/sistemas/${work.system.slug}/`}>{work.system.name}</a></li>
-        {work.isForeignWork && <li>Obra estrangeira · {work.originCountry}</li>}
+        {work.isForeignWork && <li>Obra estrangeira · {countryName(work.originCountry)}</li>}
       </ul>
       <h1 class={styles.title}>{work.title}</h1>
       <p class={styles.meta} data-pagefind-ignore>

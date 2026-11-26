@@ -1,8 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
 import WorkHero from "../../components/WorkHero/WorkHero.astro";
-import TileBand from "../../components/TileBand/TileBand.astro";
-import FactSheet from "../../components/FactSheet/FactSheet.astro";
 import WorkSearchData from "../../components/WorkSearchData/WorkSearchData.astro";
 import { loadCatalog } from "../../catalog";
 import type { Work } from "../../../../reader/index.ts";
@@ -17,7 +15,5 @@ const { work } = Astro.props as { work: Work };
   <article data-pagefind-body>
     <WorkSearchData work={work} />
     <WorkHero work={work} />
-    <TileBand />
-    <FactSheet work={work} />
   </article>
 </Base>

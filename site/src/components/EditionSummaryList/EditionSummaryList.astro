@@ -1,5 +1,6 @@
 ---
 import type { EditionSummary } from "../../../../reader/index.ts";
+import { languageName } from "../../labels.ts";
 import styles from "./EditionSummaryList.module.css";
 
 interface Props {
@@ -13,7 +14,7 @@ const { editions } = Astro.props;
     <li class={styles.edition}>
       <span class={styles.year}>{edition.year}</span>
       <a href={`/obras/${edition.work.slug}/`}>{edition.work.title}</a>
-      <span class={styles.language}>{edition.language}</span>
+      <span class={styles.language}>{languageName(edition.language)}</span>
     </li>
   ))}
 </ol>

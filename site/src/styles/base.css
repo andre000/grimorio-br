@@ -66,6 +66,8 @@ a:hover { text-decoration-color: var(--color-red); }
 
 main:focus { outline: none; }
 
+main:has(> * > [data-flush-footer]:last-child) + footer { margin-top: 0; }
+
 .content {
   width: min(100% - 2 * var(--gutter), var(--content-width));
   margin-inline: auto;

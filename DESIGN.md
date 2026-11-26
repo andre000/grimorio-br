@@ -195,7 +195,7 @@ Um papel creme quente com três cores de campo brasileiras saturadas e um amarel
 
 ### Hierarchy
 - **Display** (800, até 4.75rem; o título da home sobe até clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem) com line-height 0.98): título de Obra, de entrada e da home. Uma vez por página.
-- **Headline** (800, clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem), 1.05): títulos de seção ("No acervo", "Onde encontrar", "Ficha técnica").
+- **Headline** (800, clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem), 1.05): títulos de seção ("No acervo", "Onde encontrar").
 - **Title** (800, 1.1rem a 1.3rem, 1.1 a 1.15, -0.015em): título de cartão na grade, de resultado de busca, `h3` (1.2rem), nome da modalidade nas linhas de link.
 - **Body** (400, 1.0625rem, 1.55, algarismos lining): texto corrido; notas limitadas a 65ch e em 1.1rem.
 - **Label** (700, 0.92rem): chips, metadado de resultado, links de navegação e de seção.
