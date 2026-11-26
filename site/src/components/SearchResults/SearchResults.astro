@@ -2,7 +2,7 @@
 import Icon from "../Icon/Icon.astro";
 import styles from "./SearchResults.module.css";
 ---
-<div class:list={["content", styles.search]} data-search>
+<div class:list={["content", styles.search]} data-search data-years-class={styles.years}>
   <h1 class={styles.pageTitle}>Catálogo</h1>
   <form class={styles.form} role="search" data-search-form>
     <label class={styles.label} for="search-input">Buscar no catálogo</label>
@@ -20,7 +20,18 @@ import styles from "./SearchResults.module.css";
       <div class={styles.filters} data-search-filters></div>
     </details>
     <div>
-      <p class={styles.message} data-search-message aria-live="polite">Carregando o catálogo…</p>
+      <div class={styles.resultsHead}>
+        <p class={styles.message} data-search-message aria-live="polite">Carregando o catálogo…</p>
+        <label class={styles.sort} for="search-sort">
+          Ordenar por
+          <select class={styles.sortSelect} id="search-sort" name="ordem" data-search-sort>
+            <option value="relevancia">Mais relevantes</option>
+            <option value="titulo">Título (A–Z)</option>
+            <option value="recentes">Mais recentes</option>
+            <option value="antigas">Mais antigas</option>
+          </select>
+        </label>
+      </div>
       <noscript>
         <p class={styles.noscript}>
           A busca precisa de JavaScript ligado no navegador. Sem ele, dá para ver as Obras na <a href="/">página inicial</a>.
@@ -69,7 +80,7 @@ import styles from "./SearchResults.module.css";
   <template data-filter-group-template>
     <fieldset class={styles.group}>
       <legend class={styles.legend}></legend>
-      <input class={styles.groupFilter} type="search" autocomplete="off" placeholder="Procurar na lista" data-group-filter hidden />
+      <input class={styles.groupFilter} type="search" name="procurar-na-lista" autocomplete="off" placeholder="Procurar na lista" data-group-filter hidden />
       <div class={styles.options} data-group-options></div>
       <p class={styles.groupEmpty} data-group-empty hidden>Nada com esse nome.</p>
       <button class={styles.groupToggle} type="button" aria-expanded="false" data-group-toggle hidden></button>
@@ -91,6 +102,7 @@ import styles from "./SearchResults.module.css";
       <div class={styles.resultText}>
         <a class={styles.title}></a>
         <p class={styles.resultMeta}></p>
+        <p class={styles.resultAuthors}></p>
         <p class={styles.excerpt}></p>
       </div>
     </li>
@@ -102,7 +114,7 @@ import styles from "./SearchResults.module.css";
   type FilterCounts = Record<string, Record<string, number>>;
   type ResultData = {
     url: string;
-    meta: { title?: string; category?: string; system?: string; cover?: string };
+    meta: { title?: string; category?: string; system?: string; cover?: string; years?: string; authors?: string };
     excerpt: string;
   };
   type SearchResult = { data: () => Promise<ResultData> };
@@ -111,7 +123,7 @@ import styles from "./SearchResults.module.css";
     filters: () => Promise<FilterCounts>;
     search: (
       term: string | null,
-      options: { filters: FilterSelection },
+      options: { filters: FilterSelection; sort?: Record<string, "asc" | "desc"> },
     ) => Promise<{ results: SearchResult[]; filters: FilterCounts } | null>;
   };
   type FilterOption = {
@@ -136,6 +148,12 @@ import styles from "./SearchResults.module.css";
   const collapsedSize = 6;
   const searchableGroupSize = 10;
   const maxEntries = 6;
+  const sortOrders: Record<string, Record<string, "asc" | "desc"> | null> = {
+    relevancia: null,
+    titulo: { title: "asc" },
+    recentes: { latest: "desc" },
+    antigas: { first: "asc" },
+  };
 
   function cloneTemplate(root: HTMLElement, name: string): HTMLElement {
     const template = root.querySelector<HTMLTemplateElement>(`[data-${name}-template]`)!;
@@ -213,8 +231,16 @@ import styles from "./SearchResults.module.css";
     link.textContent = result.meta.title ?? result.url;
     item.querySelector<HTMLElement>("[data-result-cover]")!.dataset.color = result.meta.cover ?? "green";
     item.querySelector("[data-result-cover-title]")!.textContent = result.meta.title ?? "";
-    const [metaLine, excerpt] = item.querySelectorAll("p");
+    const [metaLine, authorsLine, excerpt] = item.querySelectorAll("p");
     metaLine!.textContent = [result.meta.category, result.meta.system].filter(Boolean).join(" · ");
+    if (result.meta.years) {
+      const years = document.createElement("span");
+      years.className = root.dataset.yearsClass ?? "";
+      years.textContent = result.meta.years;
+      metaLine!.append(metaLine!.textContent ? " · " : "", years);
+    }
+    authorsLine!.textContent = result.meta.authors ? `Autoria: ${result.meta.authors}` : "";
+    authorsLine!.hidden = !result.meta.authors;
     excerpt!.innerHTML = result.excerpt;
     if (result.meta.title) dropLeadingText(excerpt!, `${result.meta.title}. `);
     return item;
@@ -264,6 +290,11 @@ import styles from "./SearchResults.module.css";
 
     const params = new URLSearchParams(window.location.search);
     input.value = params.get("q") ?? "";
+    const sortSelect = root.querySelector<HTMLSelectElement>("[data-search-sort]")!;
+    const relevanceOption = sortSelect.querySelector<HTMLOptionElement>('option[value="relevancia"]')!;
+    const requestedOrder = params.get("ordem");
+    if (requestedOrder && sortOrders[requestedOrder] !== undefined) sortSelect.value = requestedOrder;
+    let chosenOrder = requestedOrder !== null && sortOrders[requestedOrder] !== undefined;
     root.querySelector<HTMLDetailsElement>("[data-search-filter-panel]")!.open = window.matchMedia(
       "(min-width: 48rem)",
     ).matches;
@@ -296,6 +327,8 @@ import styles from "./SearchResults.module.css";
       for (const value of values) {
         const optionElement = cloneTemplate(root, "filter-option");
         const checkbox = optionElement.querySelector("input")!;
+        checkbox.name = groupName;
+        checkbox.value = value;
         optionElement.querySelector("[data-option-label]")!.textContent = value;
         const option: FilterOption = {
           value,
@@ -399,6 +432,10 @@ import styles from "./SearchResults.module.css";
       const filters = selectionWithout();
       const filterCount = activeFilters().length;
 
+      relevanceOption.disabled = !term;
+      if (!term && sortSelect.value === "relevancia") sortSelect.value = "titulo";
+      if (term && !chosenOrder) sortSelect.value = "relevancia";
+      const sort = sortOrders[sortSelect.value] ?? undefined;
       let search: Awaited<ReturnType<Pagefind["search"]>>;
       let groupCounts: [string, FilterCounts | undefined][];
       let data: ResultData[];
@@ -407,7 +444,7 @@ import styles from "./SearchResults.module.css";
           const facet = await pagefind.search(term, { filters: selectionWithout(groupName) });
           return [groupName, facet?.filters];
         });
-        [search, groupCounts] = await Promise.all([pagefind.search(term, { filters }), Promise.all(facetSearches)]);
+        [search, groupCounts] = await Promise.all([pagefind.search(term, sort ? { filters, sort } : { filters }), Promise.all(facetSearches)]);
         data = await Promise.all((search?.results ?? []).slice(0, pageSize).map((result) => result.data()));
       } catch {
         if (searchId === latestSearch) failed();
@@ -454,6 +491,7 @@ import styles from "./SearchResults.module.css";
 
       const url = new URL(window.location.pathname, window.location.origin);
       if (term) url.searchParams.set("q", term);
+      if (chosenOrder && sortSelect.value !== (term ? "relevancia" : "titulo")) url.searchParams.set("ordem", sortSelect.value);
       for (const [groupName, { any }] of Object.entries(filters)) {
         for (const value of any) url.searchParams.append(groupName, value);
       }
@@ -480,6 +518,11 @@ import styles from "./SearchResults.module.css";
         moreButton.disabled = false;
         moreButton.textContent = "Mostrar mais Obras";
       }
+    });
+
+    sortSelect.addEventListener("change", () => {
+      chosenOrder = true;
+      void runSearch();
     });
 
     let typingTimer: number | undefined;
