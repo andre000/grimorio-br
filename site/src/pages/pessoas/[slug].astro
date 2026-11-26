@@ -18,13 +18,13 @@ const works = loadCatalog().works;
   <EntryHeader index={{ href: "/pessoas/", label: "Pessoas" }} name={person.name} notes={person.notes} />
   {person.authoredWorks.length > 0 && (
     <section class="content">
-      <SectionHeading title="Autor de" />
+      <SectionHeading title="Autoria" />
       <WorkGrid works={person.authoredWorks} catalog={works} />
     </section>
   )}
   {person.translatedEditions.length > 0 && (
     <section class="content">
-      <SectionHeading title="Tradutor de" />
+      <SectionHeading title="Traduções" />
       <EditionSummaryList editions={person.translatedEditions} />
     </section>
   )}

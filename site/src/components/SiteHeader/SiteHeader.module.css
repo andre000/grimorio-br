@@ -47,3 +47,20 @@
 @media (min-width: 60rem) {
   .search { order: 0; }
 }
+
+@media (max-width: 47.99rem) {
+  .row { row-gap: 0; }
+
+  .nav {
+    order: 2;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav a { flex: none; }
+}

@@ -18,6 +18,7 @@ import styles from "./SearchResults.module.css";
         </span>
       </summary>
       <div class={styles.filters} data-search-filters></div>
+      <button class={styles.showResults} type="button" data-search-show-results>Ver resultados</button>
     </details>
     <div>
       <div class={styles.resultsHead}>
@@ -295,9 +296,15 @@ import styles from "./SearchResults.module.css";
     const requestedOrder = params.get("ordem");
     if (requestedOrder && sortOrders[requestedOrder] !== undefined) sortSelect.value = requestedOrder;
     let chosenOrder = requestedOrder !== null && sortOrders[requestedOrder] !== undefined;
-    root.querySelector<HTMLDetailsElement>("[data-search-filter-panel]")!.open = window.matchMedia(
-      "(min-width: 48rem)",
-    ).matches;
+    const filterPanel = root.querySelector<HTMLDetailsElement>("[data-search-filter-panel]")!;
+    filterPanel.open = window.matchMedia("(min-width: 48rem)").matches;
+    const showResultsButton = root.querySelector<HTMLButtonElement>("[data-search-show-results]")!;
+    showResultsButton.addEventListener("click", () => {
+      filterPanel.open = false;
+      message.scrollIntoView({ block: "start" });
+      message.setAttribute("tabindex", "-1");
+      message.focus({ preventScroll: true });
+    });
 
     function setSelected(groupName: string, value: string, checked: boolean) {
       const chosen = selected.get(groupName) ?? new Set<string>();
@@ -465,6 +472,12 @@ import styles from "./SearchResults.module.css";
       }
 
       message.textContent = resultCountMessage(currentResults.length, term ?? "", filterCount);
+      showResultsButton.textContent =
+        currentResults.length === 0
+          ? "Fechar filtros"
+          : currentResults.length === 1
+            ? "Ver 1 Obra"
+            : `Ver ${currentResults.length.toLocaleString("pt-BR")} Obras`;
       renderActiveFilters(focusIndex);
       emptyBox.hidden = currentResults.length > 0;
       clearButton.hidden = currentResults.length === 0;

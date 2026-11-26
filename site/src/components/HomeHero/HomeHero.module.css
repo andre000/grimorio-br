@@ -45,8 +45,10 @@
 }
 
 .shortcuts a {
-  display: inline-block;
-  padding: 0.35rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
   border: 1.5px solid rgb(255 255 255 / 0.55);
   border-radius: var(--radius-pill);
   font-weight: 600;
@@ -60,10 +62,6 @@
 }
 
 .shortcuts a:active { background: var(--color-surface); color: var(--color-green); }
-
-@media (pointer: coarse) {
-  .shortcuts a { padding: 0.6rem 1rem; }
-}
 
 .shortcuts .allCategories {
   border-color: transparent;
