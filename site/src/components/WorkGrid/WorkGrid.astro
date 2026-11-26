@@ -28,7 +28,7 @@ function yearsOf(work: Work): string {
   {items.map((work) => (
     <li>
       <a class={styles.card} href={`/obras/${work.slug}/`}>
-        <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} />
+        <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} morph />
         <span class={styles.title}>{work.title}</span>
         <span class={styles.meta}>{work.system.name} · <span class={styles.years}>{yearsOf(work)}</span></span>
       </a>

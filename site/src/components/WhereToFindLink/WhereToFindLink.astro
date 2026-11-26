@@ -32,6 +32,6 @@ const domain = new URL(link.url).hostname.replace(/^www\./, "");
   <div class:list={[styles.link, styles.linkBroken]}>
     <span class={styles.access}>{accessLabels[link.access]}</span>
     <span class={styles.domain}><s>{domain}</s></span>
-    <span class={styles.checked}>link quebrado desde {formatDate(link.checkedAt)}</span>
+    <span class={styles.checked}><Icon name="cracked-tile" /> link quebrado desde {formatDate(link.checkedAt)}</span>
   </div>
 )}

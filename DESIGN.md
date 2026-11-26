@@ -297,16 +297,30 @@ Um só botão de verdade, sólido e direto.
 - **Rodapé:** campo verde-floresta, nome em Bricolage 800, texto legal em verde claro, precedido pela faixa de azulejo.
 
 ### Cover Placeholder (assinatura)
-Capa gerada em proporção 3:4: faixa de azulejo nos 30% superiores, título em Bricolage 800 (12.5cqi) ancorado embaixo, categoria em linha simples logo abaixo. Cor de campo determinística pelo slug (ver Colors). Tamanhos sm (raio 0.5rem, sem sombra), md (raio 1rem) e lg (raio 1.75rem). Na grade, hover levanta a capa 4px e gira -1deg em 220ms cubic-bezier(0.16, 1, 0.3, 1); na home, três capas em leque que se abrem no hover em 320ms com a mesma curva. Ambos desligam com `prefers-reduced-motion`.
+Capa gerada em proporção 3:4: faixa de azulejo nos 30% superiores, título em Bricolage 800 (12.5cqi) ancorado embaixo, categoria em linha simples logo abaixo. Cor de campo determinística pelo slug (ver Colors). Tamanhos sm (raio 0.5rem, sem sombra), md (raio 1rem) e lg (raio 1.75rem). Na grade, hover e foco levantam a capa 4px e giram -1deg em 220ms, e a faixa de azulejo corre 11% em 520ms; o toque afunda a capa para scale(0.98). Na home, três capas em leque que se abrem uma vez ao carregar (680ms, a partir de uma pilha) e se abrem mais no hover em 320ms. A capa da grade e a capa grande da Obra têm o mesmo `view-transition-name` (`capa-<slug>`, só com a prop `morph`), então a capa cresce até a página da Obra na navegação.
 
 ### Where To Find (assinatura)
 Cartão branco de raio 1.75rem com uma lista de edições em ordem de ano; cada edição tem linhas de link em grade (modalidade em Bricolage 800 à esquerda, domínio com ícone de link externo à direita, data de verificação embaixo).
 - **Padrão:** borda de fio 2px, raio 1rem; hover troca a borda para verde.
 - **Editora:** a única linha preenchida: vermelho-terra com texto branco, hover em terra queimada.
-- **Quebrado:** borda tracejada, texto esmaecido, domínio riscado, aviso em tinta terra 700, e não é link (é um `div`).
+- **Quebrado:** borda tracejada, texto esmaecido, domínio riscado, aviso em tinta terra 700 com o ícone de azulejo rachado, e não é link (é um `div`).
+- **Movimento:** a seta de link externo dá um passo de 2px para fora no hover e no foco; o toque afunda a linha para scale(0.985).
 
 ### Tile Band
 Faixa decorativa de 1.5rem de altura, azulejo de 1.5rem em campo verde, sobre o rodapé.
+
+## Motion
+
+**O movimento é o azulejo sendo assentado:** peças que giram 90°, encaixam e param firmes. Toda curva é `cubic-bezier(0.16, 1, 0.3, 1)`; nada quica. Retorno (saída) é mais rápido que a chegada.
+
+- **Feedback (90–180ms):** toque que afunda (scale 0.97–0.985), sublinhado que engrossa de 0.08em para 0.13em, anel de foco amarelo que chega de 8px de distância até 2px (`focus-settle`, 180ms).
+- **Estado (220–320ms):** contagem de resultados que sobe 0.4em ao mudar; resultados que trocam de lugar deslizam da posição antiga (FLIP) e os novos entram com 6px; a primeira lista chega em cascata de 40ms, parando no sexto item.
+- **Continuidade (420–480ms):** navegação entre páginas com View Transitions entre documentos (`@view-transition { navigation: auto }` em `base.css`); a capa da grade cresce até a capa da Obra.
+- **Assinatura:** a marca gira seus quartos de círculo 90° em sequência (520ms, 80ms entre peças) no hover e foco do link da home; o carregamento da busca mostra quatro azulejos girando um quarto de volta cada, só enquanto o índice abre.
+- **Estado vazio:** painel de 4×3 azulejos com uma peça faltando, desenho parado. Azulejos em miniatura (loader, painel) usam raio de 3–4px, proporcional à marca.
+
+### Named Rules
+**The Reduced Path Rule.** `base.css` tem uma regra global para `prefers-reduced-motion: reduce`: animações viram 1ms e só cor, fundo, borda, opacidade e contorno fazem transição. O JavaScript da busca consulta a mesma media query antes de animar. Nenhuma animação nova pode depender de escapar dessa regra.
 
 ## Do's and Don'ts
 

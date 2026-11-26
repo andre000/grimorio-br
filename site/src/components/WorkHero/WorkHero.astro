@@ -23,7 +23,7 @@ const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a
       <a href="/busca/">Catálogo</a> <span aria-hidden="true">›</span> <span aria-current="page">{work.title}</span>
     </nav>
     <div class={styles.cover}>
-      <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} size="lg" />
+      <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} size="lg" morph />
     </div>
     <div class={styles.main}>
       <ul class={styles.chips} data-pagefind-ignore>

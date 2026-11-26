@@ -7,11 +7,18 @@ interface Props {
   title: string;
   category: string;
   size?: "sm" | "md" | "lg";
+  morph?: boolean;
 }
 
-const { slug, title, category, size = "md" } = Astro.props;
+const { slug, title, category, size = "md", morph = false } = Astro.props;
 ---
-<div class:list={[styles.cover, styles[size]]} data-color={coverColorFor(slug)} aria-hidden="true" data-pagefind-ignore>
+<div
+  class:list={[styles.cover, styles[size]]}
+  style={morph ? `view-transition-name: capa-${slug}` : undefined}
+  data-color={coverColorFor(slug)}
+  aria-hidden="true"
+  data-pagefind-ignore
+>
   <div class={styles.tiles}></div>
   <span class={styles.title}>{title}</span>
   <span class={styles.category}>{category}</span>

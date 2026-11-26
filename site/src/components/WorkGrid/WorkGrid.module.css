@@ -22,6 +22,13 @@
   .card:hover > :first-child { transform: translateY(-4px) rotate(-1deg); }
 }
 
+.card:focus-visible > :first-child { transform: translateY(-4px) rotate(-1deg); }
+
+.card:active > :first-child {
+  transform: translateY(-1px) scale(0.98);
+  transition-duration: 90ms;
+}
+
 .title {
   font-family: var(--font-display);
   font-weight: 800;
@@ -34,7 +41,7 @@
 
 .meta { color: var(--color-ink-muted); font-size: var(--text-sm); }
 
-.years { white-space: nowrap; }
+.years { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 40rem) {
   .compact {
@@ -58,4 +65,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card > :first-child { transition: none; }
+  .card:hover > :first-child, .card:focus-visible > :first-child, .card:active > :first-child { transform: none; }
 }

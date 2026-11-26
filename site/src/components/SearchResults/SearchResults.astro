@@ -22,7 +22,12 @@ import styles from "./SearchResults.module.css";
     </details>
     <div>
       <div class={styles.resultsHead}>
-        <p class={styles.message} data-search-message aria-live="polite">Carregando o catálogo…</p>
+        <div class={styles.status}>
+          <span class={styles.loader} aria-hidden="true" data-search-loader>
+            <span style="--i: 0"></span><span style="--i: 1"></span><span style="--i: 3"></span><span style="--i: 2"></span>
+          </span>
+          <p class={styles.message} data-search-message aria-live="polite">Carregando o catálogo…</p>
+        </div>
         <label class={styles.sort} for="search-sort">
           Ordenar por
           <select class={styles.sortSelect} id="search-sort" name="ordem" data-search-sort>
@@ -47,7 +52,11 @@ import styles from "./SearchResults.module.css";
         <ul class={styles.entriesList} data-search-entries-list></ul>
       </section>
       <div class={styles.empty} data-search-empty hidden>
-        <span class={styles.emptyTiles} aria-hidden="true"></span>
+        <span class={styles.wall} aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span class={styles.wallGap}></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </span>
         <p class={styles.emptyHint} data-search-empty-hint></p>
         <div class={styles.emptyActions} data-search-empty-actions>
           <button class={styles.action} type="button" data-search-empty-term hidden>Apagar a busca</button>
@@ -225,8 +234,76 @@ import styles from "./SearchResults.module.css";
     group.toggle.textContent = group.expanded ? "Mostrar menos" : `Ver todos (${matching.length})`;
   }
 
+  const ease = "cubic-bezier(0.16, 1, 0.3, 1)";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function onScreen(rect: DOMRect): boolean {
+    return rect.bottom > 0 && rect.top < window.innerHeight;
+  }
+
+  function measure(list: HTMLElement): Map<string, DOMRect> {
+    const rects = new Map<string, DOMRect>();
+    for (const item of list.children) {
+      const key = (item as HTMLElement).dataset.url;
+      if (key) rects.set(key, item.getBoundingClientRect());
+    }
+    return rects;
+  }
+
+  function arrive(items: HTMLElement[]) {
+    if (reducedMotion.matches) return;
+    items
+      .filter((item) => onScreen(item.getBoundingClientRect()))
+      .forEach((item, index) => {
+        item.animate([{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "0 0" }], {
+          duration: 260,
+          delay: Math.min(index, 6) * 40,
+          easing: ease,
+          fill: "backwards",
+        });
+      });
+  }
+
+  function rearrange(list: HTMLElement, before: Map<string, DOMRect>) {
+    if (reducedMotion.matches) return;
+    const fresh: HTMLElement[] = [];
+    for (const child of list.children) {
+      const item = child as HTMLElement;
+      const to = item.getBoundingClientRect();
+      const from = before.get(item.dataset.url ?? "");
+      if (!from) {
+        fresh.push(item);
+        continue;
+      }
+      const dx = from.left - to.left;
+      const dy = from.top - to.top;
+      if ((dx || dy) && (onScreen(from) || onScreen(to))) {
+        item.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: 320, easing: ease });
+      }
+    }
+    for (const item of fresh.filter((item) => onScreen(item.getBoundingClientRect()))) {
+      item.animate([{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "0 0" }], {
+        duration: 220,
+        delay: 60,
+        easing: ease,
+        fill: "backwards",
+      });
+    }
+  }
+
+  function announce(element: HTMLElement, text: string) {
+    if (element.textContent === text) return;
+    element.textContent = text;
+    if (reducedMotion.matches) return;
+    element.animate([{ opacity: 0, translate: "0 0.4em" }, { opacity: 1, translate: "0 0" }], {
+      duration: 220,
+      easing: ease,
+    });
+  }
+
   function renderResult(root: HTMLElement, result: ResultData): HTMLElement {
     const item = cloneTemplate(root, "result");
+    item.dataset.url = result.url;
     const link = item.querySelector("a")!;
     link.href = result.url;
     link.textContent = result.meta.title ?? result.url;
@@ -249,7 +326,9 @@ import styles from "./SearchResults.module.css";
 
   async function start(root: HTMLElement) {
     const message = root.querySelector<HTMLElement>("[data-search-message]")!;
+    const loader = root.querySelector<HTMLElement>("[data-search-loader]")!;
     const failed = () => {
+      loader.hidden = true;
       message.textContent = "Não deu para carregar a busca. Recarregue a página para tentar de novo.";
     };
 
@@ -288,6 +367,7 @@ import styles from "./SearchResults.module.css";
     const groups: FilterGroup[] = [];
     let currentResults: SearchResult[] = [];
     let shownCount = 0;
+    let firstRender = true;
 
     const params = new URLSearchParams(window.location.search);
     input.value = params.get("q") ?? "";
@@ -471,7 +551,8 @@ import styles from "./SearchResults.module.css";
         updateGroup(group);
       }
 
-      message.textContent = resultCountMessage(currentResults.length, term ?? "", filterCount);
+      announce(message, resultCountMessage(currentResults.length, term ?? "", filterCount));
+      loader.hidden = true;
       showResultsButton.textContent =
         currentResults.length === 0
           ? "Fechar filtros"
@@ -485,7 +566,12 @@ import styles from "./SearchResults.module.css";
       emptyTermButton.hidden = !term;
       emptyFiltersButton.hidden = filterCount === 0;
       emptyActions.hidden = emptyTermButton.hidden && emptyFiltersButton.hidden;
-      resultsList.replaceChildren(...data.map((result) => renderResult(root, result)));
+      const before = measure(resultsList);
+      const rendered = data.map((result) => renderResult(root, result));
+      resultsList.replaceChildren(...rendered);
+      if (firstRender) arrive(rendered);
+      else rearrange(resultsList, before);
+      firstRender = false;
       const query = term ? normalize(term) : "";
       const matchingEntries = query
         ? entries.filter((entry) => normalize(entry.name).includes(query)).slice(0, maxEntries)
@@ -522,6 +608,7 @@ import styles from "./SearchResults.module.css";
         if (searchId !== latestSearch) return;
         const items = next.map((result) => renderResult(root, result));
         resultsList.append(...items);
+        arrive(items);
         shownCount += items.length;
         updateMore();
         items[0]?.querySelector("a")?.focus();
