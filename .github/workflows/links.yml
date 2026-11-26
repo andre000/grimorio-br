@@ -1,0 +1,68 @@
+name: Verificação de links
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Verificar links
+    runs-on: ubuntu-latest
+    outputs:
+      problems: ${{ steps.check.outputs.problems }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: check
+        name: Testar os links de Onde encontrar
+        run: pnpm check-links
+        env:
+          REPORT_PATH: ${{ runner.temp }}/links-quebrados.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: relatorio-de-links
+          path: ${{ runner.temp }}/links-quebrados.md
+          if-no-files-found: ignore
+
+  notify:
+    name: Atualizar o aviso
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PROBLEMS: ${{ needs.check.outputs.problems }}
+    steps:
+      - uses: actions/download-artifact@v8
+        if: env.PROBLEMS != '0'
+        with:
+          name: relatorio-de-links
+          path: relatorio
+      - name: Abrir, atualizar ou fechar o aviso
+        run: |
+          number=$(gh issue list --label links-quebrados --state open --json number --jq '.[0].number // empty')
+          if [ "$PROBLEMS" = "0" ]; then
+            if [ -n "$number" ]; then
+              gh issue close "$number" --comment "Nenhum problema nos links nesta semana."
+            fi
+            exit 0
+          fi
+          gh label create links-quebrados --color B4471F --description "Aviso do verificador de links" 2>/dev/null || true
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file relatorio/links-quebrados.md
+          else
+            gh issue create --title "Links com problema no catálogo" --label links-quebrados --body-file relatorio/links-quebrados.md
+          fi

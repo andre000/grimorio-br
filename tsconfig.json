@@ -11,5 +11,5 @@
     "erasableSyntaxOnly": true,
     "types": ["node"]
   },
-  "include": ["reader/**/*.ts", "scripts/**/*.ts"]
+  "include": ["reader/**/*.ts", "link-checker/**/*.ts", "scripts/**/*.ts"]
 }

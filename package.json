@@ -8,7 +8,8 @@
     "build": "astro build --root site && pagefind --site site/dist",
     "validate": "node scripts/validate-catalog.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check-links": "node scripts/check-links.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
