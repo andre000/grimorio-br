@@ -97,6 +97,8 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
   color: var(--color-ink);
 }
 
+.stats.tall { grid-row: span 2; }
+
 .bigNumber {
   font-family: var(--font-display);
   font-weight: 800;
@@ -197,6 +199,8 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
   margin: 0;
 }
 
+.covers > li { min-width: 0; }
+
 .card {
   display: grid;
   gap: var(--space-1);
@@ -215,6 +219,7 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
 .card strong {
   font-family: var(--font-display);
   line-height: 1.15;
+  overflow-wrap: anywhere;
   letter-spacing: -0.015em;
 }
 

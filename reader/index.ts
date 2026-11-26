@@ -63,9 +63,16 @@ const isbnSchema = z
   })
   .refine(isValidIsbn, "ISBN inválido: use 10 ou 13 dígitos, com ou sem hífens.");
 
+const firstYear = 1900;
+const lastYear = new Date().getFullYear() + 1;
+const yearMessage = `Ano inválido: use um ano entre ${firstYear} e ${lastYear}.`;
+
 function createEditionSchema(known: KnownSlugs) {
   return z.strictObject({
-    ano: z.int(),
+    ano: z
+      .int()
+      .min(firstYear, yearMessage)
+      .max(lastYear, yearMessage),
     idioma: z.string(),
     editora: referenceTo(known, "publishers"),
     tradutores: z.array(referenceTo(known, "people")).optional(),

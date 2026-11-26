@@ -45,7 +45,7 @@ function search(filter: string, value: string): string {
     <SearchForm variant="hero" />
   </section>
 
-  <a class:list={[styles.tile, styles.stats]} href="/busca/" style="--i: 1">
+  <a class:list={[styles.tile, styles.stats, !featured && styles.tall]} href="/busca/" style="--i: 1">
     <span class={styles.bigNumber}>{works.length.toLocaleString("pt-BR")}</span>
     <span class={styles.statsText}>
       {works.length === 1 ? "obra" : "obras"} de {count(publishers.length, "editora", "editoras")} e {count(systemCount, "sistema", "sistemas")}

@@ -298,6 +298,23 @@ edicoes:
     });
   });
 
+  it("rejects an Edition year outside the plausible range", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("ano: 1994", "ano: 19944"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].ano",
+          reason: `Ano inválido: use um ano entre 1900 e ${new Date().getFullYear() + 1}.`,
+        },
+      ],
+    });
+  });
+
   it("rejects an Edition without a Publisher", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork.replace("    editora: dragao-de-papel\n", ""),
