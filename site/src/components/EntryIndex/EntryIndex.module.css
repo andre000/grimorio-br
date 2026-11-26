@@ -9,12 +9,12 @@
 }
 
 .title {
-  font-size: clamp(2.4rem, 1.5rem + 4vw, 4.5rem);
+  font-size: var(--text-display);
   line-height: 0.95;
   letter-spacing: -0.035em;
 }
 
-.intro { max-width: 60ch; color: var(--color-ink-muted); font-size: 1.1rem; }
+.intro { max-width: 60ch; color: var(--color-ink-muted); font-size: var(--text-lg); }
 
 .letters {
   display: flex;
@@ -37,7 +37,7 @@
   text-decoration: none;
 }
 
-.letters a:hover { background: var(--color-green); color: #fff; }
+.letters a:hover { background: var(--color-green); color: var(--color-surface); }
 
 .groups {
   display: grid;
@@ -54,7 +54,7 @@
 }
 
 .initial {
-  font-size: 2rem;
+  font-size: var(--text-headline);
   color: var(--color-green);
   line-height: 1;
 }
@@ -78,13 +78,13 @@
 
 .item a {
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   overflow-wrap: anywhere;
 }
 
 .detail {
   color: var(--color-ink-muted);
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
 

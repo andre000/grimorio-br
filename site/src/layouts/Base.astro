@@ -10,9 +10,10 @@ import { project } from "../config";
 interface Props {
   title?: string;
   showHeaderSearch?: boolean;
+  flushFooter?: boolean;
 }
 
-const { title, showHeaderSearch = true } = Astro.props;
+const { title, showHeaderSearch = true, flushFooter = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -29,6 +30,6 @@ const { title, showHeaderSearch = true } = Astro.props;
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter flush={flushFooter} />
   </body>
 </html>

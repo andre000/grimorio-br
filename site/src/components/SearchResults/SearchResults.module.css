@@ -3,7 +3,7 @@
 }
 
 .pageTitle {
-  font-size: clamp(2.1rem, 1.6rem + 3vw, 4rem);
+  font-size: var(--text-display);
   letter-spacing: -0.035em;
   margin-bottom: clamp(var(--space-3), 2vw, var(--space-4));
 }
@@ -18,7 +18,7 @@
   width: 100%;
   padding: 0.85rem 1.15rem;
   font: inherit;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   color: var(--color-ink);
   caret-color: var(--color-red);
   background: var(--color-surface);
@@ -63,7 +63,7 @@
   list-style: none;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   cursor: pointer;
   padding-block: var(--space-1);
 }
@@ -94,9 +94,9 @@
   padding-inline: 0.4rem;
   border-radius: var(--radius-pill);
   background: var(--color-green);
-  color: #fff;
+  color: var(--color-surface);
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -131,7 +131,7 @@
   margin-top: var(--space-2);
   padding: 0.5rem 0.75rem;
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--text-md);
   color: var(--color-ink);
   caret-color: var(--color-red);
   background: var(--color-surface);
@@ -146,7 +146,7 @@
 .groupEmpty {
   padding-top: var(--space-2);
   color: var(--color-ink-muted);
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
 }
 
 .groupEmpty[hidden] { display: none; }
@@ -189,7 +189,7 @@
 
 .optionCount {
   color: var(--color-ink-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -235,9 +235,9 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-green);
-  color: #fff;
+  color: var(--color-surface);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1.2;
   text-align: start;
@@ -293,7 +293,7 @@
 
 .emptyHint {
   max-width: 48ch;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
 .emptyActions {
@@ -302,7 +302,7 @@
   gap: var(--space-2);
 }
 
-.emptyActions:not(:has(button:not([hidden]))) { display: none; }
+.emptyActions[hidden] { display: none; }
 
 .action {
   min-height: 2.75rem;
@@ -347,7 +347,7 @@
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--color-green);
-  color: #fff;
+  color: var(--color-surface);
 }
 
 .cover[data-color="blue"] { background: var(--color-blue); }
@@ -381,19 +381,18 @@
   overflow-wrap: anywhere;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   line-height: 1.1;
   letter-spacing: -0.015em;
 }
 
-.resultMeta { color: var(--color-green); font-weight: 700; font-size: 0.92rem; }
+.resultMeta { color: var(--color-green); font-weight: 700; font-size: var(--text-sm); }
 
-.excerpt { color: var(--color-ink-muted); font-size: 0.95rem; }
+.excerpt { color: var(--color-ink-muted); font-size: var(--text-sm); }
 
 .excerpt mark {
   background: var(--color-green-tint);
   color: var(--color-ink);
-  border-radius: 2px;
   padding-inline: 0.1em;
 }
 
@@ -416,7 +415,7 @@
 
 .moreCount {
   color: var(--color-ink-muted);
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -431,7 +430,7 @@
 .entries[hidden] { display: none; }
 
 .entriesTitle {
-  font-size: 1rem;
+  font-size: var(--text-md);
   letter-spacing: -0.01em;
 }
 
@@ -462,6 +461,6 @@
 
 .entryKind {
   color: var(--color-ink-muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
 }

@@ -13,7 +13,7 @@ body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: var(--text-md);
   line-height: 1.55;
   font-variant-numeric: lining-nums;
 }
@@ -27,8 +27,8 @@ h1, h2, h3 {
   margin: 0;
 }
 
-h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem); }
-h3 { font-size: 1.2rem; letter-spacing: -0.015em; }
+h2 { font-size: var(--text-headline); }
+h3 { font-size: var(--text-lg); letter-spacing: -0.015em; }
 
 p { margin: 0; }
 
@@ -70,7 +70,6 @@ a:hover { text-decoration-color: var(--color-red); }
 main { flex: 1; }
 main:focus { outline: none; }
 
-main:has(> * > [data-flush-footer]:last-child) + footer { margin-top: 0; }
 
 .content {
   width: min(100% - 2 * var(--gutter), var(--content-width));

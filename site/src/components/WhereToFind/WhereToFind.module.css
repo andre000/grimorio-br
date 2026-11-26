@@ -6,12 +6,12 @@
   box-shadow: var(--shadow-card);
 }
 
-.heading { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.heading { font-size: var(--text-headline); }
 
 .note {
   margin-top: var(--space-1);
   color: var(--color-ink-muted);
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
 }
 
 .note a { color: var(--color-ink); white-space: nowrap; }
@@ -30,7 +30,7 @@
 }
 
 .editionHeading {
-  font-size: 1.15rem;
+  font-size: var(--text-lg);
   font-variant-numeric: tabular-nums;
 }
 
@@ -46,7 +46,7 @@
 .editionNotes {
   margin: calc(-1 * var(--space-2)) 0 var(--space-3);
   max-width: 65ch;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
 .links {
@@ -74,7 +74,7 @@ a.link:hover { border-color: var(--color-green); }
 .access {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   letter-spacing: -0.01em;
 }
 
@@ -83,23 +83,23 @@ a.link:hover { border-color: var(--color-green); }
   align-items: center;
   gap: 0.35rem;
   justify-self: end;
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   overflow-wrap: anywhere;
 }
 
 .checked {
   grid-column: 1 / -1;
   color: var(--color-ink-muted);
-  font-size: 0.82rem;
+  font-size: var(--text-xs);
 }
 
 .linkPrimary {
   border-color: var(--color-red);
   background: var(--color-red);
-  color: #fff;
+  color: var(--color-surface);
 }
 
-.linkPrimary .checked { color: #f7ddd2; }
+.linkPrimary .checked { color: var(--color-surface); }
 a.linkPrimary:hover { border-color: var(--color-red-deep); background: var(--color-red-deep); }
 
 .linkBroken {
@@ -112,7 +112,7 @@ a.linkPrimary:hover { border-color: var(--color-red-deep); background: var(--col
 .noActiveLink {
   margin-top: var(--space-2);
   color: var(--color-ink-muted);
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
 }
 
 @media (max-width: 30rem) {

@@ -18,6 +18,12 @@ colors:
   red-ink: "#7e3115"
   blue: "#1d4e9e"
 typography:
+  display-hero:
+    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, Manrope Variable, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
   display:
     fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, Manrope Variable, system-ui, sans-serif"
     fontSize: "clamp(2.4rem, 1.5rem + 4vw, 4.75rem)"
@@ -30,12 +36,28 @@ typography:
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.03em"
+  title-lg:
+    fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, Manrope Variable, system-ui, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.015em"
   title:
     fontFamily: "Bricolage Grotesque Variable, Bricolage Grotesque, Manrope Variable, system-ui, sans-serif"
     fontSize: "1.1rem"
     fontWeight: 800
     lineHeight: 1.15
     letterSpacing: "-0.015em"
+  lead:
+    fontFamily: "Manrope Variable, Manrope, system-ui, sans-serif"
+    fontSize: "clamp(1.1rem, 1rem + 0.4vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.55
+  body-lg:
+    fontFamily: "Manrope Variable, Manrope, system-ui, sans-serif"
+    fontSize: "1.1rem"
+    fontWeight: 400
+    lineHeight: 1.55
   body:
     fontFamily: "Manrope Variable, Manrope, system-ui, sans-serif"
     fontSize: "1.0625rem"
@@ -50,6 +72,11 @@ typography:
   meta:
     fontFamily: "Manrope Variable, Manrope, system-ui, sans-serif"
     fontSize: "0.92rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  fine:
+    fontFamily: "Manrope Variable, Manrope, system-ui, sans-serif"
+    fontSize: "0.82rem"
     fontWeight: 400
     lineHeight: 1.55
 rounded:
@@ -194,12 +221,14 @@ Um papel creme quente com três cores de campo brasileiras saturadas e um amarel
 **Character:** A Bricolage em 800 com tracking negativo tem peso de cartaz modernista; a Manrope é limpa e legível para fichas e listas. Toda a hierarquia é feita por tamanho e peso, nunca por caixa alta.
 
 ### Hierarchy
+No código, cada degrau é um token `--text-*` em `site/src/styles/tokens.css` (display-hero, display, headline, lead, xl, lg, md, sm, xs).
+
 - **Display** (800, até 4.75rem; o título da home sobe até clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem) com line-height 0.98): título de Obra, de entrada e da home. Uma vez por página.
 - **Headline** (800, clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem), 1.05): títulos de seção ("No acervo", "Onde encontrar").
-- **Title** (800, 1.1rem a 1.3rem, 1.1 a 1.15, -0.015em): título de cartão na grade, de resultado de busca, `h3` (1.2rem), nome da modalidade nas linhas de link.
-- **Body** (400, 1.0625rem, 1.55, algarismos lining): texto corrido; notas limitadas a 65ch e em 1.1rem.
+- **Title** (800, 1.1rem, 1.15, -0.015em): título de cartão na grade, `h3`, nome da modalidade nas linhas de link. **Title-lg** (1.3rem): título de resultado de busca, "Filtros", nome do site no cabeçalho e no rodapé.
+- **Body** (400, 1.0625rem, 1.55, algarismos lining): texto corrido. **Body-lg** (1.1rem): notas limitadas a 65ch e campos de busca. **Lead** (clamp até 1.25rem): a frase de abertura da home e das páginas de texto.
 - **Label** (700, 0.92rem): chips, metadado de resultado, links de navegação e de seção.
-- **Meta** (400, 0.9rem a 0.95rem, ink-muted): sistema e anos sob cartões, contagens de filtro (tabular-nums), datas de verificação (0.82rem).
+- **Meta** (400, 0.92rem, ink-muted): sistema e anos sob cartões, contagens de filtro (tabular-nums), trilhas de navegação. **Fine** (0.82rem): datas de verificação.
 
 ### Named Rules
 **The Plain Category Rule.** A categoria aparece sob o título da capa como uma linha simples em Manrope 600, com opacidade 0.85, em caixa normal. Nunca como eyebrow em caixa alta acima do título, nem em lugar nenhum do site.

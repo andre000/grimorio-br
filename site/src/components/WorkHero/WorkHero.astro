@@ -13,7 +13,7 @@ interface Props {
 const { work } = Astro.props;
 const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a, b) => a - b);
 ---
-<section class={styles.band} data-flush-footer>
+<section class={styles.band}>
   <div class:list={["content", styles.layout]}>
     <nav class={styles.breadcrumb} aria-label="Você está em" data-pagefind-ignore>
       <a href="/busca/">Catálogo</a> <span aria-hidden="true">›</span> <span>{work.title}</span>

@@ -9,13 +9,13 @@
   justify-items: start;
 }
 
-.breadcrumb { color: var(--color-ink-muted); font-size: 0.95rem; }
+.breadcrumb { color: var(--color-ink-muted); font-size: var(--text-sm); }
 
 .name {
-  font-size: clamp(2.4rem, 1.5rem + 4vw, 4.5rem);
+  font-size: var(--text-display);
   line-height: 0.95;
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
-.notes { max-width: 65ch; font-size: 1.1rem; }
+.notes { max-width: 65ch; font-size: var(--text-lg); }

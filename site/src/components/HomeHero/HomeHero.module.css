@@ -7,7 +7,7 @@
   padding: clamp(2rem, 5vw, 4.5rem);
   border-radius: var(--radius-lg);
   background-color: var(--color-green);
-  color: #fff;
+  color: var(--color-surface);
   overflow: hidden;
 }
 
@@ -24,14 +24,14 @@
 }
 
 .title {
-  font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem);
+  font-size: var(--text-display-hero);
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
 
 .lead {
-  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.3rem);
-  color: #e3f0ea;
+  font-size: var(--text-lead);
+  color: var(--color-green-tint);
   max-width: 34rem;
 }
 
@@ -50,16 +50,16 @@
   border: 1.5px solid rgb(255 255 255 / 0.55);
   border-radius: var(--radius-pill);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-sm);
   text-decoration: none;
   transition: background-color 160ms ease-out, color 160ms ease-out;
 }
 
 @media (hover: hover) {
-  .shortcuts a:hover { background: #fff; color: var(--color-green); }
+  .shortcuts a:hover { background: var(--color-surface); color: var(--color-green); }
 }
 
-.shortcuts a:active { background: #fff; color: var(--color-green); }
+.shortcuts a:active { background: var(--color-surface); color: var(--color-green); }
 
 @media (pointer: coarse) {
   .shortcuts a { padding: 0.6rem 1rem; }

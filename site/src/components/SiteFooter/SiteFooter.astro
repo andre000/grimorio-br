@@ -2,8 +2,14 @@
 import { project } from "../../config";
 import TileBand from "../TileBand/TileBand.astro";
 import styles from "./SiteFooter.module.css";
+
+interface Props {
+  flush?: boolean;
+}
+
+const { flush = false } = Astro.props;
 ---
-<footer class={styles.footer}>
+<footer class:list={[styles.footer, flush && styles.flush]}>
   <TileBand />
   <div class:list={["content", styles.body]}>
     <p class={styles.name}>{project.name}</p>

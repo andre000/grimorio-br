@@ -17,14 +17,14 @@
 .year {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   font-variant-numeric: tabular-nums;
   color: var(--color-green);
 }
 
 .edition a {
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
 }
 
-.language { color: var(--color-ink-muted); font-size: 0.9rem; }
+.language { color: var(--color-ink-muted); font-size: var(--text-sm); }

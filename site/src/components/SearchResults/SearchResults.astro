@@ -37,7 +37,7 @@ import styles from "./SearchResults.module.css";
       <div class={styles.empty} data-search-empty hidden>
         <span class={styles.emptyTiles} aria-hidden="true"></span>
         <p class={styles.emptyHint} data-search-empty-hint></p>
-        <div class={styles.emptyActions}>
+        <div class={styles.emptyActions} data-search-empty-actions>
           <button class={styles.action} type="button" data-search-empty-term hidden>Apagar a busca</button>
           <button class={styles.action} type="button" data-search-empty-filters hidden>Limpar filtros</button>
         </div>
@@ -253,6 +253,7 @@ import styles from "./SearchResults.module.css";
     const emptyHintText = root.querySelector<HTMLElement>("[data-search-empty-hint]")!;
     const emptyTermButton = root.querySelector<HTMLButtonElement>("[data-search-empty-term]")!;
     const emptyFiltersButton = root.querySelector<HTMLButtonElement>("[data-search-empty-filters]")!;
+    const emptyActions = root.querySelector<HTMLElement>("[data-search-empty-actions]")!;
     const moreBox = root.querySelector<HTMLElement>("[data-search-more]")!;
     const moreCount = root.querySelector<HTMLElement>("[data-search-more-count]")!;
     const moreButton = root.querySelector<HTMLButtonElement>("[data-search-more-button]")!;
@@ -433,6 +434,7 @@ import styles from "./SearchResults.module.css";
       emptyHintText.textContent = emptyHint(term ?? "", filterCount);
       emptyTermButton.hidden = !term;
       emptyFiltersButton.hidden = filterCount === 0;
+      emptyActions.hidden = emptyTermButton.hidden && emptyFiltersButton.hidden;
       resultsList.replaceChildren(...data.map((result) => renderResult(root, result)));
       const query = term ? normalize(term) : "";
       const matchingEntries = query

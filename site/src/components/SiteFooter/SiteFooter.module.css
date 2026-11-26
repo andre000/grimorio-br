@@ -1,8 +1,10 @@
 .footer {
   margin-top: var(--space-7);
   background: var(--color-green-deep);
-  color: #fff;
+  color: var(--color-surface);
 }
+
+.flush { margin-top: 0; }
 
 .body {
   display: grid;
@@ -15,7 +17,7 @@
 .name {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
 }
 
 .links {
@@ -32,7 +34,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  color: #fff;
+  color: var(--color-surface);
 }
 
 .links a:hover { text-decoration-color: var(--color-yellow); }

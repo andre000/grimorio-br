@@ -8,7 +8,7 @@
   overflow: hidden;
   border-radius: var(--radius-md);
   background: var(--cover-color);
-  color: #fff;
+  color: var(--color-surface);
   box-shadow: var(--shadow-cover);
 }
 

@@ -25,14 +25,14 @@
 .title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   line-height: 1.15;
   letter-spacing: -0.015em;
 }
 
 .card:hover .title { text-decoration: underline; text-decoration-color: var(--color-red); }
 
-.meta { color: var(--color-ink-muted); font-size: 0.92rem; }
+.meta { color: var(--color-ink-muted); font-size: var(--text-sm); }
 
 .years { white-space: nowrap; }
 

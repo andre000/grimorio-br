@@ -11,7 +11,7 @@ export function getStaticPaths() {
 
 const { work } = Astro.props as { work: Work };
 ---
-<Base title={work.title}>
+<Base title={work.title} flushFooter>
   <article data-pagefind-body>
     <WorkSearchData work={work} />
     <WorkHero work={work} />
