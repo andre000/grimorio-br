@@ -23,6 +23,7 @@ const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a
     <div class={styles.main}>
       <ul class={styles.chips} data-pagefind-ignore>
         <li class={styles.chipStrong}>{work.category.name}</li>
+        {work.genres.map((genre) => <li>{genre.name}</li>)}
         <li><a href={`/sistemas/${work.system.slug}/`}>{work.system.name}</a></li>
         {work.isForeignWork && <li>Obra estrangeira · {work.originCountry}</li>}
       </ul>

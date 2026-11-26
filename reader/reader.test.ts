@@ -19,8 +19,14 @@ livro-basico: Livro básico
 suplemento: Suplemento
 `;
 
+const genres = `
+fantasia: Fantasia
+folclore-brasileiro: Folclore brasileiro
+`;
+
 const defaultFiles: Record<string, string> = {
   "tipos.yml": categories,
+  "generos.yml": genres,
   "editoras/dragao-de-papel.md": "---\nnome: Dragão de Papel\n---\n",
   "pessoas/ana-lima.md": "---\nnome: Ana Lima\n---\n",
   "sistemas/regras-de-cobre.md": "---\nnome: Regras de Cobre\n---\n",
@@ -62,6 +68,7 @@ describe("readCatalog", () => {
             title: "Lâmina de Cobre",
             category: { slug: "livro-basico", name: "Livro básico" },
             system: { slug: "regras-de-cobre", name: "Regras de Cobre" },
+            genres: [],
             originCountry: "BR",
             isForeignWork: false,
             decades: [1990],
@@ -518,7 +525,7 @@ edicoes:
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork
         .replace("titulo: Lâmina de Cobre", "titlo: Lâmina de Cobre")
-        .replace("    editora: dragao-de-papel\n", "    editora: dragao-de-papel\n    isbn: 978-85-0000-000-0\n"),
+        .replace("    editora: dragao-de-papel\n", "    editora: dragao-de-papel\n    preco: 50\n"),
       "editoras/dragao-de-papel.md": "---\nnome: Dragão de Papel\nsite: https://exemplo.com\n---\n",
     });
 
@@ -531,11 +538,105 @@ edicoes:
         { file: "obras/lamina-de-cobre.md", field: "titulo", reason: "Campo obrigatório." },
         {
           file: "obras/lamina-de-cobre.md",
-          field: "edicoes[0].isbn",
-          reason: "Campo 'isbn' não existe. Confira a grafia.",
+          field: "edicoes[0].preco",
+          reason: "Campo 'preco' não existe. Confira a grafia.",
         },
       ]),
     );
+  });
+
+  it("resolves the optional Genres of a Work and the optional details of an Edition", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork
+        .replace("autores: [ana-lima]\n", "autores: [ana-lima]\ngeneros: [folclore-brasileiro, fantasia]\n")
+        .replace(
+          "    editora: dragao-de-papel\n",
+          "    editora: dragao-de-papel\n    numero: 2\n    isbn: 978-85-7522-123-4\n    notas: Revisada e ampliada.\n",
+        ),
+    });
+
+    const result = readCatalog(dir);
+    const work = result.ok ? result.catalog.works[0] : undefined;
+
+    expect(work?.genres).toEqual([
+      { slug: "folclore-brasileiro", name: "Folclore brasileiro" },
+      { slug: "fantasia", name: "Fantasia" },
+    ]);
+    expect(work?.editions[0]).toMatchObject({ number: 2, isbn: "978-85-7522-123-4", notes: "Revisada e ampliada." });
+  });
+
+  it("rejects an unknown Genre, an invalid ISBN and an edition number below 1", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork
+        .replace("autores: [ana-lima]\n", "autores: [ana-lima]\ngeneros: [ficcao-cientifica]\n")
+        .replace("    editora: dragao-de-papel\n", "    editora: dragao-de-papel\n    numero: 0\n    isbn: 978-85-75\n"),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "generos[0]",
+          reason: "Gênero 'ficcao-cientifica' não existe. Aceitos: fantasia, folclore-brasileiro.",
+        },
+        { file: "obras/lamina-de-cobre.md", field: "edicoes[0].numero", reason: "O número da edição começa em 1." },
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].isbn",
+          reason: "ISBN inválido: use 10 ou 13 dígitos, com ou sem hífens.",
+        },
+      ],
+    });
+  });
+
+  it("asks for hyphens or quotes when an ISBN is written as a bare number", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    isbn: 0306406152\n",
+      ),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].isbn",
+          reason: "Escreva o ISBN com hífens ou entre aspas. Ex.: 978-85-7522-123-4",
+        },
+      ],
+    });
+  });
+
+  it("rejects hyphens out of place in an ISBN and accepts a final X", () => {
+    const withIsbn = (isbn: string) =>
+      createTestCatalog({
+        "obras/lamina-de-cobre.md": validWork.replace(
+          "    editora: dragao-de-papel\n",
+          `    editora: dragao-de-papel\n    isbn: "${isbn}"\n`,
+        ),
+      });
+
+    expect(readCatalog(withIsbn("--978--85-7522-123-4")).ok).toBe(false);
+    expect(readCatalog(withIsbn("978-85-7522-123-4-")).ok).toBe(false);
+    expect(readCatalog(withIsbn("0-8044-2957-X")).ok).toBe(true);
+    expect(readCatalog(withIsbn("0306406152")).ok).toBe(true);
+  });
+
+  it("rejects a repeated Genre", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "autores: [ana-lima]\n",
+        "autores: [ana-lima]\ngeneros: [fantasia, fantasia]\n",
+      ),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [{ file: "obras/lamina-de-cobre.md", field: "generos", reason: "Há Gênero repetido na lista." }],
+    });
   });
 
   it("reports every error in a file at once", () => {
@@ -577,6 +678,7 @@ edicoes:
       ok: false,
       errors: [
         { file: "tipos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." },
+        { file: "generos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." },
         { file: "obras/", field: "(pasta)", reason: "Pasta não encontrada." },
         { file: "editoras/", field: "(pasta)", reason: "Pasta não encontrada." },
         { file: "pessoas/", field: "(pasta)", reason: "Pasta não encontrada." },
@@ -604,6 +706,7 @@ edicoes:
     const dir = createTestCatalog(
       {
         "tipos.yml": readFileSync(join(import.meta.dirname, "../catalogo/tipos.yml"), "utf8"),
+        "generos.yml": readFileSync(join(import.meta.dirname, "../catalogo/generos.yml"), "utf8"),
         "obras/titulo-da-obra.md": template("obra.md"),
         "obras/titulo-da-obra-estrangeira.md": template("obra-estrangeira.md"),
         "editoras/nome-da-editora.md": template("editora.md"),

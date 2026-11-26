@@ -12,6 +12,7 @@ const { work } = Astro.props;
 const filters = [
   `Tipo:${work.category.name}`,
   `Sistema:${work.system.name}`,
+  ...work.genres.map((genre) => `Gênero:${genre.name}`),
   ...new Set(work.editions.map((edition) => `Editora:${edition.publisher.name}`)),
   ...work.decades.map((decade) => `Década:Anos ${decade}`),
   `Origem:${work.isForeignWork ? "Estrangeira" : "Brasileira"}`,

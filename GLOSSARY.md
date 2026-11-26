@@ -18,6 +18,10 @@ _Evitar_: Versão, impressão, produto
 A categoria de uma Obra dentro de uma lista fixa (livro básico, suplemento, aventura, cenário, fanzine…).
 _Evitar_: Formato, categoria
 
+**Gênero**:
+A ambientação ou o tema de uma Obra, escolhido de uma lista fixa (fantasia, folclore brasileiro, horror…). Uma Obra pode ter vários.
+_Evitar_: Ambientação, cenário, categoria
+
 **Sistema**:
 O conjunto de regras que uma Obra usa. Cada Sistema tem cadastro próprio, e é o principal jeito de agrupar Obras no catálogo.
 _Evitar_: Regras, engine, linha, jogo

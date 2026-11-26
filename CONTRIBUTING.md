@@ -24,6 +24,7 @@ Você não precisa saber programar para contribuir. Cada Obra é um arquivo de t
 | **Onde encontrar** | Um link externo de uma Edição. |
 | **Modalidade** | O jeito de acessar a Edição por um link: `loja`, `editora`, `gratuito` ou `acervo`. |
 | **Tipo** | A classe da Obra: livro básico, suplemento, aventura… A lista fica em `catalogo/tipos.yml`. |
+| **Gênero** | A ambientação ou o tema da Obra: fantasia, folclore brasileiro, horror… Uma Obra pode ter vários. A lista fica em `catalogo/generos.yml`. |
 | **Sistema** | O conjunto de regras que a Obra usa. |
 | **Editora** | Quem publica uma Edição. |
 | **Pessoa** | Alguém que participa de Obras, como **Autor** ou como **Tradutor**. |
@@ -40,6 +41,7 @@ catalogo/
 ├── pessoas/     uma Pessoa por arquivo
 ├── sistemas/    um Sistema por arquivo
 ├── tipos.yml    a lista de Tipos aceitos
+├── generos.yml  a lista de Gêneros aceitos
 ├── modelos/     modelos para copiar
 └── LICENSE      a licença dos dados (CC BY 4.0)
 ```
@@ -71,6 +73,7 @@ Para citar uma Editora, Pessoa ou Sistema dentro de uma Obra, use o nome do arqu
 | `sistema` | sim | `regras-de-cobre` | O nome do arquivo em `catalogo/sistemas/`. |
 | `pais_de_origem` | sim | `BR` | O código de 2 letras do país, em maiúsculas: `BR`, `US`, `FR`. |
 | `autores` | sim | `[ana-lima, bruno-reis]` | Ao menos uma Pessoa. |
+| `generos` | não | `[fantasia, folclore-brasileiro]` | Valores de `catalogo/generos.yml`. Falta um Gênero? Proponha no mesmo pull request, acrescentando-o ao arquivo. |
 | `edicoes` | sim | | Ao menos uma Edição, e ao menos uma delas em português. |
 
 O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
@@ -83,6 +86,9 @@ O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
 | `idioma` | sim | `pt-BR` | Para português, use um código que comece com `pt`, como `pt-BR` ou `pt-PT`. |
 | `editora` | sim | `dragao-de-papel` | O nome do arquivo em `catalogo/editoras/`. |
 | `tradutores` | não | `[carla-souza]` | **Só em Obra estrangeira.** |
+| `numero` | não | `2` | O número da edição: `2` para "2ª edição". Começa em 1. |
+| `isbn` | não | `978-85-7522-123-4` | 10 ou 13 dígitos; o de 10 pode terminar em `X`. Use hífens entre os dígitos ou escreva entre aspas (`"9788575221234"`): sem isso, o zero do começo se perde. |
+| `notas` | não | `Revisada e ampliada.` | Um comentário curto sobre esta Edição. |
 | `onde_encontrar` | sim | | Ao menos um link. |
 
 ### Os campos de cada link de Onde encontrar
@@ -154,6 +160,11 @@ As recusas mais comuns:
 |---|---|
 | `Campo obrigatório.` | Preencha o campo indicado. |
 | `Campo 'x' não existe. Confira a grafia.` | O nome do campo está errado (por exemplo, `titlo` em vez de `titulo`) ou o campo não faz parte do catálogo. |
+| `Gênero 'x' não existe. Aceitos: …` | Use um dos Gêneros listados, ou acrescente o novo em `catalogo/generos.yml`. |
+| `ISBN inválido: …` | Confira os dígitos: são 10 ou 13, e só hífens podem separar, sempre entre dois dígitos. |
+| `Escreva o ISBN com hífens ou entre aspas.` | Escreva `978-85-7522-123-4` ou `"9788575221234"`. |
+| `Há Gênero repetido na lista.` | Tire o Gênero que aparece duas vezes em `generos`. |
+| `O número da edição começa em 1.` | Use `1` para a primeira edição, `2` para a segunda, e assim por diante. |
 | `Valor 'x' não aceito. Aceitos: …` | Use um dos valores listados. Atenção às maiúsculas: é `loja`, não `Loja`. |
 | `Formato inválido: esperado …` | Links começam com `https://`. Datas são `AAAA-MM-DD`, como `2026-11-25`. |
 | `Tipo de valor errado: esperado …` | Por exemplo, o `ano` precisa ser um número, sem aspas. |

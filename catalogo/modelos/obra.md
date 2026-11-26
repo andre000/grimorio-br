@@ -4,10 +4,14 @@ tipo: livro-basico
 sistema: nome-do-sistema
 pais_de_origem: BR
 autores: [nome-da-pessoa]
+generos: [fantasia, folclore-brasileiro]
 edicoes:
   - ano: 1995
     idioma: pt-BR
     editora: nome-da-editora
+    numero: 1
+    isbn: 978-85-0000-000-0
+    notas: Notas sobre esta Edição. Opcional.
     onde_encontrar:
       - url: https://exemplo.com/onde-encontrar
         modalidade: loja

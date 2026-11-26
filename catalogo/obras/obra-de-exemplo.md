@@ -4,6 +4,7 @@ tipo: livro-basico
 sistema: sistema-de-exemplo
 pais_de_origem: BR
 autores: [pessoa-de-exemplo]
+generos: [fantasia]
 edicoes:
   - ano: 1994
     idioma: pt-BR

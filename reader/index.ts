@@ -33,6 +33,10 @@ const namedEntrySchema = z.strictObject({
 
 type NamesBySlug = Record<string, string>;
 
+type FixedLists = { categories: NamesBySlug; genres: NamesBySlug };
+
+const fixedListFiles: Record<keyof FixedLists, string> = { categories: "tipos.yml", genres: "generos.yml" };
+
 type KnownSlugs = Record<ReferenceKind, ReadonlySet<string>>;
 
 function referenceTo(known: KnownSlugs, kind: ReferenceKind) {
@@ -42,27 +46,48 @@ function referenceTo(known: KnownSlugs, kind: ReferenceKind) {
   });
 }
 
+function listedValue(names: NamesBySlug, label: string) {
+  return z.string().refine((slug) => Object.hasOwn(names, slug), {
+    error: (issue) => `${label} '${String(issue.input)}' não existe. Aceitos: ${Object.keys(names).join(", ")}.`,
+  });
+}
+
+function isValidIsbn(isbn: string): boolean {
+  return /^(?:\d-?){9}[\dX]$/.test(isbn) || /^(?:\d-?){12}\d$/.test(isbn);
+}
+
+const isbnSchema = z
+  .string({
+    error: (issue) =>
+      issue.input === undefined ? undefined : "Escreva o ISBN com hífens ou entre aspas. Ex.: 978-85-7522-123-4",
+  })
+  .refine(isValidIsbn, "ISBN inválido: use 10 ou 13 dígitos, com ou sem hífens.");
+
 function createEditionSchema(known: KnownSlugs) {
   return z.strictObject({
     ano: z.int(),
     idioma: z.string(),
     editora: referenceTo(known, "publishers"),
     tradutores: z.array(referenceTo(known, "people")).optional(),
+    numero: z.int().min(1, "O número da edição começa em 1.").optional(),
+    isbn: isbnSchema.optional(),
+    notas: z.string().optional(),
     onde_encontrar: z
       .array(whereToFindSchema)
       .min(1, "A Edição precisa de ao menos um link de Onde encontrar."),
   });
 }
 
-function createWorkSchema(categories: NamesBySlug, known: KnownSlugs) {
+function createWorkSchema(lists: FixedLists, known: KnownSlugs) {
   const editionSchema = createEditionSchema(known);
   return z
     .strictObject({
       titulo: z.string(),
-      tipo: z.string().refine((category) => Object.hasOwn(categories, category), {
-        error: (issue) =>
-          `Tipo '${String(issue.input)}' não existe. Aceitos: ${Object.keys(categories).join(", ")}.`,
-      }),
+      tipo: listedValue(lists.categories, "Tipo"),
+      generos: z
+        .array(listedValue(lists.genres, "Gênero"))
+        .refine((genres) => new Set(genres).size === genres.length, "Há Gênero repetido na lista.")
+        .optional(),
       sistema: referenceTo(known, "systems"),
       pais_de_origem: z.string().regex(/^[A-Z]{2}$/, "Use o código de 2 letras do país. Ex.: BR, US, FR."),
       autores: z
@@ -112,6 +137,9 @@ export type Edition = {
   language: string;
   publisher: NamedRef;
   translators: NamedRef[];
+  number?: number;
+  isbn?: string;
+  notes?: string;
   whereToFind: WhereToFind[];
 };
 
@@ -120,6 +148,7 @@ export type Work = {
   title: string;
   category: NamedRef;
   system: NamedRef;
+  genres: NamedRef[];
   originCountry: string;
   isForeignWork: boolean;
   decades: number[];
@@ -252,7 +281,7 @@ function parseNamedEntry(entry: Entry): ReadResult<NamedEntry> {
   return { ok: true, value: { slug: entry.slug, name: result.value.nome, notes: entry.body.trim() } };
 }
 
-type Names = Record<ReferenceKind | "categories", NamesBySlug>;
+type Names = Record<ReferenceKind | keyof FixedLists, NamesBySlug>;
 
 function namesOf(entries: NamedEntry[]): NamesBySlug {
   return Object.fromEntries(entries.map((entry) => [entry.slug, entry.name]));
@@ -277,6 +306,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
       title: raw.titulo,
       category: { slug: raw.tipo, name: names.categories[raw.tipo] as string },
       system: { slug: raw.sistema, name: names.systems[raw.sistema] as string },
+      genres: refsTo(raw.generos ?? [], names.genres),
       originCountry: raw.pais_de_origem,
       isForeignWork: isForeign(raw.pais_de_origem),
       decades: decadesOf(raw.edicoes.map((edition) => edition.ano)),
@@ -287,6 +317,9 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
         language: edition.idioma,
         publisher: { slug: edition.editora, name: names.publishers[edition.editora] as string },
         translators: refsTo(edition.tradutores ?? [], names.people),
+        ...(edition.numero !== undefined && { number: edition.numero }),
+        ...(edition.isbn !== undefined && { isbn: edition.isbn }),
+        ...(edition.notas !== undefined && { notes: edition.notas }),
         whereToFind: edition.onde_encontrar.map((link) => ({
           url: link.url,
           access: link.modalidade,
@@ -344,9 +377,10 @@ function toPerson(entry: NamedEntry, works: Work[]): Person {
 
 export function readCatalog(dir: string): CatalogResult {
   const errors: CatalogError[] = [];
-  const categoriesPath = join(dir, "tipos.yml");
-  if (!existsSync(categoriesPath)) {
-    errors.push({ file: "tipos.yml", field: "(arquivo)", reason: "Arquivo não encontrado." });
+  for (const file of Object.values(fixedListFiles)) {
+    if (!existsSync(join(dir, file))) {
+      errors.push({ file, field: "(arquivo)", reason: "Arquivo não encontrado." });
+    }
   }
   for (const folder of Object.values(folders)) {
     if (!existsSync(join(dir, folder))) {
@@ -355,7 +389,9 @@ export function readCatalog(dir: string): CatalogResult {
   }
   if (errors.length > 0) return { ok: false, errors };
 
-  const categories = parse(readFileSync(categoriesPath, "utf8")) as NamesBySlug;
+  const readList = (key: keyof FixedLists) =>
+    parse(readFileSync(join(dir, fixedListFiles[key]), "utf8")) as NamesBySlug;
+  const lists: FixedLists = { categories: readList("categories"), genres: readList("genres") };
   const readNamed = (kind: ReferenceKind) => readEntries(dir, folders[kind], errors, parseNamedEntry);
   const entries: Record<ReferenceKind, NamedEntry[]> = {
     publishers: readNamed("publishers"),
@@ -369,12 +405,12 @@ export function readCatalog(dir: string): CatalogResult {
     systems: existingSlugs("systems"),
   };
   const names: Names = {
-    categories,
+    ...lists,
     publishers: namesOf(entries.publishers),
     people: namesOf(entries.people),
     systems: namesOf(entries.systems),
   };
-  const workSchema = createWorkSchema(categories, known);
+  const workSchema = createWorkSchema(lists, known);
   const works = readEntries(dir, folders.works, errors, (entry) => parseWork(entry, workSchema, names));
   if (errors.length > 0) return { ok: false, errors };
 

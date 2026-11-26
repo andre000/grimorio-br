@@ -22,6 +22,12 @@ const languages = [...new Set(work.editions.map((edition) => edition.language))]
       <dt>Tipo</dt>
       <dd>{work.category.name}</dd>
     </div>
+    {work.genres.length > 0 && (
+      <div class={styles.fact}>
+        <dt>{work.genres.length === 1 ? "Gênero" : "Gêneros"}</dt>
+        <dd>{work.genres.map((genre) => genre.name).join(", ")}</dd>
+      </div>
+    )}
     <div class={styles.fact}>
       <dt>Autoria</dt>
       <dd><PersonLinks people={work.authors} /></dd>

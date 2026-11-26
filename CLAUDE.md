@@ -18,6 +18,7 @@
 | Onde encontrar | `WhereToFind` |
 | Modalidade | `Access` |
 | Tipo | `Category` |
+| Gênero | `Genre` |
 | Sistema | `System` |
 | Editora | `Publisher` |
 | Pessoa / Autor / Tradutor | `Person` / `Author` / `Translator` |

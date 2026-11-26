@@ -34,7 +34,7 @@ function domainOf(url: string): string {
     {sorted.map((edition) => (
       <li class={styles.edition}>
         <h3 class={styles.editionHeading}>
-          {edition.year} · {edition.language}
+          {edition.year} · {edition.language}{edition.number !== undefined && ` · ${edition.number}ª edição`}
         </h3>
         <p class={styles.editionMeta}>
           Editora: <a href={`/editoras/${edition.publisher.slug}/`}>{edition.publisher.name}</a>
@@ -43,7 +43,13 @@ function domainOf(url: string): string {
               <span aria-hidden="true"> · </span>Tradução: <PersonLinks people={edition.translators} />
             </>
           )}
+          {edition.isbn && (
+            <>
+              <span aria-hidden="true"> · </span>ISBN <span class={styles.isbn}>{edition.isbn}</span>
+            </>
+          )}
         </p>
+        {edition.notes && <p class={styles.editionNotes}>{edition.notes}</p>}
         <ul class={styles.links}>
           {edition.whereToFind.map((link) =>
             link.status === "ok" ? (

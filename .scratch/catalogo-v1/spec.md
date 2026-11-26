@@ -75,7 +75,7 @@ Um site estático, aberto e sem fins lucrativos, que cataloga Obras de RPG brasi
 - **Tipo** é uma lista fixa simples, sem página.
 - Não existe Linha. O agrupamento principal é o Sistema. Uma Linha pode voltar depois como campo opcional, sem quebrar nada.
 - **Autor** e **Tradutor** são papéis de uma Pessoa, não cadastros separados.
-- Campos obrigatórios da Obra: título, Tipo, Sistema, ao menos um Autor, país de origem, ao menos uma Edição. Opcionais: ambientação/gênero e notas.
+- Campos obrigatórios da Obra: título, Tipo, Sistema, ao menos um Autor, país de origem, ao menos uma Edição. Opcionais: Gêneros (lista fixa em `catalogo/generos.yml`, vários por Obra, usados como filtro da busca) e notas.
 - Campos obrigatórios da Edição: ano, Editora, idioma e ao menos um "Onde encontrar". Opcionais: número da edição, Tradutor, ISBN e notas.
 - Cada "Onde encontrar" tem: URL, Modalidade (loja, editora, gratuito ou acervo), data de "verificado em" e um estado (ok ou quebrado).
 - Uma **Obra estrangeira** é uma Obra cujo país de origem não é o Brasil.
