@@ -27,7 +27,7 @@
 }
 
 .input::placeholder { color: var(--color-ink-muted); }
-.input:focus { outline: 3px solid var(--color-yellow); outline-offset: 1px; }
+.input:focus { outline: 3px solid var(--color-yellow); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
 
 .layout {
   display: grid;
@@ -140,7 +140,7 @@
 }
 
 .groupFilter::placeholder { color: var(--color-ink-muted); }
-.groupFilter:focus { outline: 3px solid var(--color-yellow); outline-offset: 1px; border-color: var(--color-green); }
+.groupFilter:focus { outline: 3px solid var(--color-yellow); outline-offset: 2px; border-color: var(--color-green); box-shadow: 0 0 0 2px var(--color-ink); }
 .groupFilter[hidden] { display: none; }
 
 .groupEmpty {

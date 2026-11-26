@@ -45,8 +45,26 @@ a:hover { text-decoration-color: var(--color-red); }
 :focus-visible {
   outline: 3px solid var(--color-yellow);
   outline-offset: 2px;
-  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--color-ink);
 }
+
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.skip-link:focus-visible { transform: none; }
+
+main:focus { outline: none; }
 
 .content {
   width: min(100% - 2 * var(--gutter), var(--content-width));

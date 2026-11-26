@@ -59,10 +59,11 @@ function domainOf(url: string): string {
                   href={link.url}
                   rel="noopener external"
                 >
-                  <span class={styles.access}>{accessLabels[link.access]}</span>
+                  <span class={styles.access}>{accessLabels[link.access]}<span class="visually-hidden">:</span></span>
                   <span class={styles.domain}>
                     {domainOf(link.url)} <Icon name="external" />
                   </span>
+                  <span class="visually-hidden">(site externo),</span>
                   <span class={styles.checked}>verificado em {formatDate(link.checkedAt)}</span>
                 </a>
               </li>

@@ -13,6 +13,7 @@
 
 .brand {
   display: flex;
+  min-height: 2.75rem;
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-display);
@@ -35,7 +36,12 @@
   font-weight: 700;
 }
 
-.nav a { text-decoration: none; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
 .nav a:hover { text-decoration: underline; text-decoration-color: var(--color-red); }
 
 @media (min-width: 60rem) {

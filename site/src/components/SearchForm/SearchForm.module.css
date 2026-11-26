@@ -24,7 +24,11 @@
   box-shadow: var(--shadow-card);
 }
 
-.hero:focus-within { outline: 3px solid var(--color-yellow); outline-offset: 2px; }
+.hero:focus-within {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-ink), var(--shadow-card);
+}
 .hero .input { font-size: 1.1rem; padding-block: 0.6rem; }
 
 .button {
@@ -45,11 +49,12 @@
 .button:hover { background: var(--color-red-deep); }
 
 .header {
-  padding: 0.55rem 1rem;
+  padding: 0 1rem;
   border: 2px solid var(--color-green);
   border-radius: var(--radius-md);
 }
 
-.header:focus-within { outline: 3px solid var(--color-yellow); outline-offset: 1px; }
+.header:focus-within { outline: 3px solid var(--color-yellow); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+.header .input { min-height: 2.75rem; }
 
 .icon { display: flex; color: var(--color-green); }
