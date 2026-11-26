@@ -1,0 +1,37 @@
+---
+import type { WhereToFind } from "../../../../reader/index.ts";
+import { accessLabels } from "../../labels.ts";
+import Icon from "../Icon/Icon.astro";
+import styles from "./WhereToFindLink.module.css";
+
+interface Props {
+  link: WhereToFind;
+  context?: string;
+}
+
+const { link, context } = Astro.props;
+
+function formatDate(iso: string): string {
+  const [year, month, day] = iso.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+const domain = new URL(link.url).hostname.replace(/^www\./, "");
+---
+{link.status === "ok" ? (
+  <a class:list={[styles.link, link.access === "editora" && styles.linkPrimary]} href={link.url} rel="noopener external">
+    <span class={styles.access}>{accessLabels[link.access]}<span class="visually-hidden">:</span></span>
+    <span class={styles.domain}>
+      {domain} <Icon name="external" />
+    </span>
+    <span class="visually-hidden">(site externo),</span>
+    {context && <span class={styles.context}>{context}<span class="visually-hidden">,</span></span>}
+    <span class={styles.checked}>verificado em {formatDate(link.checkedAt)}</span>
+  </a>
+) : (
+  <div class:list={[styles.link, styles.linkBroken]}>
+    <span class={styles.access}>{accessLabels[link.access]}</span>
+    <span class={styles.domain}><s>{domain}</s></span>
+    <span class={styles.checked}>link quebrado desde {formatDate(link.checkedAt)}</span>
+  </div>
+)}

@@ -1,8 +1,8 @@
 ---
 import type { Edition } from "../../../../reader/index.ts";
-import { accessLabels, languageName } from "../../labels.ts";
-import Icon from "../Icon/Icon.astro";
+import { languageName } from "../../labels.ts";
 import PersonLinks from "../PersonLinks/PersonLinks.astro";
+import WhereToFindLink from "../WhereToFindLink/WhereToFindLink.astro";
 import styles from "./WhereToFind.module.css";
 
 interface Props {
@@ -10,15 +10,20 @@ interface Props {
 }
 
 const { editions } = Astro.props;
-const sorted = [...editions].sort((a, b) => a.year - b.year);
+const chronological = [...editions].sort((a, b) => a.year - b.year);
+const availableNow = [...chronological]
+  .reverse()
+  .flatMap((edition) =>
+    edition.whereToFind
+      .filter((link) => link.status === "ok")
+      .map((link) => ({ link, context: `Edição de ${edition.year} · ${edition.publisher.name}` })),
+  );
+const showSummary = editions.length > 1 && availableNow.length > 0;
+const EditionHeading = showSummary ? "h4" : "h3";
 
-function formatDate(iso: string): string {
-  const [year, month, day] = iso.split("-");
-  return `${day}/${month}/${year}`;
-}
-
-function domainOf(url: string): string {
-  return new URL(url).hostname.replace(/^www\./, "");
+function editionTitle(edition: Edition): string {
+  const number = edition.number !== undefined ? ` · ${edition.number}ª edição` : "";
+  return `${edition.year} · ${languageName(edition.language)}${number}`;
 }
 ---
 <section class={styles.card} aria-labelledby="onde-encontrar" data-pagefind-ignore>
@@ -27,58 +32,46 @@ function domainOf(url: string): string {
     Links para sites externos. Não hospedamos nem vendemos arquivos.{" "}
     <a href="/sobre/#modalidades">O que cada tipo de link quer dizer</a>
   </p>
-  <ol class={styles.editions}>
-    {sorted.map((edition) => (
-      <li class={styles.edition}>
-        <h3 class={styles.editionHeading}>
-          {edition.year} · {languageName(edition.language)}{edition.number !== undefined && ` · ${edition.number}ª edição`}
-        </h3>
-        <p class={styles.editionMeta}>
-          Editora: <a href={`/editoras/${edition.publisher.slug}/`}>{edition.publisher.name}</a>
-          {edition.translators.length > 0 && (
-            <>
-              <span aria-hidden="true"> · </span>Tradução: <PersonLinks people={edition.translators} />
-            </>
+  {showSummary && (
+    <section class={styles.available} aria-labelledby="disponivel-agora">
+      <h3 class={styles.sectionHeading} id="disponivel-agora">Disponível agora</h3>
+      <ul class={styles.links}>
+        {availableNow.map(({ link, context }) => (
+          <li><WhereToFindLink link={link} context={context} /></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <div class:list={[showSummary && styles.history]}>
+    {showSummary && <h3 class={styles.sectionHeading}>Todas as Edições</h3>}
+    <ol class={styles.editions}>
+      {chronological.map((edition) => (
+        <li class={styles.edition}>
+          <EditionHeading class={styles.editionHeading}>{editionTitle(edition)}</EditionHeading>
+          <p class={styles.editionMeta}>
+            Editora: <a href={`/editoras/${edition.publisher.slug}/`}>{edition.publisher.name}</a>
+            {edition.translators.length > 0 && (
+              <>
+                <span aria-hidden="true"> · </span>Tradução: <PersonLinks people={edition.translators} />
+              </>
+            )}
+            {edition.isbn && (
+              <>
+                <span aria-hidden="true"> · </span>ISBN <span class={styles.isbn}>{edition.isbn}</span>
+              </>
+            )}
+          </p>
+          {edition.notes && <p class={styles.editionNotes}>{edition.notes}</p>}
+          <ul class={styles.links}>
+            {edition.whereToFind.map((link) => (
+              <li><WhereToFindLink link={link} /></li>
+            ))}
+          </ul>
+          {!edition.whereToFind.some((link) => link.status === "ok") && (
+            <p class={styles.noActiveLink}>Sem link ativo no momento. Vale procurar em sebos e acervos.</p>
           )}
-          {edition.isbn && (
-            <>
-              <span aria-hidden="true"> · </span>ISBN <span class={styles.isbn}>{edition.isbn}</span>
-            </>
-          )}
-        </p>
-        {edition.notes && <p class={styles.editionNotes}>{edition.notes}</p>}
-        <ul class={styles.links}>
-          {edition.whereToFind.map((link) =>
-            link.status === "ok" ? (
-              <li>
-                <a
-                  class:list={[styles.link, link.access === "editora" && styles.linkPrimary]}
-                  href={link.url}
-                  rel="noopener external"
-                >
-                  <span class={styles.access}>{accessLabels[link.access]}<span class="visually-hidden">:</span></span>
-                  <span class={styles.domain}>
-                    {domainOf(link.url)} <Icon name="external" />
-                  </span>
-                  <span class="visually-hidden">(site externo),</span>
-                  <span class={styles.checked}>verificado em {formatDate(link.checkedAt)}</span>
-                </a>
-              </li>
-            ) : (
-              <li>
-                <div class:list={[styles.link, styles.linkBroken]}>
-                  <span class={styles.access}>{accessLabels[link.access]}</span>
-                  <span class={styles.domain}><s>{domainOf(link.url)}</s></span>
-                  <span class={styles.checked}>link quebrado desde {formatDate(link.checkedAt)}</span>
-                </div>
-              </li>
-            ),
-          )}
-        </ul>
-        {!edition.whereToFind.some((link) => link.status === "ok") && (
-          <p class={styles.noActiveLink}>Sem link ativo no momento. Vale procurar em sebos e acervos.</p>
-        )}
-      </li>
-    ))}
-  </ol>
+        </li>
+      ))}
+    </ol>
+  </div>
 </section>

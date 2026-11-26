@@ -1,0 +1,62 @@
+.link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.15rem var(--space-3);
+  padding: 0.85rem 1.15rem;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out;
+}
+
+a.link:hover { border-color: var(--color-green); }
+
+.access {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: end;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.checked {
+  grid-column: 1 / -1;
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+}
+
+.linkPrimary {
+  border-color: var(--color-red);
+  background: var(--color-red);
+  color: var(--color-surface);
+}
+
+.linkPrimary .checked { color: var(--color-surface); }
+a.linkPrimary:hover { border-color: var(--color-red-deep); background: var(--color-red-deep); }
+
+.linkBroken {
+  border-style: dashed;
+  color: var(--color-ink-muted);
+}
+
+.linkBroken .checked { color: var(--color-red-ink); font-weight: 700; }
+
+.context {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 30rem) {
+  .link { grid-template-columns: 1fr; }
+  .domain { justify-self: start; }
+}
