@@ -2,7 +2,7 @@
 import styles from "./Icon.module.css";
 
 interface Props {
-  name: "search" | "external";
+  name: "search" | "external" | "close";
 }
 
 const { name } = Astro.props;
@@ -12,6 +12,12 @@ const { name } = Astro.props;
     <>
       <circle cx="10.5" cy="10.5" r="6.5" />
       <path d="m15.5 15.5 5 5" />
+    </>
+  )}
+  {name === "close" && (
+    <>
+      <path d="m7 7 10 10" />
+      <path d="M17 7 7 17" />
     </>
   )}
   {name === "external" && (

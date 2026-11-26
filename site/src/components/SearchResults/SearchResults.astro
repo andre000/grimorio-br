@@ -1,27 +1,66 @@
 ---
+import Icon from "../Icon/Icon.astro";
 import styles from "./SearchResults.module.css";
 ---
 <div class:list={["content", styles.search]} data-search>
   <h1 class={styles.pageTitle}>Catálogo</h1>
   <form class={styles.form} role="search" data-search-form>
-    <label class={styles.label} for="search-input">Buscar por título</label>
-    <input class={styles.input} id="search-input" type="search" placeholder="Título da Obra" autocomplete="off" />
+    <label class={styles.label} for="search-input">Buscar no catálogo</label>
+    <input class={styles.input} id="search-input" type="search" placeholder="Título ou palavra" autocomplete="off" />
   </form>
   <div class={styles.layout}>
     <details class={styles.filterPanel} data-search-filter-panel>
-      <summary class={styles.filterSummary}>Filtros</summary>
-      <button class={styles.clear} type="button" data-search-clear hidden>Limpar filtros</button>
+      <summary class={styles.filterSummary}>
+        <span class={styles.filterSummaryText}>
+          Filtros
+          <span class={styles.filterCount} data-search-filter-count aria-hidden="true" hidden></span>
+          <span class="visually-hidden" data-search-filter-count-label></span>
+        </span>
+      </summary>
       <div class={styles.filters} data-search-filters></div>
     </details>
     <div>
-      <p class={styles.message} data-search-message aria-live="polite">Carregando…</p>
+      <p class={styles.message} data-search-message aria-live="polite">Carregando o catálogo…</p>
+      <noscript>
+        <p class={styles.noscript}>
+          A busca precisa de JavaScript ligado no navegador. Sem ele, dá para ver as Obras na <a href="/">página inicial</a>.
+        </p>
+      </noscript>
+      <div class={styles.active} data-search-active hidden>
+        <ul class={styles.activeList} aria-label="Filtros ativos" data-search-active-list></ul>
+        <button class={styles.clear} type="button" data-search-clear>Limpar filtros</button>
+      </div>
+      <div class={styles.empty} data-search-empty hidden>
+        <span class={styles.emptyTiles} aria-hidden="true"></span>
+        <p class={styles.emptyHint} data-search-empty-hint></p>
+        <div class={styles.emptyActions}>
+          <button class={styles.action} type="button" data-search-empty-term hidden>Apagar a busca</button>
+          <button class={styles.action} type="button" data-search-empty-filters hidden>Limpar filtros</button>
+        </div>
+      </div>
       <ol class={styles.results} data-search-results></ol>
+      <div class={styles.more} data-search-more hidden>
+        <p class={styles.moreCount} data-search-more-count></p>
+        <button class={styles.action} type="button" data-search-more-button>Mostrar mais Obras</button>
+      </div>
     </div>
   </div>
+  <template data-active-filter-template>
+    <li>
+      <button class={styles.activeChip} type="button">
+        <span class={styles.activeGroup} data-active-group></span>
+        <span data-active-value></span>
+        <Icon name="close" />
+      </button>
+    </li>
+  </template>
   <template data-filter-group-template>
     <fieldset class={styles.group}>
       <legend class={styles.legend}></legend>
-      <div class={styles.options}></div>
+      <input class={styles.groupFilter} type="search" autocomplete="off" placeholder="Procurar na lista" data-group-filter hidden />
+      <div class={styles.options} data-group-options></div>
+      <p class={styles.groupEmpty} data-group-empty hidden>Nada com esse nome.</p>
+      <button class={styles.groupToggle} type="button" aria-expanded="false" data-group-toggle hidden></button>
     </fieldset>
   </template>
   <template data-filter-option-template>
@@ -48,35 +87,72 @@ import styles from "./SearchResults.module.css";
 
 <script>
   type FilterSelection = Record<string, { any: string[] }>;
+  type FilterCounts = Record<string, Record<string, number>>;
   type ResultData = {
     url: string;
     meta: { title?: string; category?: string; system?: string; cover?: string };
     excerpt: string;
   };
+  type SearchResult = { data: () => Promise<ResultData> };
   type Pagefind = {
-    filters: () => Promise<Record<string, Record<string, number>>>;
+    filters: () => Promise<FilterCounts>;
     search: (
       term: string | null,
       options: { filters: FilterSelection },
-    ) => Promise<{
-      results: { data: () => Promise<ResultData> }[];
-      filters: Record<string, Record<string, number>>;
-    } | null>;
+    ) => Promise<{ results: SearchResult[]; filters: FilterCounts } | null>;
+  };
+  type FilterOption = {
+    value: string;
+    element: HTMLElement;
+    checkbox: HTMLInputElement;
+    count: HTMLElement;
+    available: number;
+  };
+  type FilterGroup = {
+    name: string;
+    element: HTMLElement;
+    options: FilterOption[];
+    search: HTMLInputElement;
+    empty: HTMLElement;
+    toggle: HTMLButtonElement;
+    expanded: boolean;
   };
 
   const filterOrder = ["Tipo", "Gênero", "Sistema", "Editora", "Década", "Origem"];
-  const maxResults = 50;
+  const pageSize = 50;
+  const collapsedSize = 6;
+  const searchableGroupSize = 10;
 
   function cloneTemplate(root: HTMLElement, name: string): HTMLElement {
     const template = root.querySelector<HTMLTemplateElement>(`[data-${name}-template]`)!;
     return template.content.firstElementChild!.cloneNode(true) as HTMLElement;
   }
 
-  function resultCountMessage(count: number, term: string): string {
-    const suffix = term ? ` para “${term}”` : "";
-    if (count === 0) return `Nenhuma Obra encontrada${suffix}.`;
-    if (count === 1) return `1 Obra encontrada${suffix}.`;
-    return `${count} Obras encontradas${suffix}.`;
+  function normalize(text: string): string {
+    return text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR");
+  }
+
+  function filterCountPhrase(count: number): string {
+    return count === 1 ? "1 filtro" : `${count} filtros`;
+  }
+
+  function resultCountMessage(count: number, term: string, filterCount: number): string {
+    const found =
+      count === 0
+        ? "Nenhuma Obra encontrada"
+        : count === 1
+          ? "1 Obra encontrada"
+          : `${count.toLocaleString("pt-BR")} Obras encontradas`;
+    const forTerm = term ? ` para “${term}”` : "";
+    const withFilters = filterCount > 0 ? `, com ${filterCountPhrase(filterCount)}` : "";
+    return `${found}${forTerm}${withFilters}.`;
+  }
+
+  function emptyHint(term: string, filterCount: number): string {
+    if (term && filterCount > 0) return "Tente apagar a busca ou tirar um dos filtros.";
+    if (term) return "Confira a grafia ou tente outra palavra do título.";
+    if (filterCount > 0) return "Nenhuma Obra reúne todos esses filtros. Tire um deles para ver mais.";
+    return "O catálogo ainda não tem Obras.";
   }
 
   function dropLeadingText(element: HTMLElement, prefix: string) {
@@ -89,97 +165,257 @@ import styles from "./SearchResults.module.css";
       node.data = node.data.slice(cut);
       remaining -= cut;
     }
+    for (const mark of element.querySelectorAll("mark")) {
+      if (!mark.textContent?.trim()) mark.remove();
+    }
+  }
+
+  function updateGroup(group: FilterGroup) {
+    const query = normalize(group.search.value.trim());
+    const candidates = group.options.filter((option) => option.checkbox.checked || option.available > 0);
+    const matching = query ? candidates.filter((option) => normalize(option.value).includes(query)) : candidates;
+    const collapsible = !query && matching.length > collapsedSize + 1;
+    let unchecked = 0;
+    for (const option of group.options) {
+      let visible = matching.includes(option);
+      if (visible && collapsible && !group.expanded && !option.checkbox.checked) {
+        visible = unchecked < collapsedSize;
+        unchecked += 1;
+      }
+      option.element.hidden = !visible;
+    }
+    group.element.hidden = candidates.length === 0;
+    group.search.hidden = candidates.length <= searchableGroupSize;
+    group.empty.hidden = !query || matching.length > 0;
+    group.toggle.hidden = !collapsible;
+    group.toggle.setAttribute("aria-expanded", String(group.expanded));
+    group.toggle.textContent = group.expanded ? "Mostrar menos" : `Ver todos (${matching.length})`;
+  }
+
+  function renderResult(root: HTMLElement, result: ResultData): HTMLElement {
+    const item = cloneTemplate(root, "result");
+    const link = item.querySelector("a")!;
+    link.href = result.url;
+    link.textContent = result.meta.title ?? result.url;
+    item.querySelector<HTMLElement>("[data-result-cover]")!.dataset.color = result.meta.cover ?? "green";
+    item.querySelector("[data-result-cover-title]")!.textContent = result.meta.title ?? "";
+    const [metaLine, excerpt] = item.querySelectorAll("p");
+    metaLine!.textContent = [result.meta.category, result.meta.system].filter(Boolean).join(" · ");
+    excerpt!.innerHTML = result.excerpt;
+    if (result.meta.title) dropLeadingText(excerpt!, `${result.meta.title}. `);
+    return item;
   }
 
   async function start(root: HTMLElement) {
-    const pagefind: Pagefind = await import(/* @vite-ignore */ "/pagefind/pagefind.js");
+    const message = root.querySelector<HTMLElement>("[data-search-message]")!;
+    const failed = () => {
+      message.textContent = "Não deu para carregar a busca. Recarregue a página para tentar de novo.";
+    };
+
+    let pagefind: Pagefind;
+    let available: FilterCounts;
+    try {
+      pagefind = await import(/* @vite-ignore */ "/pagefind/pagefind.js");
+      available = await pagefind.filters();
+    } catch {
+      failed();
+      return;
+    }
+
     const input = root.querySelector<HTMLInputElement>("#search-input")!;
     const filtersBox = root.querySelector<HTMLElement>("[data-search-filters]")!;
-    const message = root.querySelector<HTMLElement>("[data-search-message]")!;
     const resultsList = root.querySelector<HTMLElement>("[data-search-results]")!;
+    const filterCountBadge = root.querySelector<HTMLElement>("[data-search-filter-count]")!;
+    const filterCountLabel = root.querySelector<HTMLElement>("[data-search-filter-count-label]")!;
+    const activeBox = root.querySelector<HTMLElement>("[data-search-active]")!;
+    const activeList = root.querySelector<HTMLElement>("[data-search-active-list]")!;
+    const clearButton = root.querySelector<HTMLButtonElement>("[data-search-clear]")!;
+    const emptyBox = root.querySelector<HTMLElement>("[data-search-empty]")!;
+    const emptyHintText = root.querySelector<HTMLElement>("[data-search-empty-hint]")!;
+    const emptyTermButton = root.querySelector<HTMLButtonElement>("[data-search-empty-term]")!;
+    const emptyFiltersButton = root.querySelector<HTMLButtonElement>("[data-search-empty-filters]")!;
+    const moreBox = root.querySelector<HTMLElement>("[data-search-more]")!;
+    const moreCount = root.querySelector<HTMLElement>("[data-search-more-count]")!;
+    const moreButton = root.querySelector<HTMLButtonElement>("[data-search-more-button]")!;
     const selected = new Map<string, Set<string>>();
+    const groups: FilterGroup[] = [];
+    let currentResults: SearchResult[] = [];
+    let shownCount = 0;
 
     const params = new URLSearchParams(window.location.search);
-    const clearButton = root.querySelector<HTMLButtonElement>("[data-search-clear]")!;
-    const checkboxes: HTMLInputElement[] = [];
-    const countElements = new Map<string, HTMLElement>();
     input.value = params.get("q") ?? "";
     root.querySelector<HTMLDetailsElement>("[data-search-filter-panel]")!.open = window.matchMedia(
       "(min-width: 48rem)",
     ).matches;
 
-    const available = await pagefind.filters();
+    function setSelected(groupName: string, value: string, checked: boolean) {
+      const chosen = selected.get(groupName) ?? new Set<string>();
+      if (checked) chosen.add(value);
+      else chosen.delete(value);
+      if (chosen.size > 0) selected.set(groupName, chosen);
+      else selected.delete(groupName);
+    }
+
     const groupNames = Object.keys(available).sort((a, b) => filterOrder.indexOf(a) - filterOrder.indexOf(b));
     for (const groupName of groupNames) {
-      const group = cloneTemplate(root, "filter-group");
-      group.querySelector("legend")!.textContent = groupName;
-      const options = group.querySelector("div")!;
+      const element = cloneTemplate(root, "filter-group");
+      element.querySelector("legend")!.textContent = groupName;
+      const optionsBox = element.querySelector<HTMLElement>("[data-group-options]")!;
+      const group: FilterGroup = {
+        name: groupName,
+        element,
+        options: [],
+        search: element.querySelector<HTMLInputElement>("[data-group-filter]")!,
+        empty: element.querySelector<HTMLElement>("[data-group-empty]")!,
+        toggle: element.querySelector<HTMLButtonElement>("[data-group-toggle]")!,
+        expanded: false,
+      };
+      group.search.setAttribute("aria-label", `Procurar em ${groupName}`);
       const values = Object.keys(available[groupName] ?? {}).sort((a, b) => a.localeCompare(b, "pt-BR"));
       const preselected = new Set(params.getAll(groupName));
       for (const value of values) {
-        const option = cloneTemplate(root, "filter-option");
-        const checkbox = option.querySelector("input")!;
-        option.querySelector("[data-option-label]")!.textContent = value;
-        countElements.set(`${groupName}\u0000${value}`, option.querySelector<HTMLElement>("[data-option-count]")!);
-        checkboxes.push(checkbox);
+        const optionElement = cloneTemplate(root, "filter-option");
+        const checkbox = optionElement.querySelector("input")!;
+        optionElement.querySelector("[data-option-label]")!.textContent = value;
+        const option: FilterOption = {
+          value,
+          element: optionElement,
+          checkbox,
+          count: optionElement.querySelector<HTMLElement>("[data-option-count]")!,
+          available: available[groupName]?.[value] ?? 0,
+        };
         if (preselected.has(value)) {
           checkbox.checked = true;
-          selected.set(groupName, (selected.get(groupName) ?? new Set<string>()).add(value));
+          setSelected(groupName, value, true);
         }
         checkbox.addEventListener("change", () => {
-          const chosen = selected.get(groupName) ?? new Set<string>();
-          if (checkbox.checked) chosen.add(value);
-          else chosen.delete(value);
-          selected.set(groupName, chosen);
+          setSelected(groupName, value, checkbox.checked);
           void runSearch();
         });
-        options.appendChild(option);
+        group.options.push(option);
+        optionsBox.appendChild(optionElement);
       }
-      filtersBox.appendChild(group);
+      group.search.addEventListener("input", () => updateGroup(group));
+      group.toggle.addEventListener("click", () => {
+        group.expanded = !group.expanded;
+        updateGroup(group);
+      });
+      groups.push(group);
+      updateGroup(group);
+      filtersBox.appendChild(element);
     }
 
-    clearButton.addEventListener("click", () => {
-      for (const checkbox of checkboxes) checkbox.checked = false;
+    function optionFor(groupName: string, value: string): FilterOption | undefined {
+      return groups.find((group) => group.name === groupName)?.options.find((option) => option.value === value);
+    }
+
+    function clearFilters() {
+      for (const group of groups) for (const option of group.options) option.checkbox.checked = false;
       selected.clear();
       void runSearch();
+      input.focus();
+    }
+
+    clearButton.addEventListener("click", clearFilters);
+    emptyFiltersButton.addEventListener("click", clearFilters);
+    emptyTermButton.addEventListener("click", () => {
+      input.value = "";
+      void runSearch();
+      input.focus();
     });
 
-    let latestSearch = 0;
-    async function runSearch() {
-      const searchId = ++latestSearch;
-      const term = input.value.trim();
-      const filters: FilterSelection = {};
-      for (const [groupName, values] of selected) {
-        if (values.size > 0) filters[groupName] = { any: [...values] };
-      }
-      const search = await pagefind.search(term || null, { filters });
-      const found = search?.results ?? [];
-      const data = await Promise.all(found.slice(0, maxResults).map((result) => result.data()));
-      if (searchId !== latestSearch) return;
+    function activeFilters(): [string, string][] {
+      return [...selected]
+        .sort(([a], [b]) => filterOrder.indexOf(a) - filterOrder.indexOf(b))
+        .flatMap(([groupName, values]) => [...values].map((value): [string, string] => [groupName, value]));
+    }
 
-      for (const [key, element] of countElements) {
-        const [groupName = "", value = ""] = key.split("\u0000");
-        element.textContent = String(search?.filters?.[groupName]?.[value] ?? 0);
-      }
-
-      message.textContent = resultCountMessage(found.length, term);
-      resultsList.replaceChildren(
-        ...data.map((result) => {
-          const item = cloneTemplate(root, "result");
-          const link = item.querySelector("a")!;
-          link.href = result.url;
-          link.textContent = result.meta.title ?? result.url;
-          item.querySelector<HTMLElement>("[data-result-cover]")!.dataset.color = result.meta.cover ?? "green";
-          item.querySelector("[data-result-cover-title]")!.textContent = result.meta.title ?? "";
-          const [metaLine, excerpt] = item.querySelectorAll("p");
-          metaLine!.textContent = [result.meta.category, result.meta.system].filter(Boolean).join(" · ");
-          excerpt!.innerHTML = result.excerpt;
-          if (result.meta.title) dropLeadingText(excerpt!, `${result.meta.title}. `);
+    function renderActiveFilters(focusIndex?: number) {
+      const active = activeFilters();
+      activeBox.hidden = active.length === 0;
+      filterCountBadge.hidden = active.length === 0;
+      filterCountBadge.textContent = String(active.length);
+      filterCountLabel.textContent =
+        active.length === 0 ? "" : active.length === 1 ? " (1 ativo)" : ` (${active.length} ativos)`;
+      activeList.replaceChildren(
+        ...active.map(([groupName, value], index) => {
+          const item = cloneTemplate(root, "active-filter");
+          const button = item.querySelector("button")!;
+          button.setAttribute("aria-label", `Tirar o filtro ${groupName}: ${value}`);
+          item.querySelector("[data-active-group]")!.textContent = groupName;
+          item.querySelector("[data-active-value]")!.textContent = value;
+          button.addEventListener("click", () => {
+            const option = optionFor(groupName, value);
+            if (option) option.checkbox.checked = false;
+            setSelected(groupName, value, false);
+            void runSearch(index);
+          });
           return item;
         }),
       );
+      if (focusIndex === undefined) return;
+      const buttons = activeList.querySelectorAll("button");
+      (buttons[Math.min(focusIndex, buttons.length - 1)] ?? input).focus();
+    }
 
-      clearButton.hidden = Object.keys(filters).length === 0;
+    function selectionWithout(excluded?: string): FilterSelection {
+      const filters: FilterSelection = {};
+      for (const [groupName, values] of selected) {
+        if (groupName !== excluded && values.size > 0) filters[groupName] = { any: [...values] };
+      }
+      return filters;
+    }
+
+    function updateMore() {
+      const total = currentResults.length;
+      moreBox.hidden = shownCount >= total;
+      moreCount.textContent = `Mostrando ${shownCount.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} Obras.`;
+    }
+
+    let latestSearch = 0;
+    async function runSearch(focusIndex?: number) {
+      const searchId = ++latestSearch;
+      const term = input.value.trim() || null;
+      const filters = selectionWithout();
+      const filterCount = activeFilters().length;
+
+      let search: Awaited<ReturnType<Pagefind["search"]>>;
+      let groupCounts: [string, FilterCounts | undefined][];
+      let data: ResultData[];
+      try {
+        const facetSearches = [...selected.keys()].map(async (groupName): Promise<[string, FilterCounts | undefined]> => {
+          const facet = await pagefind.search(term, { filters: selectionWithout(groupName) });
+          return [groupName, facet?.filters];
+        });
+        [search, groupCounts] = await Promise.all([pagefind.search(term, { filters }), Promise.all(facetSearches)]);
+        data = await Promise.all((search?.results ?? []).slice(0, pageSize).map((result) => result.data()));
+      } catch {
+        if (searchId === latestSearch) failed();
+        return;
+      }
+      if (searchId !== latestSearch) return;
+
+      currentResults = search?.results ?? [];
+      shownCount = data.length;
+      const countsByGroup = new Map(groupCounts);
+      for (const group of groups) {
+        const counts = countsByGroup.get(group.name) ?? search?.filters;
+        for (const option of group.options) {
+          option.available = counts?.[group.name]?.[option.value] ?? 0;
+          option.count.textContent = option.available.toLocaleString("pt-BR");
+        }
+        updateGroup(group);
+      }
+
+      message.textContent = resultCountMessage(currentResults.length, term ?? "", filterCount);
+      renderActiveFilters(focusIndex);
+      emptyBox.hidden = currentResults.length > 0;
+      clearButton.hidden = currentResults.length === 0;
+      emptyHintText.textContent = emptyHint(term ?? "", filterCount);
+      emptyTermButton.hidden = !term;
+      emptyFiltersButton.hidden = filterCount === 0;
+      resultsList.replaceChildren(...data.map((result) => renderResult(root, result)));
+      updateMore();
 
       const url = new URL(window.location.pathname, window.location.origin);
       if (term) url.searchParams.set("q", term);
@@ -189,6 +425,28 @@ import styles from "./SearchResults.module.css";
       window.history.replaceState(null, "", url);
     }
 
+    moreButton.addEventListener("click", async () => {
+      const searchId = latestSearch;
+      moreButton.disabled = true;
+      moreButton.textContent = "Carregando…";
+      try {
+        const next = await Promise.all(
+          currentResults.slice(shownCount, shownCount + pageSize).map((result) => result.data()),
+        );
+        if (searchId !== latestSearch) return;
+        const items = next.map((result) => renderResult(root, result));
+        resultsList.append(...items);
+        shownCount += items.length;
+        updateMore();
+        items[0]?.querySelector("a")?.focus();
+      } catch {
+        moreCount.textContent = "Não deu para carregar mais Obras. Tente de novo.";
+      } finally {
+        moreButton.disabled = false;
+        moreButton.textContent = "Mostrar mais Obras";
+      }
+    });
+
     let typingTimer: number | undefined;
     input.addEventListener("input", () => {
       window.clearTimeout(typingTimer);
@@ -196,6 +454,7 @@ import styles from "./SearchResults.module.css";
     });
     root.querySelector("form")!.addEventListener("submit", (event) => {
       event.preventDefault();
+      window.clearTimeout(typingTimer);
       void runSearch();
     });
 

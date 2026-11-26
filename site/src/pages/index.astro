@@ -11,7 +11,7 @@ const categories = [...new Set(works.map((work) => work.category.name))].sort((a
 <Base showHeaderSearch={false}>
   <HomeHero featured={works.slice(0, 3)} categories={categories} />
   <section class="content">
-    <SectionHeading title="No acervo" link={{ href: "/busca/", label: "Buscar com filtros" }} />
+    <SectionHeading title="No acervo" link={{ href: "/busca/", label: "Ver todo o catálogo" }} />
     <WorkGrid works={works} catalog={works} />
   </section>
 </Base>

@@ -12,6 +12,6 @@ const inputId = `search-term-${variant}`;
 <form class:list={[styles.form, styles[variant]]} action="/busca/" method="get" role="search">
   <label class="visually-hidden" for={inputId}>Buscar no catálogo</label>
   {variant === "header" && <span class={styles.icon}><Icon name="search" /></span>}
-  <input class={styles.input} id={inputId} name="q" type="search" placeholder="Título da Obra" required />
+  <input class={styles.input} id={inputId} name="q" type="search" placeholder="Título ou palavra" />
   {variant === "hero" && <button class={styles.button} type="submit">Buscar</button>}
 </form>
