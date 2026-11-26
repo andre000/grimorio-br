@@ -4,6 +4,7 @@
 - Cada componente do site tem uma pasta própria em `site/src/components/<Name>/`, com `<Name>.astro` e `<Name>.module.css`. As páginas só montam componentes e não têm `<style>`.
 - O site é publicado na raiz de um domínio próprio, então os links internos começam em `/`.
 - A busca (`/busca`) usa o índice do Pagefind, que só existe depois de `pnpm build`. No `pnpm dev` ela não funciona: para testar, rode o build e sirva `site/dist`.
+- Mensagens de commit em inglês, no padrão Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, com escopo opcional, como `feat(search):`). Commits antigos em português ficam como estão.
 
 ## Idioma dos nomes
 
