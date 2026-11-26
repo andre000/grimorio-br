@@ -1,0 +1,32 @@
+---
+import type { Work } from "../../../../reader/index.ts";
+import type { Shelf } from "../../shelves.ts";
+import SectionHeading from "../SectionHeading/SectionHeading.astro";
+import WorkGrid from "../WorkGrid/WorkGrid.astro";
+import styles from "./HomeShelves.module.css";
+
+interface Props {
+  shelves: Shelf[];
+  catalog: Work[];
+}
+
+const { shelves, catalog } = Astro.props;
+---
+<section class="content">
+  <SectionHeading title="No acervo" link={{ href: "/busca/", label: "Ver todo o catálogo" }} />
+  <div class={styles.shelves}>
+    {shelves.map((shelf, index) => (
+      <section class={styles.shelf} aria-labelledby={`prateleira-${index}`}>
+        <div class={styles.head}>
+          <h3 id={`prateleira-${index}`}>{shelf.category}</h3>
+          {shelf.total > shelf.works.length && (
+            <a class={styles.more} href={`/busca/?${new URLSearchParams({ Tipo: shelf.category })}`}>
+              Ver todas ({shelf.total.toLocaleString("pt-BR")})
+            </a>
+          )}
+        </div>
+        <WorkGrid works={shelf.works} catalog={catalog} compact />
+      </section>
+    ))}
+  </div>
+</section>

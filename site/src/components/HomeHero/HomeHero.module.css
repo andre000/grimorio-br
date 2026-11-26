@@ -57,6 +57,13 @@
 
 .shortcuts a:hover { background: #fff; color: var(--color-green); }
 
+.shortcuts .allCategories {
+  border-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
 .fan {
   position: relative;
   translate: 14% 0;

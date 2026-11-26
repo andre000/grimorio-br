@@ -32,6 +32,28 @@
 
 .meta { color: var(--color-ink-muted); font-size: 0.92rem; }
 
+.years { white-space: nowrap; }
+
+@media (max-width: 40rem) {
+  .compact {
+    display: flex;
+    gap: var(--space-3);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--space-2) var(--gutter) var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+
+  .compact > li {
+    flex: none;
+    width: min(9.5rem, 40vw);
+    scroll-snap-align: start;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card > :first-child { transition: none; }
 }

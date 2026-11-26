@@ -1,17 +1,19 @@
 ---
 import Base from "../layouts/Base.astro";
 import HomeHero from "../components/HomeHero/HomeHero.astro";
-import SectionHeading from "../components/SectionHeading/SectionHeading.astro";
-import WorkGrid from "../components/WorkGrid/WorkGrid.astro";
+import HomeShelves from "../components/HomeShelves/HomeShelves.astro";
 import { loadCatalog } from "../catalog";
+import { shelvesByCategory } from "../shelves.ts";
 
 const works = [...loadCatalog().works].sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
-const categories = [...new Set(works.map((work) => work.category.name))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+const shelves = shelvesByCategory(works, 6);
+const shortcutLimit = 4;
 ---
 <Base showHeaderSearch={false}>
-  <HomeHero featured={works.slice(0, 3)} categories={categories} />
-  <section class="content">
-    <SectionHeading title="No acervo" link={{ href: "/busca/", label: "Ver todo o catálogo" }} />
-    <WorkGrid works={works} catalog={works} />
-  </section>
+  <HomeHero
+    featured={works.slice(0, 3)}
+    categories={shelves.slice(0, shortcutLimit).map((shelf) => shelf.category)}
+    hasMoreCategories={shelves.length > shortcutLimit}
+  />
+  <HomeShelves shelves={shelves} catalog={works} />
 </Base>

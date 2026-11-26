@@ -7,9 +7,10 @@ import styles from "./HomeHero.module.css";
 interface Props {
   featured: Work[];
   categories: string[];
+  hasMoreCategories: boolean;
 }
 
-const { featured, categories } = Astro.props;
+const { featured, categories, hasMoreCategories } = Astro.props;
 
 function fanOrder(works: Work[]): { work: Work; offset: number }[] {
   const offsets = works.length === 1 ? [0] : works.length === 2 ? [-0.5, 0.5] : [0, -1, 1];
@@ -28,6 +29,7 @@ function fanOrder(works: Work[]): { work: Work; offset: number }[] {
         {categories.map((category) => (
           <li><a href={`/busca/?${new URLSearchParams({ Tipo: category })}`}>{category}</a></li>
         ))}
+        {hasMoreCategories && <li><a class={styles.allCategories} href="/busca/">Todos os Tipos</a></li>}
       </ul>
     )}
   </div>

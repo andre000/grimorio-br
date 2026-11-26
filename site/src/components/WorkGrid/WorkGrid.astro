@@ -6,9 +6,10 @@ import styles from "./WorkGrid.module.css";
 interface Props {
   works: (Work | WorkRef)[];
   catalog: Work[];
+  compact?: boolean;
 }
 
-const { works, catalog } = Astro.props;
+const { works, catalog, compact = false } = Astro.props;
 
 const bySlug = new Map(catalog.map((work) => [work.slug, work]));
 const items = works.flatMap((ref) => {
@@ -23,13 +24,13 @@ function yearsOf(work: Work): string {
   return first === last ? `${first}` : `${first}–${last}`;
 }
 ---
-<ul class={styles.grid}>
+<ul class:list={[styles.grid, compact && styles.compact]}>
   {items.map((work) => (
     <li>
       <a class={styles.card} href={`/obras/${work.slug}/`}>
         <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} />
         <span class={styles.title}>{work.title}</span>
-        <span class={styles.meta}>{work.system.name} · {yearsOf(work)}</span>
+        <span class={styles.meta}>{work.system.name} · <span class={styles.years}>{yearsOf(work)}</span></span>
       </a>
     </li>
   ))}
