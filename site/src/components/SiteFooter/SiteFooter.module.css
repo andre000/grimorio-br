@@ -37,4 +37,7 @@
   color: var(--color-surface);
 }
 
+.email { color: var(--color-surface); font-weight: 700; }
+
+.email:hover,
 .links a:hover { text-decoration-color: var(--color-yellow); }

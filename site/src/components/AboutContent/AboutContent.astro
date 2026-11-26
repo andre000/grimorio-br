@@ -45,6 +45,13 @@ import styles from "./AboutContent.module.css";
       entrar no site.
     </p>
   </section>
+  <section class={styles.section} aria-labelledby="contato">
+    <h2 id="contato">Contato</h2>
+    <p>
+      Achou um erro, quer sugerir uma Obra ou falar com quem mantém o catálogo? Escreva para
+      <a href={`mailto:${project.email}`}>{project.email}</a>.
+    </p>
+  </section>
   <section class={styles.section} aria-labelledby="licenca">
     <h2 id="licenca">Licença</h2>
     <p>

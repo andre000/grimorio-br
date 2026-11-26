@@ -14,6 +14,7 @@ const { flush = false } = Astro.props;
   <div class:list={["content", styles.body]}>
     <p class={styles.name}>{project.name}</p>
     <p>Um acervo aberto e sem fins lucrativos do RPG feito no Brasil e publicado em português. Mantido por voluntários.</p>
+    <p>Fale com a gente: <a class={styles.email} href={`mailto:${project.email}`}>{project.email}</a></p>
     <nav aria-label="Explorar o catálogo">
       <ul class={styles.links}>
         <li><a href="/busca/">Catálogo</a></li>
