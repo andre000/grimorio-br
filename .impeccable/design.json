@@ -272,7 +272,7 @@
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Movimento de objetos: levantar capa (220ms), leque da home (320ms), seta do painel de filtros (200ms)."
+        "purpose": "Movimento de objetos: levantar capa (220ms), blocos da home (220ms), seta do painel de filtros (200ms)."
       },
       {
         "name": "state-fade",

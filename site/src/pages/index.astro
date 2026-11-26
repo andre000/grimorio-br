@@ -1,19 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import HomeHero from "../components/HomeHero/HomeHero.astro";
-import HomeShelves from "../components/HomeShelves/HomeShelves.astro";
+import HomeMosaic from "../components/HomeMosaic/HomeMosaic.astro";
 import { loadCatalog } from "../catalog";
-import { shelvesByCategory } from "../shelves.ts";
 
-const works = [...loadCatalog().works].sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
-const shelves = shelvesByCategory(works, 6);
-const shortcutLimit = 4;
+const catalog = loadCatalog();
 ---
 <Base showHeaderSearch={false}>
-  <HomeHero
-    featured={works.slice(0, 3)}
-    categories={shelves.slice(0, shortcutLimit).map((shelf) => shelf.category)}
-    hasMoreCategories={shelves.length > shortcutLimit}
-  />
-  <HomeShelves shelves={shelves} catalog={works} />
+  <HomeMosaic works={catalog.works} publishers={catalog.publishers} systemCount={catalog.systems.length} />
 </Base>
