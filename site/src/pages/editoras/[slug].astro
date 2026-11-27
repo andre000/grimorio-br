@@ -13,7 +13,7 @@ export function getStaticPaths() {
 const { publisher } = Astro.props as { publisher: Publisher };
 ---
 <Base title={publisher.name}>
-  <EntryHeader index={{ href: "/editoras/", label: "Editoras" }} name={publisher.name} notes={publisher.notes} />
+  <EntryHeader index={{ href: "/editoras/", label: "Editoras" }} name={publisher.name} notes={publisher.notes} source={publisher.source} socialLinks={publisher.socialLinks} />
   <section class="content">
     <SectionHeading title="Edições publicadas" />
     <EditionSummaryList editions={publisher.editions} />

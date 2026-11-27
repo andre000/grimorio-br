@@ -28,3 +28,5 @@
 }
 
 .language { color: var(--color-ink-muted); font-size: var(--text-sm); }
+
+.empty { color: var(--color-ink-muted); }

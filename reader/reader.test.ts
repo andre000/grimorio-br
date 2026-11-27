@@ -97,6 +97,7 @@ describe("readCatalog", () => {
             slug: "dragao-de-papel",
             name: "Dragão de Papel",
             notes: "",
+            socialLinks: [],
             editions: [
               { work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" }, year: 1994, language: "pt-BR" },
             ],
@@ -107,6 +108,7 @@ describe("readCatalog", () => {
             slug: "ana-lima",
             name: "Ana Lima",
             notes: "",
+            socialLinks: [],
             authoredWorks: [{ slug: "lamina-de-cobre", title: "Lâmina de Cobre" }],
             translatedEditions: [],
           },
@@ -116,6 +118,7 @@ describe("readCatalog", () => {
             slug: "regras-de-cobre",
             name: "Regras de Cobre",
             notes: "",
+            socialLinks: [],
             works: [{ slug: "lamina-de-cobre", title: "Lâmina de Cobre" }],
           },
         ],
@@ -156,7 +159,7 @@ describe("readCatalog", () => {
     });
   });
 
-  it("rejects an Edition without any WhereToFind", () => {
+  it("accepts an Edition without any WhereToFind", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": `---
 titulo: Lâmina de Cobre
@@ -168,20 +171,81 @@ edicoes:
   - ano: 1994
     idioma: pt-BR
     editora: dragao-de-papel
-    onde_encontrar: []
 ---
 `,
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.works[0]?.editions[0]?.whereToFind).toEqual([]);
+  });
+
+  it("reads the source of a Publisher, Person or System", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "editoras/dragao-de-papel.md": "---\nnome: Dragão de Papel\nfonte: https://pt.wikipedia.org/wiki/Drag%C3%A3o\n---\n",
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.publishers[0]?.source).toBe("https://pt.wikipedia.org/wiki/Drag%C3%A3o");
+    expect(result.ok && result.catalog.people[0]).not.toHaveProperty("source");
+  });
+
+  it("rejects a source that is not a link", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "pessoas/ana-lima.md": "---\nnome: Ana Lima\nfonte: Wikipédia\n---\n",
+    });
+
+    expect(readCatalog(dir)).toMatchObject({ ok: false, errors: [{ file: "pessoas/ana-lima.md", field: "fonte" }] });
+  });
+
+  it("reads the social links of a Publisher or Person, in file order", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "editoras/dragao-de-papel.md":
+        "---\nnome: Dragão de Papel\nredes:\n  - rede: Instagram\n    url: https://instagram.com/dragao\n  - rede: Loja\n    url: https://loja.exemplo/dragao\n---\n",
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.publishers[0]?.socialLinks).toEqual([
+      { name: "Instagram", url: "https://instagram.com/dragao" },
+      { name: "Loja", url: "https://loja.exemplo/dragao" },
+    ]);
+  });
+
+  it("rejects social links on a System", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "sistemas/regras-de-cobre.md":
+        "---\nnome: Regras de Cobre\nredes:\n  - rede: Site\n    url: https://regras.exemplo\n---\n",
     });
 
     expect(readCatalog(dir)).toEqual({
       ok: false,
       errors: [
-        {
-          file: "obras/lamina-de-cobre.md",
-          field: "edicoes[0].onde_encontrar",
-          reason: "A Edição precisa de ao menos um link de Onde encontrar.",
-        },
+        { file: "sistemas/regras-de-cobre.md", field: "redes", reason: "Campo 'redes' não existe. Confira a grafia." },
       ],
+    });
+  });
+
+  it("rejects an empty or blank name, a link without protocol and an unknown field in social links", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork,
+      "pessoas/ana-lima.md":
+        '---\nnome: Ana Lima\nredes:\n  - rede: ""\n    url: https://a.exemplo\n  - rede: Site\n    url: instagram.com/x\n  - nome: X\n    url: https://b.exemplo\n  - rede: "   "\n    url: https://c.exemplo\n---\n',
+    });
+
+    expect(readCatalog(dir)).toMatchObject({
+      ok: false,
+      errors: expect.arrayContaining([
+        expect.objectContaining({ file: "pessoas/ana-lima.md", field: "redes[0].rede" }),
+        expect.objectContaining({ file: "pessoas/ana-lima.md", field: "redes[1].url" }),
+        expect.objectContaining({ file: "pessoas/ana-lima.md", field: "redes[2].nome" }),
+        expect.objectContaining({ file: "pessoas/ana-lima.md", field: "redes[3].rede" }),
+      ]),
     });
   });
 
@@ -473,6 +537,7 @@ edicoes:
       slug: "ana-lima",
       name: "Ana Lima",
       notes: "",
+      socialLinks: [],
       authoredWorks: [{ slug: "lamina-de-cobre", title: "Lâmina de Cobre" }],
       translatedEditions: [
         { work: { slug: "blade-of-iron", title: "Blade of Iron" }, year: 1994, language: "pt-BR" },

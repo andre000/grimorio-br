@@ -15,7 +15,7 @@ const { person } = Astro.props as { person: Person };
 const works = loadCatalog().works;
 ---
 <Base title={person.name}>
-  <EntryHeader index={{ href: "/pessoas/", label: "Pessoas" }} name={person.name} notes={person.notes} />
+  <EntryHeader index={{ href: "/pessoas/", label: "Pessoas" }} name={person.name} notes={person.notes} source={person.source} socialLinks={person.socialLinks} />
   {person.authoredWorks.length > 0 && (
     <section class="content">
       <SectionHeading title="Autoria" />

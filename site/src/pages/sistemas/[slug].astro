@@ -14,7 +14,7 @@ const { system } = Astro.props as { system: System };
 const works = loadCatalog().works;
 ---
 <Base title={system.name}>
-  <EntryHeader index={{ href: "/sistemas/", label: "Sistemas" }} name={system.name} notes={system.notes} />
+  <EntryHeader index={{ href: "/sistemas/", label: "Sistemas" }} name={system.name} notes={system.notes} source={system.source} />
   <section class="content">
     <SectionHeading title="Obras que usam este Sistema" />
     <WorkGrid works={system.works} catalog={works} />

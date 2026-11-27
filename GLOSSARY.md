@@ -11,7 +11,7 @@ Um livro de RPG como criação, independente de quando ou por quem foi publicado
 _Evitar_: Produto, item, título
 
 **Edição**:
-Uma publicação concreta de uma Obra, com ano, editora, idioma e onde encontrar.
+Uma publicação concreta de uma Obra, com ano, editora, idioma e, quando houver, onde encontrar.
 _Evitar_: Versão, impressão, produto
 
 **Tipo**:

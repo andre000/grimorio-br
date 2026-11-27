@@ -29,7 +29,19 @@ const whereToFindSchema = z.strictObject({
 
 const namedEntrySchema = z.strictObject({
   nome: z.string(),
+  fonte: z.url({ protocol: /^https?$/ }).optional(),
 });
+
+const socialLinkSchema = z.strictObject({
+  rede: z.string().trim().min(1, "Escreva o nome da rede."),
+  url: z.url({ protocol: /^https?$/ }),
+});
+
+const profileEntrySchema = namedEntrySchema.extend({
+  redes: z.array(socialLinkSchema).optional(),
+});
+
+type NamedEntrySchema = typeof namedEntrySchema | typeof profileEntrySchema;
 
 type NamesBySlug = Record<string, string>;
 
@@ -79,9 +91,7 @@ function createEditionSchema(known: KnownSlugs) {
     numero: z.int().min(1, "O número da edição começa em 1.").optional(),
     isbn: isbnSchema.optional(),
     notas: z.string().optional(),
-    onde_encontrar: z
-      .array(whereToFindSchema)
-      .min(1, "A Edição precisa de ao menos um link de Onde encontrar."),
+    onde_encontrar: z.array(whereToFindSchema).optional(),
   });
 }
 
@@ -170,7 +180,9 @@ export type EditionSummary = {
   language: string;
 };
 
-type NamedEntry = NamedRef & { notes: string };
+export type SocialLink = { name: string; url: string };
+
+type NamedEntry = NamedRef & { notes: string; source?: string; socialLinks: SocialLink[] };
 
 export type Publisher = NamedEntry & { editions: EditionSummary[] };
 
@@ -282,10 +294,21 @@ function validate<S extends z.ZodType>(schema: S, entry: Entry): ReadResult<z.ou
   return { ok: false, errors: validation.error.issues.flatMap((issue) => toCatalogErrors(entry.file, issue)) };
 }
 
-function parseNamedEntry(entry: Entry): ReadResult<NamedEntry> {
-  const result = validate(namedEntrySchema, entry);
+function parseNamedEntry(schema: NamedEntrySchema, entry: Entry): ReadResult<NamedEntry> {
+  const result = validate(schema, entry);
   if (!result.ok) return result;
-  return { ok: true, value: { slug: entry.slug, name: result.value.nome, notes: entry.body.trim() } };
+  const { nome, fonte } = result.value;
+  const redes = "redes" in result.value ? result.value.redes : undefined;
+  return {
+    ok: true,
+    value: {
+      slug: entry.slug,
+      name: nome,
+      notes: entry.body.trim(),
+      ...(fonte !== undefined && { source: fonte }),
+      socialLinks: (redes ?? []).map(({ rede, url }) => ({ name: rede, url })),
+    },
+  };
 }
 
 type Names = Record<ReferenceKind | keyof FixedLists, NamesBySlug>;
@@ -327,7 +350,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
         ...(edition.numero !== undefined && { number: edition.numero }),
         ...(edition.isbn !== undefined && { isbn: edition.isbn }),
         ...(edition.notas !== undefined && { notes: edition.notas }),
-        whereToFind: edition.onde_encontrar.map((link) => ({
+        whereToFind: (edition.onde_encontrar ?? []).map((link) => ({
           url: link.url,
           access: link.modalidade,
           checkedAt: link.verificado_em,
@@ -399,7 +422,10 @@ export function readCatalog(dir: string): CatalogResult {
   const readList = (key: keyof FixedLists) =>
     parse(readFileSync(join(dir, fixedListFiles[key]), "utf8")) as NamesBySlug;
   const lists: FixedLists = { categories: readList("categories"), genres: readList("genres") };
-  const readNamed = (kind: ReferenceKind) => readEntries(dir, folders[kind], errors, parseNamedEntry);
+  const readNamed = (kind: ReferenceKind) => {
+    const schema = kind === "systems" ? namedEntrySchema : profileEntrySchema;
+    return readEntries(dir, folders[kind], errors, (entry: Entry) => parseNamedEntry(schema, entry));
+  };
   const entries: Record<ReferenceKind, NamedEntry[]> = {
     publishers: readNamed("publishers"),
     people: readNamed("people"),

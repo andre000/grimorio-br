@@ -89,7 +89,7 @@ O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
 | `numero` | não | `2` | O número da edição: `2` para "2ª edição". Começa em 1. |
 | `isbn` | não | `978-85-7522-123-4` | 10 ou 13 dígitos; o de 10 pode terminar em `X`. Use hífens entre os dígitos ou escreva entre aspas (`"9788575221234"`): sem isso, o zero do começo se perde. |
 | `notas` | não | `Revisada e ampliada.` | Um comentário curto sobre esta Edição. |
-| `onde_encontrar` | sim | | Ao menos um link. |
+| `onde_encontrar` | não | | Os links da Edição. Se você não achar nenhum, deixe o campo de fora: a Edição aparece como sem link disponível. |
 
 ### Os campos de cada link de Onde encontrar
 
@@ -140,7 +140,26 @@ Crie um arquivo na pasta certa, partindo do modelo:
 | Pessoa | `catalogo/pessoas/` | [`catalogo/modelos/pessoa.md`](catalogo/modelos/pessoa.md) |
 | Sistema | `catalogo/sistemas/` | [`catalogo/modelos/sistema.md`](catalogo/modelos/sistema.md) |
 
-O único campo obrigatório é `nome`. O texto depois do segundo `---` são as notas, e elas são opcionais.
+O único campo obrigatório é `nome`. O campo `fonte` é opcional: é o link de onde vieram as informações das notas, como uma página da Wikipédia. No site, ele aparece como "Fonte: Wikipédia". O texto depois do segundo `---` são as notas, e elas são opcionais.
+
+### Redes e sites
+
+Editoras e Pessoas podem ter o campo opcional `redes`, com os links para os perfis e sites delas. Eles aparecem na página, para quem quiser seguir. Sistemas não têm redes.
+
+| Campo | Obrigatório | Exemplo | Observação |
+|---|---|---|---|
+| `rede` | sim | `Instagram` | O nome que aparece no site. Pode ser uma rede, `Site`, `Loja`, `Newsletter`… |
+| `url` | sim | `https://instagram.com/exemplo` | Precisa começar com `https://` ou `http://`. |
+
+```yaml
+redes:
+  - rede: Instagram
+    url: https://instagram.com/exemplo
+  - rede: YouTube
+    url: https://youtube.com/@exemplo
+```
+
+Só perfis públicos usados para o trabalho. Nada de perfil pessoal ou privado.
 
 Antes de criar, procure na pasta se já existe. Uma mesma Pessoa pode ser Autor de uma Obra e Tradutor de outra: ela tem um arquivo só.
 
@@ -170,7 +189,6 @@ As recusas mais comuns:
 | `Tipo de valor errado: esperado …` | Por exemplo, o `ano` precisa ser um número, sem aspas. |
 | `Tipo 'x' não existe.` | Use um dos valores listados na mensagem. |
 | `Editora 'x' não existe. Confira a grafia ou cadastre em editoras/x.md.` | Corrija o nome. Se a Editora for nova, cadastre-a. O mesmo vale para Pessoa e Sistema. |
-| `A Edição precisa de ao menos um link de Onde encontrar.` | Toda Edição precisa de ao menos um link. |
 | `A Obra precisa de ao menos uma Edição em português.` | O catálogo só aceita Obras com Edição em português. |
 | `A Obra precisa de ao menos um Autor.` | Preencha `autores` com ao menos uma Pessoa. |
 | `Use o código de 2 letras do país.` | Escreva `BR`, `US`, `FR`… em maiúsculas, não o nome do país. |

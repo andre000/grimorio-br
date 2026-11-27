@@ -1,13 +1,17 @@
 ---
+import type { SocialLink } from "../../../../reader/index.ts";
+import { sourceName } from "../../labels.ts";
 import styles from "./EntryHeader.module.css";
 
 interface Props {
   index: { href: string; label: string };
   name: string;
   notes: string;
+  source?: string;
+  socialLinks?: SocialLink[];
 }
 
-const { index, name, notes } = Astro.props;
+const { index, name, notes, source, socialLinks = [] } = Astro.props;
 ---
 <section class={styles.band}>
   <div class:list={["content", styles.inner]}>
@@ -16,5 +20,17 @@ const { index, name, notes } = Astro.props;
     </nav>
     <h1 class={styles.name}>{name}</h1>
     {notes && <p class={styles.notes}>{notes}</p>}
+    {socialLinks.length > 0 && (
+      <ul class={styles.social} aria-label="Redes e sites">
+        {socialLinks.map((link) => (
+          <li><a class={styles.socialLink} href={link.url} rel="noopener external">{link.name}</a></li>
+        ))}
+      </ul>
+    )}
+    {source && (
+      <p class={styles.source}>
+        Fonte: <a href={source} rel="noopener external">{sourceName(source)}</a>
+      </p>
+    )}
   </div>
 </section>

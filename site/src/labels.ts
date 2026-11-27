@@ -20,6 +20,11 @@ export function countryName(code: string): string {
   return displayName(regions, code);
 }
 
+export function sourceName(url: string): string {
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  return host === "wikipedia.org" || host.endsWith(".wikipedia.org") ? "Wikipédia" : host;
+}
+
 export const accessOrder: Access[] = ["loja", "editora", "gratuito", "acervo"];
 
 export const accessLabels: Record<Access, string> = {

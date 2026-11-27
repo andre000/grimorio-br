@@ -62,11 +62,13 @@ function editionTitle(edition: Edition): string {
             )}
           </p>
           {edition.notes && <p class={styles.editionNotes}>{edition.notes}</p>}
-          <ul class={styles.links}>
-            {edition.whereToFind.map((link) => (
-              <li><WhereToFindLink link={link} /></li>
-            ))}
-          </ul>
+          {edition.whereToFind.length > 0 && (
+            <ul class={styles.links}>
+              {edition.whereToFind.map((link) => (
+                <li><WhereToFindLink link={link} /></li>
+              ))}
+            </ul>
+          )}
           {!edition.whereToFind.some((link) => link.status === "ok") && (
             <p class={styles.noActiveLink}>Sem link ativo no momento. Vale procurar em sebos e acervos.</p>
           )}
