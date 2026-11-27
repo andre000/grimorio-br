@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
+import WorkGrid from "../../components/WorkGrid/WorkGrid.astro";
+import { loadCatalog } from "../../catalog";
+import { recentWorks } from "../../home";
+import { truncate } from "../../seo";
+
+const works = loadCatalog().works;
+const title = "RPGs brasileiros e em português";
+const description = truncate(
+  `Todas as ${works.length.toLocaleString("pt-BR")} obras do catálogo: RPGs brasileiros e edições em português, da mais recente à mais antiga.`,
+);
+---
+<Base title={title} description={description}>
+  <EntryHeader index={{ href: "/", label: "Início" }} name={title} notes={description} />
+  <section class="content">
+    <WorkGrid works={recentWorks(works, works.length)} catalog={works} />
+  </section>
+</Base>
