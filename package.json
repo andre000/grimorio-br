@@ -12,6 +12,7 @@
     "check-links": "node scripts/check-links.ts"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
     "@fontsource-variable/manrope": "5.3.0",
     "astro": "^7.4.13",
