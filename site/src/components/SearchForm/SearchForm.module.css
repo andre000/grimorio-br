@@ -16,7 +16,7 @@
 }
 
 .input::placeholder { color: var(--color-ink-muted); }
-.input:focus { outline: none; }
+.input:focus { outline: none; box-shadow: none; animation: none; }
 
 .hero {
   padding: 0.4rem 0.4rem 0.4rem 1.25rem;
