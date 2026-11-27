@@ -91,6 +91,14 @@ describe("firstSentence", () => {
     expect(firstSentence("Volume 2 do Vol. 2 do jogo.")).toBe("Volume 2 do Vol. 2 do jogo.");
   });
 
+  it("does not cut at initials in a name", () => {
+    expect(firstSentence("Cenário de J. M. Trevisan para Tormenta. Outra frase.")).toBe("Cenário de J. M. Trevisan para Tormenta.");
+  });
+
+  it("cuts after a word that ends in a capital letter", () => {
+    expect(firstSentence("Sucessor do 3D&T. Inclui regras novas.")).toBe("Sucessor do 3D&T.");
+  });
+
   it("returns an empty string for empty text", () => {
     expect(firstSentence("")).toBe("");
   });
@@ -128,6 +136,16 @@ describe("publisherDescription", () => {
   it("uses a single year when all Edições share it", () => {
     const editions = [{ work: { slug: "a", title: "A" }, year: 2005, language: "pt-BR" }];
     expect(publisherDescription(publisher({ editions }))).toBe("1 obra publicada por Daemon em 2005.");
+  });
+
+  it("leads with the notes when the Editora has no Edições", () => {
+    expect(publisherDescription(publisher({ editions: [], notes: "Editora do Old Dragon. Outra frase." }))).toBe(
+      "Daemon: Editora do Old Dragon.",
+    );
+  });
+
+  it("names the Editora when it has no Edições and no notes", () => {
+    expect(publisherDescription(publisher({ editions: [] }))).toBe("Daemon, editora no catálogo de RPG brasileiro.");
   });
 
   it("adds the first sentence of the notes", () => {

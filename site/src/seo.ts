@@ -11,7 +11,7 @@ export function truncate(text: string, max = MAX_DESCRIPTION): string {
 
 export function firstSentence(text: string): string {
   const trimmed = text.trim();
-  const match = /[.!?](?=\s+[A-ZÀ-Ý])/.exec(trimmed);
+  const match = /(?<!(?:^|\s)\p{Lu})[.!?](?=\s+[A-ZÀ-Ý])/u.exec(trimmed);
   return match ? trimmed.slice(0, match.index + 1) : trimmed;
 }
 
@@ -44,12 +44,16 @@ export function workDescription(work: Work): string {
 }
 
 export function publisherDescription(publisher: Publisher): string {
+  if (publisher.editions.length === 0) {
+    const notes = firstSentence(publisher.notes);
+    return truncate(notes ? `${publisher.name}: ${notes}` : `${publisher.name}, editora no catálogo de RPG brasileiro.`);
+  }
   const works = new Set(publisher.editions.map((edition) => edition.work.slug)).size;
   const years = publisher.editions.map((edition) => edition.year);
   const first = Math.min(...years);
   const last = Math.max(...years);
   const verb = works === 1 ? "publicada" : "publicadas";
-  const when = years.length === 0 ? "" : first === last ? ` em ${first}` : `, de ${first} a ${last}`;
+  const when = first === last ? ` em ${first}` : `, de ${first} a ${last}`;
   const notes = firstSentence(publisher.notes);
   return truncate(`${count(works, "obra", "obras")} ${verb} por ${publisher.name}${when}.${notes ? ` ${notes}` : ""}`);
 }

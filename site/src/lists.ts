@@ -44,7 +44,7 @@ export function listIntro(works: Work[], subject: string, decade?: number): stri
   const publishers = new Set(editions.map((edition) => edition.publisher.slug)).size;
   const when = first === last ? `em ${first}` : `entre ${first} e ${last}`;
   const publisherText = `${publishers.toLocaleString("pt-BR")} ${publishers === 1 ? "editora" : "editoras"}`;
-  const foreign = works.some((work) => work.isForeignWork)
+  const foreign = works.some((work) => work.isForeignWork) && works.some((work) => !work.isForeignWork)
     ? " Inclui obras nacionais e edições em português de jogos estrangeiros."
     : "";
   return truncate(

@@ -82,6 +82,15 @@ describe("listIntro", () => {
     );
   });
 
+  it("does not mention national Obras when all of them are foreign", () => {
+    const works = [
+      work("a", [], [[2000, "Devir"]], true),
+      work("b", [], [[2001, "Devir"]], true),
+      work("c", [], [[2002, "Devir"]], true),
+    ];
+    expect(listIntro(works, "RPGs")).toBe("3 RPGs publicados no Brasil entre 2000 e 2002, de 1 editora.");
+  });
+
   it("uses a single year when all Edições share it", () => {
     const works = [work("a", [], [[2025, "p"]]), work("b", [], [[2025, "p"]]), work("c", [], [[2025, "p"]])];
     expect(listIntro(works, "RPGs")).toBe("3 RPGs publicados no Brasil em 2025, de 1 editora.");
