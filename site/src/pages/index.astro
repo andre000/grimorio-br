@@ -1,11 +1,13 @@
 ---
 import { homeDescription } from "../seo";
+import { websiteData } from "../structured-data";
+import { project } from "../config";
 import Base from "../layouts/Base.astro";
 import HomeMosaic from "../components/HomeMosaic/HomeMosaic.astro";
 import { loadCatalog } from "../catalog";
 
 const catalog = loadCatalog();
 ---
-<Base description={homeDescription(catalog)} showHeaderSearch={false}>
+<Base description={homeDescription(catalog)} structuredData={[websiteData(Astro.site!, project.name)]} showHeaderSearch={false}>
   <HomeMosaic works={catalog.works} publishers={catalog.publishers} systemCount={catalog.systems.length} />
 </Base>

@@ -1,5 +1,6 @@
 ---
 import { workDescription } from "../../seo";
+import { breadcrumbData, workData } from "../../structured-data";
 import Base from "../../layouts/Base.astro";
 import WorkHero from "../../components/WorkHero/WorkHero.astro";
 import WorkSearchData from "../../components/WorkSearchData/WorkSearchData.astro";
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 
 const { work } = Astro.props as { work: Work };
 ---
-<Base title={work.title} description={workDescription(work)} ogType="book" flushFooter>
+<Base title={work.title} description={workDescription(work)} ogType="book" structuredData={[workData(work, Astro.site!), breadcrumbData([{ name: "Início", path: "/" }, { name: "Obras", path: "/obras/" }, { name: work.title, path: `/obras/${work.slug}/` }], Astro.site!)]} flushFooter>
   <article data-pagefind-body>
     <WorkSearchData work={work} />
     <WorkHero work={work} />

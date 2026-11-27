@@ -1,5 +1,6 @@
 ---
 import { personDescription } from "../../seo";
+import { breadcrumbData, personData } from "../../structured-data";
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
 import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
@@ -15,7 +16,7 @@ export function getStaticPaths() {
 const { person } = Astro.props as { person: Person };
 const works = loadCatalog().works;
 ---
-<Base title={person.name} description={personDescription(person)}>
+<Base title={person.name} description={personDescription(person)} structuredData={[personData(person, Astro.site!), breadcrumbData([{ name: "Início", path: "/" }, { name: "Pessoas", path: "/pessoas/" }, { name: person.name, path: `/pessoas/${person.slug}/` }], Astro.site!)]}>
   <EntryHeader index={{ href: "/pessoas/", label: "Pessoas" }} name={person.name} notes={person.notes} source={person.source} socialLinks={person.socialLinks} />
   {person.authoredWorks.length > 0 && (
     <section class="content">

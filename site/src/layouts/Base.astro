@@ -6,6 +6,7 @@ import "../styles/base.css";
 import SiteHeader from "../components/SiteHeader/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter/SiteFooter.astro";
 import { project } from "../config";
+import { serializeJsonLd } from "../structured-data";
 
 interface Props {
   title?: string;
@@ -53,7 +54,7 @@ const image = new URL("/og.png", Astro.site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={project.name} />
     <meta name="twitter:card" content="summary_large_image" />
-    {structuredData.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    {structuredData.map((item) => <script type="application/ld+json" set:html={serializeJsonLd(item)} />)}
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
