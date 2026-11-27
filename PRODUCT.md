@@ -39,7 +39,7 @@ Catálogo aberto e sem fins lucrativos de RPGs brasileiros e de Edições public
 ## Brand Commitments
 
 - O nome "Grimório BR" é provisório e deve poder mudar sem refazer o visual (fica numa configuração única).
-- Direção visual escolhida: o **conjunto 2** do protótipo `Catálogo RPG BR — 3 direções.html` (decisão de 2026-11-25). É um aceno brasileiro e modernista: papel creme, um verde de bandeira, amarelo, vermelho-terra e azul, com um padrão geométrico de azulejo nas capas, nas faixas e na marca. Os dados ficam limpos e legíveis.
+- Direção visual escolhida: o **conjunto 2** do protótipo de 3 direções (decisão de 2026-11-25), hoje descrito em `DESIGN.md`. É um aceno brasileiro e modernista: papel creme, um verde de bandeira, amarelo, vermelho-terra e azul, com um padrão geométrico de azulejo nas capas, nas faixas e na marca. Os dados ficam limpos e legíveis.
 - A ideia anterior de "aceno xerox/fanzine" do briefing foi substituída por essa direção.
 - Evitar: cara muito séria ou editorial (livraria de luxo, revista, e-book refinado) e o "grimório místico" da versão anterior (escuro, serifa fantasiosa, âmbar).
 - Nada de propriedade intelectual de terceiros: sem capas reais, logos de editoras, personagens ou marcas.
@@ -47,8 +47,8 @@ Catálogo aberto e sem fins lucrativos de RPGs brasileiros e de Edições public
 
 ## Evidence on Hand
 
-- Protótipo das direções visuais: `Catálogo RPG BR — 3 direções.html` (raiz do repositório). Tem 2 conjuntos de telas; o escolhido é o **conjunto 2**.
-- Ainda não há dados reais no catálogo: a Obra, a Editora, a Pessoa e o Sistema atuais são fictícios e devem sair antes do lançamento. Não inventar Obras, números de acervo, parceiros ou depoimentos.
+- O sistema visual em uso está em `DESIGN.md`. O protótipo das 3 direções saiu do repositório (commit `2812073`) e continua no histórico do git.
+- O catálogo já tem Obras, Editoras, Pessoas e Sistemas reais em `catalogo/`. Não inventar Obras, números de acervo, parceiros ou depoimentos.
 
 ## Product Principles
 
