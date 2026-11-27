@@ -14,7 +14,7 @@ const { slug, title, category, size = "md", morph = false } = Astro.props;
 ---
 <div
   class:list={[styles.cover, styles[size]]}
-  style={morph ? `view-transition-name: capa-${slug}` : undefined}
+  data-morph={morph ? slug : undefined}
   data-color={coverColorFor(slug)}
   aria-hidden="true"
   data-pagefind-ignore
