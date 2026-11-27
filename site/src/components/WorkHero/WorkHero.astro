@@ -8,9 +8,10 @@ import styles from "./WorkHero.module.css";
 
 interface Props {
   work: Work;
+  genresWithPage: string[];
 }
 
-const { work } = Astro.props;
+const { work, genresWithPage } = Astro.props;
 function searchFor(group: string, value: string): string {
   return `/busca/?${new URLSearchParams({ [group]: value })}`;
 }
@@ -28,7 +29,7 @@ const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a
     <div class={styles.main}>
       <ul class={styles.chips} data-pagefind-ignore>
         <li><a class={styles.chipStrong} href={searchFor("Tipo", work.category.name)}>{work.category.name}</a></li>
-        {work.genres.map((genre) => <li><a href={searchFor("Gênero", genre.name)}>{genre.name}</a></li>)}
+        {work.genres.map((genre) => <li><a href={genresWithPage.includes(genre.slug) ? `/generos/${genre.slug}/` : searchFor("Gênero", genre.name)}>{genre.name}</a></li>)}
         <li><a href={`/sistemas/${work.system.slug}/`}>{work.system.name}</a></li>
         {work.isForeignWork && (
           <li><a href={searchFor("Origem", "Estrangeira")}>Obra estrangeira · {countryName(work.originCountry)}</a></li>

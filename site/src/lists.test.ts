@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { NamedRef, Work } from "../../reader/index.ts";
-import { decadePages, genrePages, hasGenrePage, listIntro } from "./lists.ts";
+import { decadePages, genrePages, listIntro } from "./lists.ts";
 
 function work(slug: string, genres: NamedRef[], editions: [number, string][], isForeignWork = false): Work {
   return {
@@ -48,19 +48,6 @@ describe("genrePages", () => {
       work("c", [mystery, folklore], [[2000, "p"]]),
     ];
     expect(genrePages(works).map((page) => page.slug)).toEqual(["folclore-brasileiro", "misterio"]);
-  });
-});
-
-describe("hasGenrePage", () => {
-  it("is false for a Gênero below the minimum", () => {
-    const works = [
-      work("a", [horror], [[2000, "p"]]),
-      work("b", [horror, mystery], [[2000, "p"]]),
-      work("c", [horror, mystery], [[2000, "p"]]),
-    ];
-    const pages = genrePages(works);
-    expect(hasGenrePage(pages, "horror")).toBe(true);
-    expect(hasGenrePage(pages, "misterio")).toBe(false);
   });
 });
 

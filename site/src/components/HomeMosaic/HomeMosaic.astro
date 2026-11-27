@@ -1,7 +1,7 @@
 ---
 import type { Publisher, Work } from "../../../../reader/index.ts";
 import { recentWorks, topPublishers, worksByDecade } from "../../home.ts";
-import { shelvesByCategory } from "../../shelves.ts";
+import type { GenrePage } from "../../lists.ts";
 import CoverPlaceholder from "../CoverPlaceholder/CoverPlaceholder.astro";
 import SearchForm from "../SearchForm/SearchForm.astro";
 import styles from "./HomeMosaic.module.css";
@@ -10,12 +10,13 @@ interface Props {
   works: Work[];
   publishers: Publisher[];
   systemCount: number;
+  genres: GenrePage[];
+  decadesWithPage: number[];
 }
 
-const { works, publishers, systemCount } = Astro.props;
+const { works, publishers, systemCount, genres, decadesWithPage } = Astro.props;
 
 const [featured, ...recent] = recentWorks(works, 5);
-const categories = shelvesByCategory(works, 0).slice(0, 4);
 const categoryColors = ["green", "blue", "red", "yellow"];
 const decades = worksByDecade(works);
 const maxDecade = Math.max(...decades.map((decade) => decade.total), 1);
@@ -68,16 +69,16 @@ function search(filter: string, value: string): string {
     </a>
   )}
 
-  {categories.map((category, index) => (
+  {genres.map((genre, index) => (
     <a
       class:list={[styles.tile, styles.category]}
       data-color={categoryColors[index]}
-      href={search("Tipo", category.category)}
-      style={`--i: ${index + 3}; --span: ${12 / categories.length}`}
+      href={`/generos/${genre.slug}/`}
+      style={`--i: ${index + 3}; --span: ${12 / genres.length}`}
     >
-      <span class={styles.label}>Tipo</span>
-      <strong>{category.category}</strong>
-      <span class={styles.small}>{count(category.total, "obra", "obras")}</span>
+      <span class={styles.label}>Gênero</span>
+      <strong>{genre.name}</strong>
+      <span class={styles.small}>{count(genre.works.length, "obra", "obras")}</span>
     </a>
   ))}
 
@@ -115,7 +116,7 @@ function search(filter: string, value: string): string {
       <ol class={styles.bars}>
         {decades.map(({ decade, total }) => (
           <li>
-            <a href={search("Década", `Anos ${decade}`)}>
+            <a href={decadesWithPage.includes(decade) ? `/decadas/${decade}/` : search("Década", `Anos ${decade}`)}>
               <span class={styles.barLabel}>Anos {decade}</span>
               <span class={styles.barTrack}><span class={styles.bar} style={`--w: ${total / maxDecade}`}></span></span>
               <span class={styles.barValue}>{total.toLocaleString("pt-BR")}</span>

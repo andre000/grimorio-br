@@ -34,10 +34,6 @@ export function decadePages(works: Work[]): DecadePage[] {
     .map(([decade, items]) => ({ decade, works: recentWorks(items, items.length) }));
 }
 
-export function hasGenrePage(pages: GenrePage[], slug: string): boolean {
-  return pages.some((page) => page.slug === slug);
-}
-
 export function listIntro(works: Work[], subject: string, decade?: number): string {
   const editions = works
     .flatMap((work) => work.editions)
