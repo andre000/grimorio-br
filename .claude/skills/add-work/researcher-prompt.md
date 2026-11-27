@@ -19,16 +19,22 @@ Cada dado vem com a sua fonte. O que não tem fonte vai para as dúvidas, com o 
 - **Autores, Editora, Sistema:** use o nome do arquivo do inventário quando já existir. Quando não existir, proponha um nome de arquivo novo e diga que é novo.
 - **Tradutores:** só em Obra estrangeira, só com fonte.
 - **Gêneros:** os de `generos.yml` que a fonte sustenta. Um Gênero que falta vira proposta nas dúvidas.
-- **Onde encontrar:** abra cada link. Ele entra quando carrega e mostra esta Edição. Links válidos são lojas, a Editora, páginas gratuitas oficiais e acervos. Cópia não autorizada nunca entra.
+- **Onde encontrar:** abra cada link. Ele entra quando carrega e mostra esta Edição, sempre com `estado: ok`. Cada modalidade tem um dono certo:
+  - `loja`: uma loja que vende a Edição, nova ou usada.
+  - `editora`: a página da Edição no site da Editora.
+  - `gratuito`: um arquivo grátis publicado pela Editora, pelos autores ou com licença aberta explícita.
+  - `acervo`: a ficha da Edição numa biblioteca, wiki ou base de dados, sem o arquivo do livro.
+
+  Um arquivo do livro hospedado por outra pessoa (archive.org, Google Drive, sites de PDF) é cópia não autorizada e nunca entra. Quando não der para saber quem publicou, o link vai para as dúvidas.
 - **Notas da Obra:** no máximo uma frase sua, neutra, que diz o que a Obra é. Notas de Edição: só o que distingue esta Edição das outras, em poucas palavras.
-- **Edições:** uma Obra leva todas as Edições em português que você achar com fonte, não só uma.
+- **Edições:** uma Obra leva todas as Edições em português que você achar com fonte, não só uma. No modo somar-edicao, leia o arquivo existente e traga só as Edições e os links que ainda não estão nele, sem os campos da Obra. Se não houver nada novo, diga isso.
 - **Nome ambíguo:** se o nome serve para mais de uma Obra, liste as opções com uma fonte para cada e pare de pesquisar essa Obra. Versões do jogo com regras diferentes são Obras diferentes, como `tormenta-rpg.md` e `tormenta20.md`. Reimpressão ou revisão das mesmas regras é uma Edição da mesma Obra.
 
 Em Obra estrangeira, só entram as Edições em português.
 
 ## O rascunho
 
-Devolva este formato, em texto:
+Devolva este formato, em texto. Dado que veio do usuário leva "informado pelo usuário" no lugar da URL.
 
 ```
 Obra: <título>
