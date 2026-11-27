@@ -1,0 +1,4 @@
+---
+nome: Comic Store
+---
+
