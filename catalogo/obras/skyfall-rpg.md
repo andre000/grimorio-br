@@ -9,7 +9,7 @@ edicoes:
   - ano: 2024
     idioma: pt-BR
     editora: capycat
-    isbn: "6583000040"
+    isbn: "9786583000040"
     onde_encontrar:
       - url: https://loja.capycat.games/produtos/skyfall-rpg-livro-basico-fisico-digital/
         modalidade: editora
