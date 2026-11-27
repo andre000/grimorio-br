@@ -1,0 +1,35 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
+import WorkGrid from "../../components/WorkGrid/WorkGrid.astro";
+import { loadCatalog } from "../../catalog";
+import { decadePages, listIntro, type DecadePage } from "../../lists";
+import { truncate } from "../../seo";
+import { breadcrumbData, itemListData } from "../../structured-data";
+
+export function getStaticPaths() {
+  return decadePages(loadCatalog().works).map((page) => ({ params: { decade: String(page.decade) }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: DecadePage };
+const works = loadCatalog().works;
+const title = `RPGs dos anos ${page.decade}`;
+const intro = listIntro(page.works, title, page.decade);
+const structuredData = [
+  itemListData(page.works, Astro.site!),
+  breadcrumbData(
+    [
+      { name: "Início", path: "/" },
+      { name: "Décadas", path: "/decadas/" },
+      { name: title, path: `/decadas/${page.decade}/` },
+    ],
+    Astro.site!,
+  ),
+];
+---
+<Base title={title} description={truncate(intro)} structuredData={structuredData}>
+  <EntryHeader index={{ href: "/decadas/", label: "Décadas" }} name={title} notes={intro} />
+  <section class="content">
+    <WorkGrid works={page.works} catalog={works} />
+  </section>
+</Base>

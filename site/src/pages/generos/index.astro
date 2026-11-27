@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "../../catalog";
+import { genrePages } from "../../lists";
+
+const intro = "Os gêneros com mais obras no catálogo. Os outros aparecem na busca.";
+const entries = genrePages(loadCatalog().works).map((page) => ({
+  name: page.name,
+  href: `/generos/${page.slug}/`,
+  detail: page.works.length === 1 ? "1 obra" : `${page.works.length} obras`,
+}));
+---
+<Base title="RPGs por gênero" description={intro}>
+  <EntryIndex title="RPGs por gênero" intro={intro} entries={entries} />
+</Base>

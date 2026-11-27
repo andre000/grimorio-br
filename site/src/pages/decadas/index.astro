@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "../../catalog";
+import { decadePages } from "../../lists";
+
+const intro = "Os RPGs do catálogo pela década em que tiveram edição.";
+const entries = decadePages(loadCatalog().works).map((page) => ({
+  name: `Anos ${page.decade}`,
+  href: `/decadas/${page.decade}/`,
+  detail: page.works.length === 1 ? "1 obra" : `${page.works.length} obras`,
+}));
+---
+<Base title="RPGs por década" description={intro}>
+  <EntryIndex title="RPGs por década" intro={intro} entries={entries} />
+</Base>
