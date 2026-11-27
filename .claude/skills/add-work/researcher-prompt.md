@@ -21,7 +21,8 @@ Cada dado vem com a sua fonte. O que não tem fonte vai para as dúvidas, com o 
 - **Gêneros:** os de `generos.yml` que a fonte sustenta. Um Gênero que falta vira proposta nas dúvidas.
 - **Onde encontrar:** abra cada link. Ele entra quando carrega e mostra esta Edição. Links válidos são lojas, a Editora, páginas gratuitas oficiais e acervos. Cópia não autorizada nunca entra.
 - **Notas da Obra:** no máximo uma frase sua, neutra, que diz o que a Obra é. Notas de Edição: só o que distingue esta Edição das outras, em poucas palavras.
-- **Nome ambíguo:** se o nome serve para mais de uma Obra, liste as opções com uma fonte para cada e pare de pesquisar essa Obra.
+- **Edições:** uma Obra leva todas as Edições em português que você achar com fonte, não só uma.
+- **Nome ambíguo:** se o nome serve para mais de uma Obra, liste as opções com uma fonte para cada e pare de pesquisar essa Obra. Versões do jogo com regras diferentes são Obras diferentes, como `tormenta-rpg.md` e `tormenta20.md`. Reimpressão ou revisão das mesmas regras é uma Edição da mesma Obra.
 
 Em Obra estrangeira, só entram as Edições em português.
 

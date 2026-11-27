@@ -20,12 +20,16 @@ grep -H '^nome:' catalogo/pessoas/*.md catalogo/editoras/*.md catalogo/sistemas/
 
 ## 2. Ver se a Obra já existe
 
-Para cada nome pedido, procure no inventário ignorando acento, maiúsculas, pontuação, subtítulo e a palavra "RPG" ("Tormenta 20" é `tormenta20.md`). Achou: o modo é **somar Edição**, e você só acrescenta Edições ou links ao arquivo existente. Não achou: o modo é **Obra nova**.
+Para cada nome pedido, procure no inventário ignorando acento, maiúsculas, pontuação, subtítulo e a palavra "RPG" ("Tormenta 20" é `tormenta20.md`). Procure também no texto inteiro dos arquivos (`grep -ril '<parte do nome>' catalogo/obras/`), porque uma Obra pode ter mudado de nome: "Defensores de Tóquio" aparece no título de `4det.md`, mas é o nome antigo de `3det.md`, e isso só está nas notas. Leia cada candidato inteiro.
+
+- Um candidato que é claramente a mesma Obra: o modo é **somar Edição**, e você só acrescenta Edições ou links ao arquivo existente.
+- Nenhum candidato: o modo é **Obra nova**.
+- Mais de um candidato, ou dúvida: vai para as dúvidas do resumo, com os candidatos.
 
 ## 3. Pesquisar
 
 - **Uma Obra:** pesquise você mesmo, seguindo `researcher-prompt.md` nesta pasta.
-- **Duas ou mais:** dispare um subagente por Obra, todos na mesma mensagem, para rodarem em paralelo. Cada um recebe o conteúdo de `researcher-prompt.md`, o nome da Obra, o modo, o que o usuário já informou, a data de hoje e o inventário.
+- **Duas ou mais:** dispare um subagente por Obra, todos na mesma mensagem, para rodarem em paralelo. Cada um recebe: o caminho de `researcher-prompt.md` para ler, o nome da Obra, o modo (com o arquivo existente, se houver), o que o usuário já informou, a data de hoje e os dois comandos do inventário para rodar.
 
 O resultado de cada Obra é um **rascunho** no formato de `researcher-prompt.md`.
 
