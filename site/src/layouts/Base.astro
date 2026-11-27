@@ -69,6 +69,14 @@ const image = new URL("/og.png", Astro.site).href;
         if (event.viewTransition) nameCover(globalThis.navigation?.activation?.from?.url ?? document.referrer, location.href);
       });
     </script>
+    <script type="speculationrules" is:inline>
+      {
+        "prerender": [{
+          "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": ["/busca", "/busca/*"] } }] },
+          "eagerness": "moderate"
+        }]
+      }
+    </script>
     {structuredData.map((item) => <script type="application/ld+json" set:html={serializeJsonLd(item)} />)}
   </head>
   <body>
