@@ -9,11 +9,27 @@ import { project } from "../config";
 
 interface Props {
   title?: string;
+  description: string;
+  ogType?: "website" | "book";
+  structuredData?: object[];
+  noindex?: boolean;
   showHeaderSearch?: boolean;
   flushFooter?: boolean;
 }
 
-const { title, showHeaderSearch = true, flushFooter = false } = Astro.props;
+const {
+  title,
+  description,
+  ogType = "website",
+  structuredData = [],
+  noindex = false,
+  showHeaderSearch = true,
+  flushFooter = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${project.name}` : `${project.name} · Catálogo de RPG brasileiro`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL("/og.png", Astro.site).href;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -22,7 +38,22 @@ const { title, showHeaderSearch = true, flushFooter = false } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f5c45" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{title ? `${title} · ${project.name}` : project.name}</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:site_name" content={project.name} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={project.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {structuredData.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>

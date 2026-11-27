@@ -9,6 +9,6 @@ const entries = loadCatalog().publishers.map((publisher) => ({
   detail: publisher.editions.length === 1 ? "1 Edição" : `${publisher.editions.length} Edições`,
 }));
 ---
-<Base title="Editoras">
+<Base title="Editoras" description="As editoras de RPG do catálogo: empresas, coletivos e gente que publica por conta própria.">
   <EntryIndex title="Editoras" intro="Quem publicou as Edições do catálogo: empresas, coletivos e gente que publica por conta própria." entries={entries} />
 </Base>

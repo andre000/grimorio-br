@@ -1,7 +1,8 @@
 ---
+import { project } from "../../config";
 import Base from "../../layouts/Base.astro";
 import AboutContent from "../../components/AboutContent/AboutContent.astro";
 ---
-<Base title="Sobre o catálogo">
+<Base title="Sobre o catálogo" description={`O que é o ${project.name}, quem mantém e como contribuir com o catálogo aberto de RPG brasileiro.`}>
   <AboutContent />
 </Base>

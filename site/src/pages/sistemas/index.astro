@@ -9,6 +9,6 @@ const entries = loadCatalog().systems.map((system) => ({
   detail: system.works.length === 1 ? "1 Obra" : `${system.works.length} Obras`,
 }));
 ---
-<Base title="Sistemas">
+<Base title="Sistemas" description="Os sistemas de regras dos RPGs do catálogo e as obras que usam cada um.">
   <EntryIndex title="Sistemas" intro="Os conjuntos de regras que as Obras do catálogo usam." entries={entries} />
 </Base>

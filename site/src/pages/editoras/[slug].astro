@@ -1,4 +1,5 @@
 ---
+import { publisherDescription } from "../../seo";
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
 import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 
 const { publisher } = Astro.props as { publisher: Publisher };
 ---
-<Base title={publisher.name}>
+<Base title={publisher.name} description={publisherDescription(publisher)}>
   <EntryHeader index={{ href: "/editoras/", label: "Editoras" }} name={publisher.name} notes={publisher.notes} source={publisher.source} socialLinks={publisher.socialLinks} />
   <section class="content">
     <SectionHeading title="Edições publicadas" />

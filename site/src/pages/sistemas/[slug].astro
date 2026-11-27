@@ -1,4 +1,5 @@
 ---
+import { systemDescription } from "../../seo";
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
 import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 const { system } = Astro.props as { system: System };
 const works = loadCatalog().works;
 ---
-<Base title={system.name}>
+<Base title={system.name} description={systemDescription(system)}>
   <EntryHeader index={{ href: "/sistemas/", label: "Sistemas" }} name={system.name} notes={system.notes} source={system.source} />
   <section class="content">
     <SectionHeading title="Obras que usam este Sistema" />

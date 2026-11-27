@@ -1,4 +1,5 @@
 ---
+import { personDescription } from "../../seo";
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
 import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
@@ -14,7 +15,7 @@ export function getStaticPaths() {
 const { person } = Astro.props as { person: Person };
 const works = loadCatalog().works;
 ---
-<Base title={person.name}>
+<Base title={person.name} description={personDescription(person)}>
   <EntryHeader index={{ href: "/pessoas/", label: "Pessoas" }} name={person.name} notes={person.notes} source={person.source} socialLinks={person.socialLinks} />
   {person.authoredWorks.length > 0 && (
     <section class="content">
