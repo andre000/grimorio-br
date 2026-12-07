@@ -76,5 +76,8 @@
 .notes { max-width: 65ch; font-size: var(--text-lg); }
 
 @media (max-width: 51.99rem) {
+  .band { padding-bottom: var(--space-6); }
+  .layout { gap: var(--space-4); }
+  .chips a { min-height: 2.5rem; }
   .notes { order: 1; }
 }

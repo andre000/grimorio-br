@@ -570,3 +570,24 @@
 @media (min-width: 52rem) {
   .showResults { display: none; }
 }
+
+@media (max-width: 51.99rem) {
+  .layout { gap: var(--space-4); margin-top: var(--space-3); }
+  .filterPanel { padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); }
+  .filterSummary { min-height: 2.75rem; }
+  .options { gap: 0; }
+  .option { padding-block: 0.55rem; }
+  .sortSelect { font-size: 1rem; }
+
+  .entriesList {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--space-1) var(--gutter) var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+
+  .entriesList > li { flex: none; }
+  .result { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-3); }
+}

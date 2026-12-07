@@ -8,6 +8,7 @@
 .tile {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-3);
   min-width: 0;
@@ -47,6 +48,7 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
 
 .tileHead a {
   display: inline-flex;
+  flex: none;
   align-items: center;
   min-height: 2.75rem;
   font-weight: 700;
@@ -335,10 +337,16 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
 
 @media (max-width: 40rem) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .hero { padding: var(--space-6) var(--space-4) var(--space-4); }
+  .hero::before { width: 7rem; }
   .stats, .featured { grid-column: 1 / -1; }
-  .category { grid-column: span 1; min-height: 8.5rem; }
+  .stats { grid-template-columns: auto minmax(0, 1fr); align-items: center; padding-right: var(--space-6); }
+  .go { top: 50%; translate: 0 -50%; }
+  .category { grid-column: span 1; min-height: 8.5rem; padding: var(--space-3); gap: var(--space-2); }
+  .category::after { width: 3rem; height: 3rem; }
   .category strong { font-size: var(--text-xl); }
-  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recent, .decades, .publishers { padding: var(--space-4) var(--space-3); }
+  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
   .publisherList { grid-template-columns: minmax(0, 1fr); }
 }
 

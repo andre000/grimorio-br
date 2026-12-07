@@ -13,6 +13,7 @@
   font: inherit;
   color: var(--color-ink);
   caret-color: var(--color-red);
+  text-overflow: ellipsis;
 }
 
 .input::placeholder { color: var(--color-ink-muted); }
@@ -58,3 +59,11 @@
 .header .input { min-height: 2.75rem; }
 
 .icon { display: flex; color: var(--color-green); }
+
+@media (max-width: 47.99rem) {
+  .hero { padding-left: 1rem; }
+  .button { padding-inline: 1.1rem; }
+  .header { gap: 0.4rem; padding-inline: 0.6rem; }
+  .header .input { padding-inline: 0; font-size: 1rem; }
+  .header .input::-webkit-search-cancel-button { display: none; }
+}

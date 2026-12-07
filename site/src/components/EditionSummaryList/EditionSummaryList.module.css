@@ -30,3 +30,14 @@
 .language { color: var(--color-ink-muted); font-size: var(--text-sm); }
 
 .empty { color: var(--color-ink-muted); }
+
+@media (max-width: 40rem) {
+  .edition {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0 var(--space-3);
+    padding: var(--space-2) 0;
+  }
+
+  .edition a { padding-block: var(--space-1); line-height: 1.3; }
+  .language { grid-column: 2; }
+}
