@@ -101,6 +101,15 @@ main:focus { outline: none; }
 ::view-transition-old(root) { animation-duration: 160ms; }
 ::view-transition-new(root) { animation-duration: 260ms; animation-delay: 60ms; }
 
+::view-transition-old(titulo-obra) { display: none; }
+::view-transition-old(titulo-obra):only-child { display: block; animation-duration: 160ms; }
+::view-transition-new(titulo-obra) { animation: none; }
+::view-transition-new(titulo-obra):only-child { animation: work-title-in 260ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both; }
+
+@keyframes work-title-in {
+  from { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 1ms !important;

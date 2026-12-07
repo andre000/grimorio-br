@@ -57,11 +57,11 @@ const image = new URL("/og.png", Astro.site).href;
     <script is:inline>
       const workSlug = (url) => url && new URL(url, location.href).pathname.match(/^\/obras\/([^/]+)\/?$/)?.[1];
       const nameMorphs = (from, to) => {
-        for (const cover of document.querySelectorAll("[data-morph]")) cover.style.viewTransitionName = "";
+        for (const element of document.querySelectorAll("[data-morph], [data-morph-work-title], [data-morph-title]")) element.style.viewTransitionName = "";
         const slug = workSlug(to) ?? workSlug(from);
-        const cover = slug && document.querySelector(`[data-morph="${CSS.escape(slug)}"]`);
-        if (cover) cover.style.viewTransitionName = "capa";
-        for (const title of document.querySelectorAll("[data-morph-title]")) title.style.viewTransitionName = "";
+        const [attribute, name] = matchMedia("(min-width: 52rem)").matches ? ["data-morph", "capa"] : ["data-morph-work-title", "titulo-obra"];
+        const workElement = slug && document.querySelector(`[${attribute}="${CSS.escape(slug)}"]`);
+        if (workElement) workElement.style.viewTransitionName = name;
         const paths = [from, to].map((url) => (url ? new URL(url, location.href).pathname : ""));
         if (!paths.some((path) => /^\/sistemas\/?$/.test(path))) return;
         const system = paths.map((path) => path.match(/^\/sistemas\/([^/]+)\/?$/)?.[1]).find(Boolean);

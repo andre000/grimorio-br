@@ -315,7 +315,7 @@ Faixa decorativa de 1.5rem de altura, azulejo de 1.5rem em campo verde, sobre o 
 
 - **Feedback (90–180ms):** toque que afunda (scale 0.97–0.985), sublinhado que engrossa de 0.08em para 0.13em, anel de foco amarelo que chega de 8px de distância até 2px (`focus-settle`, 180ms).
 - **Estado (220–320ms):** contagem de resultados que sobe 0.4em ao mudar; resultados que trocam de lugar deslizam da posição antiga (FLIP) e os novos entram com 6px; a primeira lista chega em cascata de 40ms, parando no sexto item.
-- **Continuidade (420–480ms):** navegação entre páginas com View Transitions entre documentos (`@view-transition { navigation: auto }` em `base.css`); a capa da grade cresce até a capa da Obra.
+- **Continuidade (420–480ms):** navegação entre páginas com View Transitions entre documentos (`@view-transition { navigation: auto }` em `base.css`); a capa da grade cresce até a capa da Obra. Abaixo de 52rem a página da Obra não mostra a capa, então quem cresce é o título do cartão, até virar o título da Obra (`titulo-obra`). Só o título novo aparece no caminho, sem fusão, para o texto não ficar duplicado.
 - **Assinatura:** a marca gira seus quartos de círculo 90° em sequência (520ms, 80ms entre peças) no hover e foco do link da home; o carregamento da busca mostra quatro azulejos girando um quarto de volta cada, só enquanto o índice abre.
 - **Estado vazio:** painel de 4×3 azulejos com uma peça faltando, desenho parado. Azulejos em miniatura (loader, painel) usam raio de 3–4px, proporcional à marca.
 

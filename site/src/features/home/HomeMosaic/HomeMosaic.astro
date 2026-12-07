@@ -94,7 +94,7 @@ function search(filter: string, value: string): string {
           <li>
             <a class={styles.card} href={`/obras/${work.slug}/`}>
               <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} morph />
-              <strong>{work.title}</strong>
+              <strong data-morph-work-title={work.slug}>{work.title}</strong>
               <span>{work.system.name} · {yearsOf(work)}</span>
             </a>
           </li>

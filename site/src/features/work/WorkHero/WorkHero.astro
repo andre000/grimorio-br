@@ -35,7 +35,7 @@ const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a
           <li><a href={searchFor("Origem", "Estrangeira")}>Obra estrangeira · {countryName(work.originCountry)}</a></li>
         )}
       </ul>
-      <h1 class={styles.title}>{work.title}</h1>
+      <h1 class={styles.title} data-morph-work-title={work.slug}>{work.title}</h1>
       <p class={styles.meta} data-pagefind-ignore>
         <span>Autoria: <PersonLinks people={work.authors} /></span>
         <span aria-hidden="true"> · </span>
