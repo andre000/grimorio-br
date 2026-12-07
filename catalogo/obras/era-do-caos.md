@@ -3,7 +3,7 @@ titulo: Era do Caos
 tipo: livro-basico
 sistema: era-do-caos
 pais_de_origem: BR
-autores: [carlos-klimick, flavio-andrade]
+autores: [carlos-klimick, eliane-bettocchi, flavio-andrade]
 generos: [folclore-brasileiro, ficcao-cientifica]
 edicoes:
   - ano: 1997
