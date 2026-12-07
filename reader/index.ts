@@ -25,6 +25,7 @@ const whereToFindSchema = z.strictObject({
   modalidade: z.enum(accessOptions),
   verificado_em: z.iso.date(),
   estado: z.enum(statusOptions),
+  notas: z.string().trim().min(1, "Escreva as notas ou tire o campo.").optional(),
 });
 
 const namedEntrySchema = z.strictObject({
@@ -142,6 +143,7 @@ export type WhereToFind = {
   url: string;
   access: Access;
   checkedAt: string;
+  notes?: string;
   status: (typeof statusOptions)[number];
 };
 
@@ -355,6 +357,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
           access: link.modalidade,
           checkedAt: link.verificado_em,
           status: link.estado,
+          ...(link.notas !== undefined && { notes: link.notas }),
         })),
       })),
     },

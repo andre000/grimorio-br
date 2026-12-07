@@ -99,6 +99,7 @@ O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
 | `modalidade` | sim | `loja` | `loja`, `editora`, `gratuito` ou `acervo`. |
 | `verificado_em` | sim | `2026-11-25` | A data em que você abriu o link, no formato `AAAA-MM-DD`. |
 | `estado` | sim | `ok` | `ok` ou `quebrado`. |
+| `notas` | não | `Só PDF` | Poucas palavras que aparecem no título do link. Use quando a Edição tem dois links da mesma modalidade no mesmo site, para dizer o que muda entre eles. |
 
 ### Obra estrangeira
 

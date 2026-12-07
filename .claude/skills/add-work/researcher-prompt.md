@@ -25,6 +25,8 @@ Cada dado vem com a sua fonte. O que não tem fonte vai para as dúvidas, com o 
   - `gratuito`: um arquivo grátis publicado pela Editora, pelos autores ou com licença aberta explícita.
   - `acervo`: a ficha da Edição numa biblioteca, wiki ou base de dados, sem o arquivo do livro.
 
+  Dois links da mesma modalidade no mesmo site levam `notas` com poucas palavras que dizem o que muda entre eles ("Físico + PDF", "Só PDF").
+
   Um arquivo do livro hospedado por outra pessoa (archive.org, Google Drive, sites de PDF) é cópia não autorizada e nunca entra. Quando não der para saber quem publicou, o link vai para as dúvidas.
 - **Notas da Obra:** no máximo uma frase sua, neutra, que diz o que a Obra é. Notas de Edição: só o que distingue esta Edição das outras, em poucas palavras.
 - **Edições:** uma Obra leva todas as Edições em português que você achar com fonte, não só uma. No modo somar-edicao, leia o arquivo existente e traga só as Edições e os links que ainda não estão nele, sem os campos da Obra. Se não houver nada novo, diga isso.
@@ -56,7 +58,7 @@ Edição <n>:
 - editora: <slug> (existente | novo) — <url>
 - numero / isbn / tradutores / notas: <valor> — <url>
 - onde_encontrar:
-  - <url> | <modalidade> | aberto em <data>
+  - <url> | <modalidade> | aberto em <data> | notas: <valor>
 
 Arquivos novos:
 - catalogo/pessoas/<slug>.md: nome <Nome> — <url>

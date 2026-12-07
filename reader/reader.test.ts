@@ -180,6 +180,33 @@ edicoes:
     expect(result.ok && result.catalog.works[0]?.editions[0]?.whereToFind).toEqual([]);
   });
 
+  it("reads the optional notes of a WhereToFind", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("estado: ok", "estado: ok\n        notas: Só PDF"),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.works[0]?.editions[0]?.whereToFind[0]?.notes).toBe("Só PDF");
+  });
+
+  it("rejects blank notes in a WhereToFind", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace("estado: ok", 'estado: ok\n        notas: " "'),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].onde_encontrar[0].notas",
+          reason: "Escreva as notas ou tire o campo.",
+        },
+      ],
+    });
+  });
+
   it("reads the source of a Publisher, Person or System", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork,

@@ -16,11 +16,12 @@ function formatDate(iso: string): string {
   return `${day}/${month}/${year}`;
 }
 
+const title = [accessLabels[link.access], link.notes].filter(Boolean).join(" · ");
 const domain = new URL(link.url).hostname.replace(/^www\./, "");
 ---
 {link.status === "ok" ? (
   <a class:list={[styles.link, link.access === "editora" && styles.linkPrimary]} href={link.url} rel="noopener external">
-    <span class={styles.access}>{accessLabels[link.access]}<span class="visually-hidden">:</span></span>
+    <span class={styles.access}>{title}<span class="visually-hidden">:</span></span>
     <span class={styles.domain}>
       {domain} <Icon name="external" />
     </span>
@@ -30,7 +31,7 @@ const domain = new URL(link.url).hostname.replace(/^www\./, "");
   </a>
 ) : (
   <div class:list={[styles.link, styles.linkBroken]}>
-    <span class={styles.access}>{accessLabels[link.access]}</span>
+    <span class={styles.access}>{title}</span>
     <span class={styles.domain}><s>{domain}</s></span>
     <span class={styles.checked}><Icon name="cracked-tile" /> link quebrado desde {formatDate(link.checkedAt)}</span>
   </div>
