@@ -2,7 +2,7 @@
 
 - Use pnpm, nunca npm. A versão do Node fica fixa em `.npmrc` (para o pnpm) e em `.nvmrc` (para o nvm e o CI). As duas precisam ter o mesmo número.
 - O código do site é dividido em módulos, dentro de `site/src/`:
-  - `features/<módulo>/`: o que pertence a uma parte do site (`search`, `work`, `systems`, `home`, `about`).
+  - `features/<módulo>/`: o que pertence a uma parte do site (`search`, `work`, `systems`, `home`, `about`, `not-found`).
   - `shared/`: o que mais de uma parte usa.
   - `pages/`: as rotas, que só montam componentes e não têm `<style>`.
 - Um módulo de `features/` só importa dele mesmo, de `shared/` e de `reader/`, nunca de outro módulo. `shared/` não importa de `features/`. O `fallow` confere isso (`.fallowrc.json`).

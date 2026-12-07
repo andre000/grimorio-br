@@ -1,0 +1,76 @@
+---
+import SearchForm from "#shared/components/SearchForm/SearchForm.astro";
+import styles from "./NotFoundMural.module.css";
+
+const rows = [
+  ".........................",
+  ".......#.#.r#o.#.#.......",
+  ".......#.#.#.#.#.#.......",
+  ".......l##.#.#.l##.......",
+  ".........#.#.#...#.......",
+  ".........#.l#j...#.......",
+  ".........................",
+];
+const corners: Record<string, string | undefined> = { r: styles.topLeft, l: styles.bottomLeft, j: styles.bottomRight };
+const firstNarrow = 6;
+const lastNarrow = 18;
+const edges = [0, firstNarrow, lastNarrow, 24];
+
+const tiles = rows.flatMap((line, row) =>
+  [...line].map((mark, column) => ({
+    missing: mark === "o",
+    digit: mark !== ".",
+    corner: corners[mark],
+    blank: (row === 0 || row === rows.length - 1) && edges.includes(column),
+    wideOnly: column < firstNarrow || column > lastNarrow,
+    rotation: ((row * 3 + column * 5 + row * column) % 4) * 90,
+  })),
+);
+---
+<div class:list={["content", styles.page]}>
+  <div class={styles.wall} role="group" aria-label="404 escrito em azulejos" data-wall>
+    {tiles.map((tile) =>
+      tile.missing ? (
+        <span class:list={[styles.tile, styles.gap]}>
+          <button class={styles.piece} type="button" aria-label="Encaixar a peça que caiu" data-piece></button>
+        </span>
+      ) : tile.digit ? (
+        <span class:list={[styles.tile, styles.digit, tile.corner]}></span>
+      ) : (
+        <span
+          class:list={[styles.tile, !tile.blank && styles.quarter, tile.wideOnly && styles.wideOnly]}
+          style={`rotate: ${tile.rotation}deg`}
+          data-rotation={tile.blank ? undefined : tile.rotation}
+        ></span>
+      ),
+    )}
+  </div>
+  <div class={styles.body}>
+    <div class={styles.text}>
+      <h1 class={styles.title}>Esta página não está no mural</h1>
+      <p class={styles.message}>O endereço pode ter mudado ou estar errado. Busque pelo título ou veja o catálogo.</p>
+    </div>
+    <div class={styles.tools}>
+      <SearchForm />
+      <a class={styles.catalog} href="/obras/">Ver o catálogo</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const wall = document.querySelector<HTMLElement>("[data-wall]");
+  const piece = wall?.querySelector<HTMLButtonElement>("[data-piece]");
+
+  piece?.addEventListener("click", () => {
+    const placed = piece.toggleAttribute("data-placed");
+    piece.setAttribute("aria-label", placed ? "Soltar a peça" : "Encaixar a peça que caiu");
+  });
+
+  wall?.addEventListener("click", (event) => {
+    const tile = (event.target as Element).closest<HTMLElement>("[data-rotation]");
+    if (!tile) return;
+    const rotation = Number(tile.dataset.rotation) + 90;
+    tile.dataset.rotation = `${rotation}`;
+    tile.style.rotate = `${rotation}deg`;
+  });
+</script>

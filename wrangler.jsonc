@@ -2,6 +2,7 @@
   "name": "grimorio-br",
   "compatibility_date": "2026-11-25",
   "assets": {
-    "directory": "./site/dist"
+    "directory": "./site/dist",
+    "not_found_handling": "404-page"
   }
 }

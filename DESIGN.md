@@ -319,6 +319,7 @@ Faixa decorativa de 1.5rem de altura, azulejo de 1.5rem em campo verde, sobre o 
 - **Assinatura:** a marca gira seus quartos de círculo 90° em sequência (520ms, 80ms entre peças) no hover e foco do link da home; o carregamento da busca mostra quatro azulejos girando um quarto de volta cada, só enquanto o índice abre.
 - **Estado vazio:** painel de 4×3 azulejos com uma peça faltando, desenho parado. Azulejos em miniatura (loader, painel) usam raio de 3–4px, proporcional à marca.
 
+- **Página 404 (`NotFoundMural`):** um mural de 25×7 azulejos (13×7 no celular) escreve "404" em amarelo. Uma peça do zero cai ao abrir (620ms) e fica no chão; o toque encaixa ou solta a peça (520ms). Os azulejos do fundo giram 90° no toque. Com movimento reduzido, a peça já aparece caída.
 - **Página Sobre (`AboutMural`):** um painel de 5×8 azulejos (10×4 no celular) se monta preso à rolagem, com CSS `animation-timeline`. No computador acompanha a rolagem da página inteira, ao lado do texto; no celular fica no fim e se monta ao entrar na tela. Uma peça fica sempre tracejada. Sem suporte ou com movimento reduzido, o painel aparece pronto. As propriedades de animação ficam em longhands separadas: o minificador juntaria tudo num `animation` com timeline, que o navegador descarta.
 
 ### Named Rules

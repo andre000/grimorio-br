@@ -44,10 +44,18 @@
   font-weight: 800;
   font-size: var(--text-md);
   cursor: pointer;
-  transition: background-color 160ms ease-out;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease-out, transform 90ms ease-out;
 }
 
-.button:hover { background: var(--color-red-deep); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { background: var(--color-red-deep); }
+}
+
+.button:active { background: var(--color-red-deep); transform: scale(0.97); }
 
 .header {
   padding: 0 1rem;
