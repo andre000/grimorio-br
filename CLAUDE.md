@@ -1,7 +1,13 @@
 ## Convenções do código
 
 - Use pnpm, nunca npm. A versão do Node fica fixa em `.npmrc` (para o pnpm) e em `.nvmrc` (para o nvm e o CI). As duas precisam ter o mesmo número.
-- Cada componente do site tem uma pasta própria em `site/src/components/<Name>/`, com `<Name>.astro` e `<Name>.module.css`. As páginas só montam componentes e não têm `<style>`.
+- O código do site é dividido em módulos, dentro de `site/src/`:
+  - `features/<módulo>/`: o que pertence a uma parte do site (`search`, `work`, `systems`, `home`, `about`).
+  - `shared/`: o que mais de uma parte usa.
+  - `pages/`: as rotas, que só montam componentes e não têm `<style>`.
+- Um módulo de `features/` só importa dele mesmo, de `shared/` e de `reader/`, nunca de outro módulo. `shared/` não importa de `features/`. O `fallow` confere isso (`.fallowrc.json`).
+- Entre pastas diferentes, importe por `#features/...`, `#shared/...` e `#reader`. Dentro do mesmo módulo, use caminho relativo.
+- Cada componente tem uma pasta própria, com `<Name>.astro` e `<Name>.module.css`: `site/src/features/<módulo>/<Name>/` ou `site/src/shared/components/<Name>/`.
 - O site é publicado na raiz de um domínio próprio, então os links internos começam em `/`.
 - A busca (`/busca`) usa o índice do Pagefind, que só existe depois de `pnpm build`. No `pnpm dev` ela não funciona: para testar, rode o build e sirva `site/dist`.
 - Mensagens de commit em inglês, no padrão Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, com escopo opcional, como `feat(search):`). Commits antigos em português ficam como estão.

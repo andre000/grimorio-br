@@ -1,11 +1,11 @@
 ---
-import { breadcrumbData, itemListData } from "../../structured-data";
+import { breadcrumbData, itemListData } from "#shared/structured-data.ts";
 import Base from "../../layouts/Base.astro";
-import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
-import WorkGrid from "../../components/WorkGrid/WorkGrid.astro";
-import { loadCatalog } from "../../catalog";
-import { recentWorks } from "../../home";
-import { truncate } from "../../seo";
+import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
+import WorkGrid from "#shared/components/WorkGrid/WorkGrid.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import { recentWorks } from "#shared/recent-works.ts";
+import { truncate } from "#shared/seo.ts";
 
 const works = loadCatalog().works;
 const sorted = recentWorks(works, works.length);

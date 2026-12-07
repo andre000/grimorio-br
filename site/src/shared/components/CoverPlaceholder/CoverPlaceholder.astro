@@ -1,0 +1,25 @@
+---
+import { coverColorFor } from "../../cover.ts";
+import styles from "./CoverPlaceholder.module.css";
+
+interface Props {
+  slug: string;
+  title: string;
+  category: string;
+  size?: "sm" | "md" | "lg";
+  morph?: boolean;
+}
+
+const { slug, title, category, size = "md", morph = false } = Astro.props;
+---
+<div
+  class:list={[styles.cover, styles[size]]}
+  data-morph={morph ? slug : undefined}
+  data-color={coverColorFor(slug)}
+  aria-hidden="true"
+  data-pagefind-ignore
+>
+  <div class={styles.tiles}></div>
+  <span class={styles.title}>{title}</span>
+  <span class={styles.category}>{category}</span>
+</div>

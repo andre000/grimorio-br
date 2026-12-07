@@ -1,10 +1,10 @@
 ---
 import Base from "../../layouts/Base.astro";
-import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
-import FeaturedSystems from "../../components/FeaturedSystems/FeaturedSystems.astro";
-import { loadCatalog } from "../../catalog";
-import { splitFeaturedSystems } from "../../entries.ts";
-import type { FeaturedSystem } from "../../components/FeaturedSystems/FeaturedSystems.astro";
+import EntryIndex from "#shared/components/EntryIndex/EntryIndex.astro";
+import FeaturedSystems from "#features/systems/FeaturedSystems/FeaturedSystems.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import { splitFeaturedSystems } from "#features/systems/split-featured-systems.ts";
+import type { FeaturedSystem } from "#features/systems/FeaturedSystems/FeaturedSystems.astro";
 
 const toEntry = (system: { name: string; slug: string; works: unknown[] }) => ({
   name: system.name,

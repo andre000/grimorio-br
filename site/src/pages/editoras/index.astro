@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
-import { loadCatalog } from "../../catalog";
+import EntryIndex from "#shared/components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "#shared/catalog.ts";
 
 const entries = loadCatalog().publishers.map((publisher) => ({
   name: publisher.name,

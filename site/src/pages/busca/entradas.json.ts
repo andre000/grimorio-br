@@ -1,5 +1,5 @@
-import { loadCatalog } from "../../catalog";
-import { searchableEntries } from "../../entries.ts";
+import { loadCatalog } from "#shared/catalog.ts";
+import { searchableEntries } from "#features/search/searchable-entries.ts";
 
 export function GET() {
   return new Response(JSON.stringify(searchableEntries(loadCatalog())), {

@@ -1,8 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
-import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
-import { loadCatalog } from "../../catalog";
-import { genrePages } from "../../lists";
+import EntryIndex from "#shared/components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import { genrePages } from "#shared/lists.ts";
 
 const intro = "Os gêneros com mais obras no catálogo. Os outros aparecem na busca.";
 const entries = genrePages(loadCatalog().works).map((page) => ({

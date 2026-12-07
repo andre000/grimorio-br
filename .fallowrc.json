@@ -1,4 +1,15 @@
 {
   "entry": ["site/src/pages/**/*.astro", "site/src/pages/**/*.ts", "site/astro.config.mjs"],
-  "ignoreDependencies": ["astro"]
+  "ignoreDependencies": ["astro"],
+  "boundaries": {
+    "zones": [
+      { "name": "features", "autoDiscover": ["site/src/features"] },
+      { "name": "shared", "patterns": ["site/src/shared/**", "site/src/layouts/**", "site/src/styles/**"] },
+      { "name": "reader", "patterns": ["reader/**"] }
+    ],
+    "rules": [
+      { "from": "features", "allow": ["shared", "reader"] },
+      { "from": "shared", "allow": ["reader"] }
+    ]
+  }
 }

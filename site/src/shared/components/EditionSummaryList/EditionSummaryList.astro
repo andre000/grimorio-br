@@ -1,0 +1,24 @@
+---
+import type { EditionSummary } from "#reader";
+import { languageName } from "../../labels.ts";
+import styles from "./EditionSummaryList.module.css";
+
+interface Props {
+  editions: EditionSummary[];
+}
+
+const { editions } = Astro.props;
+---
+{editions.length === 0 ? (
+  <p class={styles.empty}>Nenhuma Edição cadastrada ainda.</p>
+) : (
+  <ol class={styles.editions}>
+    {editions.map((edition) => (
+      <li class={styles.edition}>
+        <span class={styles.year}>{edition.year}</span>
+        <a href={`/obras/${edition.work.slug}/`}>{edition.work.title}</a>
+        <span class={styles.language}>{languageName(edition.language)}</span>
+      </li>
+    ))}
+  </ol>
+)}

@@ -1,11 +1,11 @@
 ---
-import { homeDescription } from "../seo";
-import { websiteData } from "../structured-data";
-import { project } from "../config";
-import { decadePages, genrePages } from "../lists";
+import { homeDescription } from "#shared/seo.ts";
+import { websiteData } from "#shared/structured-data.ts";
+import { project } from "#shared/config.ts";
+import { decadePages, genrePages } from "#shared/lists.ts";
 import Base from "../layouts/Base.astro";
-import HomeMosaic from "../components/HomeMosaic/HomeMosaic.astro";
-import { loadCatalog } from "../catalog";
+import HomeMosaic from "#features/home/HomeMosaic/HomeMosaic.astro";
+import { loadCatalog } from "#shared/catalog.ts";
 
 const catalog = loadCatalog();
 ---

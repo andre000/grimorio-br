@@ -1,0 +1,30 @@
+---
+import styles from "./SearchFilters.module.css";
+---
+<details class={styles.filterPanel} data-search-filter-panel>
+  <summary class={styles.filterSummary}>
+    <span class={styles.filterSummaryText}>
+      Filtros
+      <span class={styles.filterCount} data-search-filter-count aria-hidden="true" hidden></span>
+      <span class="visually-hidden" data-search-filter-count-label></span>
+    </span>
+  </summary>
+  <div class={styles.filters} data-search-filters></div>
+  <button class={styles.showResults} type="button" data-search-show-results>Ver resultados</button>
+</details>
+<template data-filter-group-template>
+  <fieldset class={styles.group}>
+    <legend class={styles.legend}></legend>
+    <input class={styles.groupFilter} type="search" name="procurar-na-lista" autocomplete="off" placeholder="Procurar na lista" data-group-filter hidden />
+    <div class={styles.options} data-group-options></div>
+    <p class={styles.groupEmpty} data-group-empty hidden>Nada com esse nome.</p>
+    <button class={styles.groupToggle} type="button" aria-expanded="false" data-group-toggle hidden></button>
+  </fieldset>
+</template>
+<template data-filter-option-template>
+  <label class={styles.option}>
+    <input type="checkbox" />
+    <span class={styles.optionLabel} data-option-label></span>
+    <span class={styles.optionCount} data-option-count></span>
+  </label>
+</template>

@@ -1,0 +1,90 @@
+---
+import Icon from "#shared/components/Icon/Icon.astro";
+import SearchFilters from "../SearchFilters/SearchFilters.astro";
+import SearchResultCard from "../SearchResultCard/SearchResultCard.astro";
+import styles from "./SearchResults.module.css";
+---
+<div class:list={["content", styles.search]} data-search>
+  <h1 class={styles.pageTitle}>Catálogo</h1>
+  <form class={styles.form} role="search" data-search-form>
+    <label class={styles.label} for="search-input">Buscar no catálogo</label>
+    <input class={styles.input} id="search-input" type="search" placeholder="Título ou palavra" autocomplete="off" />
+  </form>
+  <div class={styles.layout}>
+    <SearchFilters />
+    <div>
+      <div class={styles.resultsHead}>
+        <div class={styles.status}>
+          <span class={styles.loader} aria-hidden="true" data-search-loader>
+            <span style="--i: 0"></span><span style="--i: 1"></span><span style="--i: 3"></span><span style="--i: 2"></span>
+          </span>
+          <p class={styles.message} data-search-message aria-live="polite">Carregando o catálogo…</p>
+        </div>
+        <label class={styles.sort} for="search-sort">
+          Ordenar por
+          <select class={styles.sortSelect} id="search-sort" name="ordem" data-search-sort>
+            <option value="relevancia">Mais relevantes</option>
+            <option value="titulo">Título (A–Z)</option>
+            <option value="recentes">Mais recentes</option>
+            <option value="antigas">Mais antigas</option>
+          </select>
+        </label>
+      </div>
+      <noscript>
+        <p class={styles.noscript}>
+          A busca precisa de JavaScript ligado no navegador. Sem ele, dá para ver as Obras na <a href="/">página inicial</a>.
+        </p>
+      </noscript>
+      <div class={styles.active} data-search-active hidden>
+        <ul class={styles.activeList} aria-label="Filtros ativos" data-search-active-list></ul>
+        <button class={styles.clear} type="button" data-search-clear>Limpar filtros</button>
+      </div>
+      <section class={styles.entries} aria-labelledby="busca-entradas" data-search-entries hidden>
+        <h2 class={styles.entriesTitle} id="busca-entradas">Editoras, Pessoas e Sistemas</h2>
+        <ul class={styles.entriesList} data-search-entries-list></ul>
+      </section>
+      <div class={styles.empty} data-search-empty hidden>
+        <span class={styles.wall} aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+          <span></span><span></span><span class={styles.wallGap}></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <p class={styles.emptyHint} data-search-empty-hint></p>
+        <div class={styles.emptyActions} data-search-empty-actions>
+          <button class={styles.action} type="button" data-search-empty-term hidden>Apagar a busca</button>
+          <button class={styles.action} type="button" data-search-empty-filters hidden>Limpar filtros</button>
+        </div>
+      </div>
+      <ol class={styles.results} data-search-results></ol>
+      <div class={styles.more} data-search-more hidden>
+        <p class={styles.moreCount} data-search-more-count></p>
+        <button class={styles.action} type="button" data-search-more-button>Mostrar mais Obras</button>
+      </div>
+    </div>
+  </div>
+  <template data-active-filter-template>
+    <li>
+      <button class={styles.activeChip} type="button">
+        <span class={styles.activeGroup} data-active-group></span>
+        <span data-active-value></span>
+        <Icon name="close" />
+      </button>
+    </li>
+  </template>
+  <template data-entry-template>
+    <li>
+      <a class={styles.entryLink}>
+        <span class={styles.entryKind} data-entry-kind></span>
+        <span data-entry-name></span>
+      </a>
+    </li>
+  </template>
+  <template data-result-template><SearchResultCard /></template>
+</div>
+
+<script>
+  import { startSearch } from "../client/start-search.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-search]");
+  if (root) void startSearch(root);
+</script>

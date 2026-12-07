@@ -1,13 +1,13 @@
 ---
-import { personDescription } from "../../seo";
-import { breadcrumbData, personData } from "../../structured-data";
+import { personDescription } from "#shared/seo.ts";
+import { breadcrumbData, personData } from "#shared/structured-data.ts";
 import Base from "../../layouts/Base.astro";
-import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
-import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
-import WorkGrid from "../../components/WorkGrid/WorkGrid.astro";
-import EditionSummaryList from "../../components/EditionSummaryList/EditionSummaryList.astro";
-import { loadCatalog } from "../../catalog";
-import type { Person } from "../../../../reader/index.ts";
+import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
+import SectionHeading from "#shared/components/SectionHeading/SectionHeading.astro";
+import WorkGrid from "#shared/components/WorkGrid/WorkGrid.astro";
+import EditionSummaryList from "#shared/components/EditionSummaryList/EditionSummaryList.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import type { Person } from "#reader";
 
 export function getStaticPaths() {
   return loadCatalog().people.map((person) => ({ params: { slug: person.slug }, props: { person } }));

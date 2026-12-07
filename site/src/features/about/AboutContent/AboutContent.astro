@@ -1,0 +1,78 @@
+---
+import { project } from "#shared/config.ts";
+import { accessDescriptions, accessLabels, accessOrder } from "#shared/labels.ts";
+import AboutMural from "../AboutMural/AboutMural.astro";
+import styles from "./AboutContent.module.css";
+---
+<section class={styles.band}>
+  <div class:list={["content", styles.inner]}>
+    <h1 class={styles.title}>Sobre o catálogo</h1>
+    <p class={styles.lead}>
+      O {project.name} é um catálogo aberto e sem fins lucrativos do RPG feito no Brasil e das Edições publicadas em
+      português. Ele junta num lugar só o que existe, de quem é e onde encontrar.
+    </p>
+  </div>
+</section>
+<div class:list={["content", styles.body]}>
+  <section class={styles.section} aria-labelledby="obra-e-edicao">
+    <h2 id="obra-e-edicao">Obra e Edição</h2>
+    <p>
+      Uma <strong>Obra</strong> é o livro como criação: o livro básico de um jogo, um suplemento, uma aventura.
+      Uma <strong>Edição</strong> é cada vez que essa Obra foi publicada, com ano, Editora e idioma. Uma Obra pode ter
+      várias Edições.
+    </p>
+  </section>
+  <section class={styles.section} aria-labelledby="modalidades">
+    <h2 id="modalidades">Onde encontrar</h2>
+    <p>O catálogo não hospeda nem vende arquivos. Cada Edição aponta para fora, e cada link tem uma Modalidade:</p>
+    <dl class={styles.modes}>
+      {accessOrder.map((access) => (
+        <div class={styles.mode}>
+          <dt>{accessLabels[access]}</dt>
+          <dd>{accessDescriptions[access]}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>
+      Cada link mostra quando foi verificado pela última vez. Quando um link para de funcionar, ele continua no
+      catálogo, marcado como quebrado. A memória não se apaga.
+    </p>
+  </section>
+  <section class={styles.section} aria-labelledby="quem-mantem">
+    <h2 id="quem-mantem">Quem mantém</h2>
+    <p>
+      O catálogo é mantido por voluntários. Cada Obra é um arquivo de texto, e toda mudança é revisada antes de
+      entrar no site.
+    </p>
+  </section>
+  <section class={styles.section} aria-labelledby="quem-criou">
+    <h2 id="quem-criou">Quem criou</h2>
+    <p>O {project.name} foi criado por {project.creator.name}, jogador de RPG desde 2018.</p>
+    <p>
+      A ideia nasceu de uma frustração simples: muito do RPG feito no Brasil está espalhado, esgotado ou esquecido.
+      Livros que marcaram uma geração somem das lojas, e às vezes não sobra nem o registro de que existiram.
+    </p>
+    <p>
+      O catálogo é a tentativa de guardar essa memória num lugar só, aberto pra qualquer um consultar e ajudar a
+      manter.
+    </p>
+    <p>Site pessoal: <a href={project.creator.url}>{project.creator.site}</a>.</p>
+  </section>
+  <section class={styles.section} aria-labelledby="contato">
+    <h2 id="contato">Contato</h2>
+    <p>
+      Achou um erro, quer sugerir uma Obra ou falar com quem mantém o catálogo? Escreva
+      para <a href={`mailto:${project.email}`}>{project.email}</a>.
+    </p>
+  </section>
+  <section class={styles.section} aria-labelledby="licenca">
+    <h2 id="licenca">Licença</h2>
+    <p>
+      Os dados do catálogo são abertos, sob a licença CC BY 4.0: dá para reusar, desde que você cite a fonte. O
+      código do site usa a licença MIT.
+    </p>
+  </section>
+  <div class={styles.mural}>
+    <AboutMural />
+  </div>
+</div>

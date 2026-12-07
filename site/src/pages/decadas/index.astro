@@ -1,8 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
-import EntryIndex from "../../components/EntryIndex/EntryIndex.astro";
-import { loadCatalog } from "../../catalog";
-import { decadePages } from "../../lists";
+import EntryIndex from "#shared/components/EntryIndex/EntryIndex.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import { decadePages } from "#shared/lists.ts";
 
 const intro = "Os RPGs do catálogo pela década em que tiveram edição.";
 const entries = decadePages(loadCatalog().works).map((page) => ({

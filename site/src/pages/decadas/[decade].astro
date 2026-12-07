@@ -1,11 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
-import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
-import WorkGrid from "../../components/WorkGrid/WorkGrid.astro";
-import { loadCatalog } from "../../catalog";
-import { decadePages, listIntro, type DecadePage } from "../../lists";
-import { truncate } from "../../seo";
-import { breadcrumbData, itemListData } from "../../structured-data";
+import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
+import WorkGrid from "#shared/components/WorkGrid/WorkGrid.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import { decadePages, listIntro, type DecadePage } from "#shared/lists.ts";
+import { truncate } from "#shared/seo.ts";
+import { breadcrumbData, itemListData } from "#shared/structured-data.ts";
 
 export function getStaticPaths() {
   return decadePages(loadCatalog().works).map((page) => ({ params: { decade: String(page.decade) }, props: { page } }));

@@ -1,0 +1,15 @@
+---
+import styles from "./SearchResultCard.module.css";
+---
+<li class={styles.result}>
+  <div class={styles.cover} aria-hidden="true" data-result-cover>
+    <span class={styles.coverTiles}></span>
+    <span class={styles.coverTitle} data-result-cover-title></span>
+  </div>
+  <div class={styles.resultText}>
+    <a class={styles.title}></a>
+    <p class={styles.resultMeta}><span data-result-kind></span><span class={styles.years} data-result-years></span></p>
+    <p class={styles.resultAuthors} data-result-authors></p>
+    <p class={styles.excerpt} data-result-excerpt></p>
+  </div>
+</li>

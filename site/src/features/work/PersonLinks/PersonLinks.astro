@@ -1,0 +1,15 @@
+---
+import type { NamedRef } from "#reader";
+import styles from "./PersonLinks.module.css";
+
+interface Props {
+  people: NamedRef[];
+}
+
+const { people } = Astro.props;
+---
+<span>
+  {people.map((person) => (
+    <a class={styles.person} href={`/pessoas/${person.slug}/`}>{person.name}</a>
+  ))}
+</span>

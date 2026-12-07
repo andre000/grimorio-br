@@ -1,0 +1,43 @@
+---
+import type { Work } from "#reader";
+import { coverColorFor } from "#shared/cover.ts";
+import styles from "./WorkSearchData.module.css";
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+
+const filters = [
+  `Tipo:${work.category.name}`,
+  `Sistema:${work.system.name}`,
+  ...work.genres.map((genre) => `Gênero:${genre.name}`),
+  ...new Set(work.editions.map((edition) => `Editora:${edition.publisher.name}`)),
+  ...work.decades.map((decade) => `Década:Anos ${decade}`),
+  `Origem:${work.isForeignWork ? "Estrangeira" : "Brasileira"}`,
+];
+
+const years = work.editions.map((edition) => edition.year);
+const firstYear = Math.min(...years);
+const latestYear = Math.max(...years);
+
+const meta = [
+  `category:${work.category.name}`,
+  `system:${work.system.name}`,
+  `cover:${coverColorFor(work.slug)}`,
+  `years:${firstYear === latestYear ? firstYear : `${firstYear}–${latestYear}`}`,
+  `authors:${work.authors.map((author) => author.name).join(", ")}`,
+];
+
+const sorts = [
+  `title:${work.title.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR")}`,
+  `first:${firstYear}`,
+  `latest:${latestYear}`,
+];
+---
+<div class={styles.data} aria-hidden="true">
+  {filters.map((filter) => <span data-pagefind-filter={filter}></span>)}
+  {meta.map((entry) => <span data-pagefind-meta={entry}></span>)}
+  {sorts.map((entry) => <span data-pagefind-sort={entry}></span>)}
+</div>

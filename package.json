@@ -3,6 +3,11 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "imports": {
+    "#reader": "./reader/index.ts",
+    "#shared/*": "./site/src/shared/*",
+    "#features/*": "./site/src/features/*"
+  },
   "scripts": {
     "dev": "astro dev --root site",
     "build": "astro build --root site && pagefind --site site/dist",

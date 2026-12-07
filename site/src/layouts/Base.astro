@@ -3,10 +3,10 @@ import "@fontsource-variable/bricolage-grotesque/standard.css";
 import "@fontsource-variable/manrope";
 import "../styles/tokens.css";
 import "../styles/base.css";
-import SiteHeader from "../components/SiteHeader/SiteHeader.astro";
-import SiteFooter from "../components/SiteFooter/SiteFooter.astro";
-import { project } from "../config";
-import { serializeJsonLd } from "../structured-data";
+import SiteHeader from "#shared/components/SiteHeader/SiteHeader.astro";
+import SiteFooter from "#shared/components/SiteFooter/SiteFooter.astro";
+import { project } from "#shared/config.ts";
+import { serializeJsonLd } from "#shared/structured-data.ts";
 
 interface Props {
   title?: string;

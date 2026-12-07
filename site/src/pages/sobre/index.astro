@@ -1,7 +1,7 @@
 ---
-import { project } from "../../config";
+import { project } from "#shared/config.ts";
 import Base from "../../layouts/Base.astro";
-import AboutContent from "../../components/AboutContent/AboutContent.astro";
+import AboutContent from "#features/about/AboutContent/AboutContent.astro";
 ---
 <Base title="Sobre o catálogo" description={`O que é o ${project.name}, quem mantém e como contribuir com o catálogo aberto de RPG brasileiro.`}>
   <AboutContent />

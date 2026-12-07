@@ -1,12 +1,12 @@
 ---
-import { workDescription } from "../../seo";
-import { breadcrumbData, workData } from "../../structured-data";
-import { genrePages } from "../../lists";
+import { workDescription } from "#shared/seo.ts";
+import { breadcrumbData, workData } from "#shared/structured-data.ts";
+import { genrePages } from "#shared/lists.ts";
 import Base from "../../layouts/Base.astro";
-import WorkHero from "../../components/WorkHero/WorkHero.astro";
-import WorkSearchData from "../../components/WorkSearchData/WorkSearchData.astro";
-import { loadCatalog } from "../../catalog";
-import type { Work } from "../../../../reader/index.ts";
+import WorkHero from "#features/work/WorkHero/WorkHero.astro";
+import WorkSearchData from "#features/search/WorkSearchData/WorkSearchData.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import type { Work } from "#reader";
 
 export function getStaticPaths() {
   return loadCatalog().works.map((work) => ({ params: { slug: work.slug }, props: { work } }));

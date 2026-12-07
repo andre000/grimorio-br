@@ -1,12 +1,12 @@
 ---
-import { systemDescription } from "../../seo";
-import { breadcrumbData } from "../../structured-data";
+import { systemDescription } from "#shared/seo.ts";
+import { breadcrumbData } from "#shared/structured-data.ts";
 import Base from "../../layouts/Base.astro";
-import EntryHeader from "../../components/EntryHeader/EntryHeader.astro";
-import SectionHeading from "../../components/SectionHeading/SectionHeading.astro";
-import WorkGrid from "../../components/WorkGrid/WorkGrid.astro";
-import { loadCatalog } from "../../catalog";
-import type { System } from "../../../../reader/index.ts";
+import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
+import SectionHeading from "#shared/components/SectionHeading/SectionHeading.astro";
+import WorkGrid from "#shared/components/WorkGrid/WorkGrid.astro";
+import { loadCatalog } from "#shared/catalog.ts";
+import type { System } from "#reader";
 
 export function getStaticPaths() {
   return loadCatalog().systems.map((system) => ({ params: { slug: system.slug }, props: { system } }));
