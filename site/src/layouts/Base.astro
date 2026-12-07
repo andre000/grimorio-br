@@ -56,17 +56,23 @@ const image = new URL("/og.png", Astro.site).href;
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       const workSlug = (url) => url && new URL(url, location.href).pathname.match(/^\/obras\/([^/]+)\/?$/)?.[1];
-      const nameCover = (from, to) => {
+      const nameMorphs = (from, to) => {
         for (const cover of document.querySelectorAll("[data-morph]")) cover.style.viewTransitionName = "";
         const slug = workSlug(to) ?? workSlug(from);
         const cover = slug && document.querySelector(`[data-morph="${CSS.escape(slug)}"]`);
         if (cover) cover.style.viewTransitionName = "capa";
+        for (const title of document.querySelectorAll("[data-morph-title]")) title.style.viewTransitionName = "";
+        const paths = [from, to].map((url) => (url ? new URL(url, location.href).pathname : ""));
+        if (!paths.some((path) => /^\/sistemas\/?$/.test(path))) return;
+        const system = paths.map((path) => path.match(/^\/sistemas\/([^/]+)\/?$/)?.[1]).find(Boolean);
+        const title = system && document.querySelector(`[data-morph-title="${CSS.escape(system)}"]`);
+        if (title) title.style.viewTransitionName = "titulo";
       };
       addEventListener("pageswap", (event) => {
-        if (event.viewTransition) nameCover(location.href, event.activation?.entry?.url);
+        if (event.viewTransition) nameMorphs(location.href, event.activation?.entry?.url);
       });
       addEventListener("pagereveal", (event) => {
-        if (event.viewTransition) nameCover(globalThis.navigation?.activation?.from?.url ?? document.referrer, location.href);
+        if (event.viewTransition) nameMorphs(globalThis.navigation?.activation?.from?.url ?? document.referrer, location.href);
       });
     </script>
     <script type="speculationrules" is:inline>

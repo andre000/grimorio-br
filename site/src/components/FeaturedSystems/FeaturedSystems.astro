@@ -1,0 +1,41 @@
+---
+import CoverPlaceholder from "../CoverPlaceholder/CoverPlaceholder.astro";
+import styles from "./FeaturedSystems.module.css";
+
+export type FeaturedSystem = {
+  slug: string;
+  name: string;
+  href: string;
+  detail: string;
+  works: { slug: string; title: string; category: string }[];
+};
+
+interface Props {
+  title: string;
+  entries: FeaturedSystem[];
+}
+
+const { title, entries } = Astro.props;
+---
+{entries.length > 0 && (
+  <section class:list={["content", styles.featured]} aria-labelledby="sistemas-em-destaque">
+    <h2 class={styles.title} id="sistemas-em-destaque">{title}</h2>
+    <ul class={styles.grid}>
+      {entries.map((entry, entryIndex) => (
+        <li class:list={[entryIndex === 0 && styles.lead]}>
+          <a class={styles.card} href={entry.href}>
+            <span class={styles.row} aria-hidden="true">
+              {entry.works.slice(0, entryIndex === 0 ? 4 : 3).map((work, index) => (
+                <span class={styles.book} style={`--i: ${index}`}>
+                  <CoverPlaceholder slug={work.slug} title={work.title} category={work.category} size="sm" />
+                </span>
+              ))}
+            </span>
+            <span class={styles.name} data-morph-title={entry.slug}>{entry.name}</span>
+            <span class={styles.detail}>{entry.detail}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

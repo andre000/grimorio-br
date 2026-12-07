@@ -9,16 +9,17 @@ interface Props {
   notes: string;
   source?: string;
   socialLinks?: SocialLink[];
+  morphTitle?: string;
 }
 
-const { index, name, notes, source, socialLinks = [] } = Astro.props;
+const { index, name, notes, source, socialLinks = [], morphTitle } = Astro.props;
 ---
 <section class={styles.band}>
   <div class:list={["content", styles.inner]}>
     <nav class={styles.breadcrumb} aria-label="Você está em">
       <a href={index.href}>{index.label}</a> <span aria-hidden="true">›</span> <span aria-current="page">{name}</span>
     </nav>
-    <h1 class={styles.name}>{name}</h1>
+    <h1 class={styles.name} data-morph-title={morphTitle}>{name}</h1>
     {notes && <p class={styles.notes}>{notes}</p>}
     {socialLinks.length > 0 && (
       <ul class={styles.social} aria-label="Redes e sites">

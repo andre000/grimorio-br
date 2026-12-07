@@ -12,6 +12,7 @@
 .breadcrumb { color: var(--color-ink-muted); font-size: var(--text-sm); }
 
 .name {
+  width: fit-content;
   font-size: var(--text-display);
   line-height: 0.95;
   letter-spacing: -0.035em;
@@ -42,3 +43,9 @@
 .socialLink:hover { border-color: var(--color-green); }
 
 .source { color: var(--color-ink-muted); font-size: var(--text-sm); }
+
+@media (max-width: 40rem) {
+  .band { padding-block: var(--space-4) var(--space-5); }
+  .social { margin: 0; }
+  .socialLink { padding-block: 0.45rem; }
+}

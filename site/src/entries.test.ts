@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByInitial, searchableEntries } from "./entries.ts";
+import { groupByInitial, searchableEntries, splitFeaturedSystems } from "./entries.ts";
 
 describe("groupByInitial", () => {
   it("groups names by first letter, ignoring accents, in alphabetical order", () => {
@@ -25,5 +25,19 @@ describe("searchableEntries", () => {
       { kind: "Pessoa", name: "Ana", url: "/pessoas/ana/" },
       { kind: "Sistema", name: "D20", url: "/sistemas/d20/" },
     ]);
+  });
+});
+
+describe("splitFeaturedSystems", () => {
+  it("features Sistemas with more than one Obra, most Obras first, and leaves the rest apart", () => {
+    const { featured, others } = splitFeaturedSystems([
+      { name: "Solo", works: ["a"] },
+      { name: "Beta", works: ["a", "b"] },
+      { name: "Alfa", works: ["a", "b"] },
+      { name: "Grande", works: ["a", "b", "c"] },
+      { name: "Vazio", works: [] },
+    ]);
+    expect(featured.map((system) => system.name)).toEqual(["Grande", "Alfa", "Beta"]);
+    expect(others.map((system) => system.name)).toEqual(["Solo", "Vazio"]);
   });
 });
