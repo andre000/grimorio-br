@@ -74,6 +74,8 @@ const image = new URL("/og.png", Astro.site).href;
       addEventListener("pagereveal", (event) => {
         if (event.viewTransition) nameMorphs(globalThis.navigation?.activation?.from?.url ?? document.referrer, location.href);
       });
+      // Sem um listener de toque, o Safari do iPhone só aplica :active quando a pessoa segura o dedo.
+      document.addEventListener("touchstart", () => {}, { passive: true });
     </script>
     <script type="speculationrules" is:inline>
       {
