@@ -32,9 +32,11 @@ edicoes:
         modalidade: editora
         verificado_em: 2026-12-07
         estado: ok
+        notas: Físico + PDF
       - url: https://assimilareditora.com.br/produto/assimilacao-rpg-livro-basico-versao-digital/
         modalidade: editora
         verificado_em: 2026-12-07
         estado: ok
+        notas: Só PDF
 ---
 RPG de sobrevivência pós-apocalíptica criado pelo streamer Rakin e por Vinícius “Lau” Motta, nascido de uma série transmitida pela internet.

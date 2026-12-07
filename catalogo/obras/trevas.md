@@ -24,12 +24,14 @@ edicoes:
     onde_encontrar:
       - url: https://www.estantevirtual.com.br/livro/trevas-U0M-3008-000
         modalidade: loja
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-07
         estado: ok
+        notas: Catedral dos Livros
       - url: https://www.estantevirtual.com.br/livro/trevas-TIF-8723-000
         modalidade: loja
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-07
         estado: ok
+        notas: Travessa Cultural
   - ano: 2001
     idioma: pt-BR
     editora: daemon
