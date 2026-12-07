@@ -25,10 +25,17 @@
   inset: 0;
 }
 
+.wall[data-ripple] .quarter {
+  transition-duration: 520ms;
+  transition-delay: calc(180ms + var(--distance) * 35ms);
+}
+
 .quarter::before {
   border-radius: 100% 0 0 0;
   background: rgb(255 255 255 / 0.13);
 }
+
+.digit { z-index: 1; }
 
 .digit::before {
   inset: 0 -0.5px -0.5px 0;
@@ -39,7 +46,7 @@
 .bottomLeft::before { border-radius: 0 0 0 100%; }
 .bottomRight::before { border-radius: 0 0 100% 0; }
 
-.gap { z-index: 1; }
+.gap { z-index: 2; }
 
 .gap::before {
   inset: 2px;

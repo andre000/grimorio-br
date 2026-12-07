@@ -15,6 +15,8 @@ const corners: Record<string, string | undefined> = { r: styles.topLeft, l: styl
 const firstNarrow = 6;
 const lastNarrow = 18;
 const edges = [0, firstNarrow, lastNarrow, 24];
+const gapRow = rows.findIndex((line) => line.includes("o"));
+const gapColumn = rows[gapRow]!.indexOf("o");
 
 const tiles = rows.flatMap((line, row) =>
   [...line].map((mark, column) => ({
@@ -24,6 +26,7 @@ const tiles = rows.flatMap((line, row) =>
     blank: (row === 0 || row === rows.length - 1) && edges.includes(column),
     wideOnly: column < firstNarrow || column > lastNarrow,
     rotation: ((row * 3 + column * 5 + row * column) % 4) * 90,
+    distance: Math.hypot(row - gapRow, column - gapColumn).toFixed(1),
   })),
 );
 ---
@@ -39,7 +42,7 @@ const tiles = rows.flatMap((line, row) =>
       ) : (
         <span
           class:list={[styles.tile, !tile.blank && styles.quarter, tile.wideOnly && styles.wideOnly]}
-          style={`rotate: ${tile.rotation}deg`}
+          style={`rotate: ${tile.rotation}deg; --distance: ${tile.distance}`}
           data-rotation={tile.blank ? undefined : tile.rotation}
         ></span>
       ),
@@ -61,16 +64,29 @@ const tiles = rows.flatMap((line, row) =>
   const wall = document.querySelector<HTMLElement>("[data-wall]");
   const piece = wall?.querySelector<HTMLButtonElement>("[data-piece]");
 
+  const turn = (tile: HTMLElement) => {
+    const rotation = Number(tile.dataset.rotation) + 90;
+    tile.dataset.rotation = `${rotation}`;
+    tile.style.rotate = `${rotation}deg`;
+  };
+
+  const ripple = (wall: HTMLElement) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    wall.toggleAttribute("data-ripple", true);
+    wall.querySelectorAll<HTMLElement>("[data-rotation]").forEach(turn);
+    // Força o início das transições antes de tirar o atraso; assim um toque no meio da onda responde na hora.
+    void wall.offsetWidth;
+    wall.toggleAttribute("data-ripple", false);
+  };
+
   piece?.addEventListener("click", () => {
     const placed = piece.toggleAttribute("data-placed");
     piece.setAttribute("aria-label", placed ? "Soltar a peça" : "Encaixar a peça que caiu");
+    if (placed && wall) ripple(wall);
   });
 
   wall?.addEventListener("click", (event) => {
     const tile = (event.target as Element).closest<HTMLElement>("[data-rotation]");
-    if (!tile) return;
-    const rotation = Number(tile.dataset.rotation) + 90;
-    tile.dataset.rotation = `${rotation}`;
-    tile.style.rotate = `${rotation}deg`;
+    if (tile) turn(tile);
   });
 </script>
