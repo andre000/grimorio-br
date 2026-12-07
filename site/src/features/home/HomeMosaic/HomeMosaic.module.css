@@ -219,6 +219,10 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
   .card:hover > :first-child { transform: translateY(-4px) rotate(-1deg); }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .card:active > :first-child { transform: translateY(-1px) scale(0.98); transition-duration: 90ms; }
+}
+
 .card strong {
   font-family: var(--font-display);
   line-height: 1.15;

@@ -174,9 +174,14 @@
   font-weight: 700;
   box-shadow: var(--shadow-card);
   cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .showResults:hover { background: var(--color-green-deep); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .showResults:active { transform: scale(0.97); transition-duration: 90ms; }
+}
 
 @media (min-width: 52rem) {
   .showResults { display: none; }
