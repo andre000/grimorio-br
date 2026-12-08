@@ -55,6 +55,13 @@ export function rearrange(list: HTMLElement, before: Map<string, DOMRect>) {
   }
 }
 
+export function popIn(items: HTMLElement[]) {
+  if (reducedMotion.matches) return;
+  for (const item of items) {
+    item.animate([{ opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1 }], { duration: 160, easing: ease });
+  }
+}
+
 export function announce(element: HTMLElement, text: string) {
   if (element.textContent === text) return;
   element.textContent = text;

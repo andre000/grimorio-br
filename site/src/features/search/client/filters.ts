@@ -1,5 +1,6 @@
 import { cloneTemplate, find } from "./dom.ts";
 import { activeCountLabel } from "./messages.ts";
+import { popIn } from "./motion.ts";
 import { normalize } from "./normalize.ts";
 import type { FilterCounts, FilterSelection } from "./pagefind.ts";
 
@@ -154,8 +155,14 @@ export function createFilters(
     }
   }
 
+  let shownFilters: Set<string> | undefined;
+
   function renderActive() {
     const filters = active();
+    const previous = shownFilters;
+    const current = new Set<string>();
+    shownFilters = current;
+    const added: HTMLElement[] = [];
     find(root, "search-active").hidden = filters.length === 0;
     const badge = find(root, "search-filter-count");
     badge.hidden = filters.length === 0;
@@ -172,9 +179,13 @@ export function createFilters(
           remove(groupName, value);
           onChange(index);
         });
+        const key = `${groupName}:${value}`;
+        current.add(key);
+        if (previous && !previous.has(key)) added.push(item);
         return item;
       }),
     );
+    popIn(added);
   }
 
   return { active, clear, renderActive, selection, updateCounts };
