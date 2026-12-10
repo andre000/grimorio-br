@@ -2,7 +2,6 @@
 titulo: 3D&T
 tipo: livro-basico
 sistema: 3det
-pais_de_origem: BR
 autores: [marcelo-cassaro]
 generos: [super-herois]
 edicoes:

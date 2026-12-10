@@ -2,7 +2,6 @@
 titulo: Pacha
 tipo: livro-basico
 sistema: pacha
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [ficcao-cientifica]
 edicoes:

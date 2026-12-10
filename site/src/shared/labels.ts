@@ -1,7 +1,6 @@
 import type { Access } from "#reader";
 
 const languages = new Intl.DisplayNames("pt-BR", { type: "language", fallback: "code" });
-const regions = new Intl.DisplayNames("pt-BR", { type: "region", fallback: "code" });
 
 function displayName(names: Intl.DisplayNames, code: string): string {
   try {
@@ -14,10 +13,6 @@ function displayName(names: Intl.DisplayNames, code: string): string {
 
 export function languageName(code: string): string {
   return displayName(languages, code);
-}
-
-export function countryName(code: string): string {
-  return displayName(regions, code);
 }
 
 export function sourceName(url: string): string {

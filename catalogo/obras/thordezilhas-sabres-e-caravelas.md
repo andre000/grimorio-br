@@ -2,7 +2,6 @@
 titulo: Thordezilhas Sabres & Caravelas
 tipo: livro-basico
 sistema: vanguarda
-pais_de_origem: BR
 autores: [luiz-claudio-goncalves]
 generos: [fantasia, folclore-brasileiro]
 edicoes:

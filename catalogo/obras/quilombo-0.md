@@ -2,7 +2,6 @@
 titulo: Quilombo 0
 tipo: livro-basico
 sistema: quilombo-0
-pais_de_origem: BR
 autores: [lucas-nascimento]
 generos: [ficcao-cientifica]
 edicoes:

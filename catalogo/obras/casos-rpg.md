@@ -2,7 +2,6 @@
 titulo: Casos RPG
 tipo: livro-basico
 sistema: casos-rpg
-pais_de_origem: BR
 autores: [rodrigo-fonseca]
 generos: [misterio]
 edicoes:

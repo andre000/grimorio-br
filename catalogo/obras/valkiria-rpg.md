@@ -2,7 +2,6 @@
 titulo: Valkíria RPG
 tipo: livro-basico
 sistema: valkiria-rpg
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [pos-apocaliptico]
 edicoes:

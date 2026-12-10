@@ -2,7 +2,6 @@
 titulo: Muralhas de Jericó
 tipo: livro-basico
 sistema: muralhas-de-jerico
-pais_de_origem: BR
 autores: [fabio-campelo-teixeira]
 generos: [ficcao-cientifica]
 edicoes:

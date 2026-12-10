@@ -1,6 +1,5 @@
 ---
 import type { Work } from "#reader";
-import { countryName } from "#shared/labels.ts";
 import CoverPlaceholder from "#shared/components/CoverPlaceholder/CoverPlaceholder.astro";
 import PersonLinks from "../PersonLinks/PersonLinks.astro";
 import WhereToFind from "../WhereToFind/WhereToFind.astro";
@@ -31,9 +30,6 @@ const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a
         <li><a class={styles.chipStrong} href={searchFor("Tipo", work.category.name)}>{work.category.name}</a></li>
         {work.genres.map((genre) => <li><a href={genresWithPage.includes(genre.slug) ? `/generos/${genre.slug}/` : searchFor("Gênero", genre.name)}>{genre.name}</a></li>)}
         <li><a href={`/sistemas/${work.system.slug}/`}>{work.system.name}</a></li>
-        {work.isForeignWork && (
-          <li><a href={searchFor("Origem", "Estrangeira")}>Obra estrangeira · {countryName(work.originCountry)}</a></li>
-        )}
       </ul>
       <h1 class={styles.title} data-morph-work-title={work.slug}>{work.title}</h1>
       <p class={styles.meta} data-pagefind-ignore>

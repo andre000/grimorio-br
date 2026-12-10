@@ -2,7 +2,6 @@
 titulo: Título da Obra
 tipo: livro-basico
 sistema: nome-do-sistema
-pais_de_origem: BR
 autores: [nome-da-pessoa]
 generos: [fantasia, folclore-brasileiro]
 edicoes:

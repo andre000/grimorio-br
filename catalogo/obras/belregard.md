@@ -2,7 +2,6 @@
 titulo: Belregard
 tipo: livro-basico
 sistema: cronicas-rpg
-pais_de_origem: BR
 autores: [jefferson-neves, rafao-araujo]
 generos: [horror, fantasia]
 edicoes:

@@ -2,7 +2,6 @@
 titulo: BREU
 tipo: livro-basico
 sistema: breu
-pais_de_origem: BR
 autores: [diego-bassinello, rafao-araujo]
 generos: [fantasia]
 edicoes:

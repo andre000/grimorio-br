@@ -2,7 +2,6 @@
 titulo: OPERA RPG
 tipo: livro-basico
 sistema: opera
-pais_de_origem: BR
 autores: [leonardo-a-de-andrade, rogerio-de-mello-godoy]
 edicoes:
   - ano: 2004

@@ -2,7 +2,6 @@
 titulo: Amores da Vila do Caju
 tipo: livro-basico
 sistema: fortuna
-pais_de_origem: BR
 autores: [jorge-valpacos]
 edicoes:
   - ano: 2022

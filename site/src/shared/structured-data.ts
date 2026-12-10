@@ -53,9 +53,6 @@ export function workData(work: Work, site: URL): object {
         url: absolute(`/editoras/${edition.publisher.slug}/`, site),
       },
       ...(edition.isbn ? { isbn: edition.isbn } : {}),
-      ...(edition.translators.length > 0
-        ? { translator: edition.translators.map((translator) => personRef(translator, site)) }
-        : {}),
     })),
   };
 }

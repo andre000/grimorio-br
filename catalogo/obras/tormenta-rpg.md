@@ -2,7 +2,6 @@
 titulo: Tormenta RPG
 tipo: livro-basico
 sistema: tormenta-rpg
-pais_de_origem: BR
 autores: [marcelo-cassaro, rogerio-saladino, j-m-trevisan, guilherme-dei-svaldi, gustavo-brauner, leonel-caldela]
 generos: [fantasia]
 edicoes:

@@ -8,12 +8,12 @@ web
 
 ## Users
 
-- **Jogadores e mestres** que querem descobrir quais RPGs existem em português, de quem são e onde encontrar cada Edição. Consultam no computador e no celular, às vezes durante a sessão ou numa loja.
+- **Jogadores e mestres** que querem descobrir quais RPGs brasileiros existem, de quem são e onde encontrar cada Edição. Consultam no computador e no celular, às vezes durante a sessão ou numa loja.
 - **Pesquisadores e comunidade** que estudam o acervo e a memória do RPG nacional: histórico de Edições, Editoras, Pessoas e décadas.
 
 ## Product Purpose
 
-Catálogo aberto e sem fins lucrativos de RPGs brasileiros e de Edições publicadas em português. Resolve a informação espalhada entre lojas, redes sociais e sites de editoras, oferecendo um lugar único e neutro para consulta. Sucesso é alguém achar rápido uma Obra e saber onde encontrá-la, e um pesquisador conseguir reconstruir a história de publicação de uma Obra.
+Catálogo aberto e sem fins lucrativos de RPGs brasileiros. Resolve a informação espalhada entre lojas, redes sociais e sites de editoras, oferecendo um lugar único e neutro para consulta. Sucesso é alguém achar rápido uma Obra e saber onde encontrá-la, e um pesquisador conseguir reconstruir a história de publicação de uma Obra.
 
 ## Positioning
 

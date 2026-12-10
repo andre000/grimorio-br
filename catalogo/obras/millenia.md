@@ -2,7 +2,6 @@
 titulo: Millenia
 tipo: livro-basico
 sistema: millenia
-pais_de_origem: BR
 autores: [paulo-vicente-alves, ygor-moraes]
 generos: [ficcao-cientifica]
 edicoes:

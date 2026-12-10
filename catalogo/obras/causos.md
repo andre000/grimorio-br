@@ -2,7 +2,6 @@
 titulo: Causos RPG
 tipo: livro-basico
 sistema: causos
-pais_de_origem: BR
 autores: [jorge-valpacos, diego-bernard]
 generos: [folclore-brasileiro, misterio]
 edicoes:

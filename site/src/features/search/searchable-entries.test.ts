@@ -6,7 +6,7 @@ describe("searchableEntries", () => {
     const entries = searchableEntries({
       works: [],
       publishers: [{ slug: "dp", name: "Dragão de Papel", notes: "", editions: [] }],
-      people: [{ slug: "ana", name: "Ana", notes: "", authoredWorks: [], translatedEditions: [] }],
+      people: [{ slug: "ana", name: "Ana", notes: "", authoredWorks: [] }],
       systems: [{ slug: "d20", name: "D20", notes: "", works: [] }],
     });
     expect(entries).toEqual([

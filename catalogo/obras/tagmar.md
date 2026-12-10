@@ -2,7 +2,6 @@
 titulo: Tagmar
 tipo: livro-basico
 sistema: tagmar
-pais_de_origem: BR
 autores: [marcelo-rodrigues, ygor-moraes, julio-augusto-cezar-junior, leonardo-nahoum]
 generos: [fantasia]
 edicoes:

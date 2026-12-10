@@ -2,7 +2,6 @@
 titulo: Mighty Blade
 tipo: livro-basico
 sistema: mighty-blade
-pais_de_origem: BR
 autores: [luciano-abel, tiago-junges, domenico-gay]
 generos: [fantasia]
 edicoes:

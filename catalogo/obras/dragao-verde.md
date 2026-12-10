@@ -2,7 +2,6 @@
 titulo: Dragão Verde
 tipo: livro-basico
 sistema: dragao-verde
-pais_de_origem: BR
 autores: [worney-almeida-de-souza]
 generos: [fantasia]
 edicoes:

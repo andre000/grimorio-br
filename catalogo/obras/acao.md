@@ -2,7 +2,6 @@
 titulo: Ação!!!
 tipo: livro-basico
 sistema: acao
-pais_de_origem: BR
 autores: [marcelo-cassaro, j-m-trevisan, rogerio-saladino]
 edicoes:
   - ano: 2004

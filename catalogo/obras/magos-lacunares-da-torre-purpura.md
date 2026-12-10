@@ -2,7 +2,6 @@
 titulo: Magos Lacunares da Torre Púrpura
 tipo: livro-basico
 sistema: l-aventure
-pais_de_origem: BR
 autores: [prissilla-souza, jorge-valpacos]
 generos: [fantasia]
 edicoes:

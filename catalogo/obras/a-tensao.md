@@ -2,7 +2,6 @@
 titulo: A Tensão
 tipo: livro-basico
 sistema: a-tensao
-pais_de_origem: BR
 autores: [hiram-alem, jorge-valpacos]
 generos: [ficcao-cientifica]
 edicoes:

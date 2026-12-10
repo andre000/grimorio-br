@@ -2,7 +2,6 @@
 titulo: Assimilação RPG
 tipo: livro-basico
 sistema: assimilacao-rpg
-pais_de_origem: BR
 autores: [rafael-knittel, vinicius-motta]
 generos: [pos-apocaliptico, horror]
 edicoes:

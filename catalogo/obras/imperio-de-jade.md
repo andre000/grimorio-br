@@ -2,7 +2,6 @@
 titulo: Império de Jade
 tipo: livro-basico
 sistema: tormenta-rpg
-pais_de_origem: BR
 autores: [marcelo-cassaro, alvaro-freitas, guilherme-dei-svaldi]
 generos: [fantasia]
 edicoes:

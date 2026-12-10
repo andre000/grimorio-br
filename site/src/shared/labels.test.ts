@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countryName, languageName, sourceName } from "./labels.ts";
+import { languageName, sourceName } from "./labels.ts";
 
 describe("languageName", () => {
   it("names a Portuguese variant with an initial capital", () => {
@@ -9,13 +9,6 @@ describe("languageName", () => {
 
   it("keeps an unknown code as written", () => {
     expect(languageName("xx-??")).toBe("xx-??");
-  });
-});
-
-describe("countryName", () => {
-  it("names a country from its two-letter code", () => {
-    expect(countryName("BR")).toBe("Brasil");
-    expect(countryName("US")).toBe("Estados Unidos");
   });
 });
 

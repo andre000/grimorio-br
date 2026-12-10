@@ -2,7 +2,6 @@
 titulo: Demos Corporation
 tipo: livro-basico
 sistema: demos-corporation
-pais_de_origem: BR
 autores: [tarquinio-teles, mauricio-cassanelo-amaral]
 edicoes:
   - ano: 1995

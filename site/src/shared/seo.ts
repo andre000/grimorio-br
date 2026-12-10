@@ -59,11 +59,8 @@ export function publisherDescription(publisher: Publisher): string {
 }
 
 export function personDescription(person: Person): string {
-  const parts = [
-    person.authoredWorks.length > 0 ? `${person.authoredWorks.length.toLocaleString("pt-BR")} de autoria` : "",
-    person.translatedEditions.length > 0 ? `${person.translatedEditions.length.toLocaleString("pt-BR")} de tradução` : "",
-  ].filter(Boolean);
-  return truncate(`Obras de RPG de ${person.name}${parts.length > 0 ? `: ${joinList(parts)}` : ""}.`);
+  const authored = person.authoredWorks.length;
+  return truncate(`Obras de RPG de ${person.name}${authored > 0 ? `: ${authored.toLocaleString("pt-BR")} de autoria` : ""}.`);
 }
 
 export function systemDescription(system: System): string {

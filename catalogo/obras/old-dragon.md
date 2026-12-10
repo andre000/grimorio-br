@@ -2,7 +2,6 @@
 titulo: Old Dragon
 tipo: livro-basico
 sistema: old-dragon-2
-pais_de_origem: BR
 autores: [antonio-sa-neto, rafael-beltrame]
 generos: [fantasia]
 edicoes:

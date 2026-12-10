@@ -2,7 +2,6 @@
 titulo: "Ohmtar: Guia dos Sete Mundos"
 tipo: cenario
 sistema: dungeons-dragons-4e
-pais_de_origem: BR
 autores: [alexandre-sarmento]
 generos: [fantasia]
 edicoes:

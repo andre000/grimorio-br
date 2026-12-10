@@ -1,6 +1,6 @@
 # Grimório BR
 
-Catálogo aberto e sem fins lucrativos de RPGs brasileiros e de edições publicadas em português. Ele só aponta para fora: não hospeda arquivos.
+Catálogo aberto e sem fins lucrativos de RPGs brasileiros. Ele só aponta para fora: não hospeda arquivos.
 
 ## Linguagem
 
@@ -34,10 +34,6 @@ _Evitar_: Download, baixar, link de compra
 O jeito de acessar uma Edição por um Onde encontrar: loja, editora, gratuito ou acervo.
 _Evitar_: Tipo de link, canal
 
-**Obra estrangeira**:
-Uma Obra criada fora do Brasil.
-_Evitar_: Obra traduzida, importado
-
 ### Pessoas e casas
 
 **Editora**:
@@ -45,13 +41,10 @@ Quem publica uma Edição. Pode ser uma empresa, um coletivo ou a própria pesso
 _Evitar_: Publisher, selo
 
 **Pessoa**:
-Alguém que participa de Obras ou Edições. Uma mesma Pessoa pode ter papéis diferentes em lugares diferentes.
+Alguém que participa de Obras como Autor.
 _Evitar_: Colaborador, contribuidor
 
 **Autor**:
 O papel de uma Pessoa que criou ou co-criou uma Obra.
 _Evitar_: Criador, escritor
 
-**Tradutor**:
-O papel de uma Pessoa que traduziu uma Edição de uma Obra estrangeira para o português.
-_Evitar_: Adaptador, localizador

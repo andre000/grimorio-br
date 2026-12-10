@@ -3,7 +3,7 @@
 <h1 align="center">Grimório BR</h1>
 
 <p align="center">
-  Catálogo aberto e sem fins lucrativos de RPGs brasileiros e de Edições publicadas em português.
+  Catálogo aberto e sem fins lucrativos de RPGs brasileiros.
 </p>
 
 <p align="center">

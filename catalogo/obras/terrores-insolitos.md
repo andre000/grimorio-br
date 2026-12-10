@@ -2,7 +2,6 @@
 titulo: Terrores Insólitos
 tipo: livro-basico
 sistema: terrores-insolitos
-pais_de_origem: BR
 autores: [jorge-valpacos, diego-bernard]
 generos: [horror]
 edicoes:

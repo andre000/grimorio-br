@@ -2,7 +2,6 @@
 titulo: Sacramento RPG
 tipo: livro-basico
 sistema: sacramento-rpg
-pais_de_origem: BR
 autores: [thiago-elias, ramon-mineiro]
 edicoes:
   - ano: 2024

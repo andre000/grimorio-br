@@ -2,7 +2,6 @@
 titulo: Ordem Paranormal RPG
 tipo: livro-basico
 sistema: ordem-paranormal
-pais_de_origem: BR
 autores: [rafael-lange, dan-ramos, guilherme-dei-svaldi, pedro-coimbra, rafael-dei-svaldi, silvia-sala]
 generos: [horror, misterio]
 edicoes:

@@ -2,7 +2,6 @@
 titulo: Sob a Sombra dos Chifres
 tipo: livro-basico
 sistema: solo10
-pais_de_origem: BR
 autores: [jefferson-neves]
 generos: [horror, fantasia]
 edicoes:

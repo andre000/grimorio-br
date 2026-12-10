@@ -2,7 +2,6 @@
 titulo: A Lenda do Dragão de Fogo
 tipo: livro-basico
 sistema: a-lenda-do-dragao-de-fogo
-pais_de_origem: BR
 autores: [nina-bichara, thiago-rosa]
 generos: [fantasia]
 edicoes:

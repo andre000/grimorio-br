@@ -2,7 +2,6 @@
 titulo: Invasão
 tipo: livro-basico
 sistema: daemon
-pais_de_origem: BR
 autores: [marcelo-cassaro, marcelo-del-debbio]
 generos: [ficcao-cientifica]
 edicoes:

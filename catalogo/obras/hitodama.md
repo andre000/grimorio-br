@@ -2,7 +2,6 @@
 titulo: Hitodama - A Jornada das Almas
 tipo: livro-basico
 sistema: hitodama
-pais_de_origem: BR
 autores: [alexsander-silva-de-araujo]
 generos: [fantasia]
 edicoes:

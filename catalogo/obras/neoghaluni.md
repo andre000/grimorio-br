@@ -2,7 +2,6 @@
 titulo: NeoGhaluni
 tipo: livro-basico
 sistema: neoghaluni
-pais_de_origem: BR
 autores: [diego-bernard, jorge-valpacos]
 generos: [fantasia]
 edicoes:

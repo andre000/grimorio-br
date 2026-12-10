@@ -2,7 +2,6 @@
 titulo: 3DeT Victory
 tipo: livro-basico
 sistema: 3det-victory
-pais_de_origem: BR
 autores: [marcelo-cassaro]
 generos: [super-herois]
 edicoes:

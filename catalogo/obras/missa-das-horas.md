@@ -2,7 +2,6 @@
 titulo: Missa das Horas
 tipo: aventura
 sistema: assimilacao-rpg
-pais_de_origem: BR
 autores: [rafa-reis]
 generos: [pos-apocaliptico]
 edicoes:

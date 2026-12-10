@@ -2,7 +2,6 @@
 titulo: Violentina
 tipo: livro-basico
 sistema: violentina
-pais_de_origem: BR
 autores: [eduardo-caetano]
 edicoes:
   - ano: 2011

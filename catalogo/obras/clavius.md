@@ -2,7 +2,6 @@
 titulo: Clavius
 tipo: livro-basico
 sistema: clavius
-pais_de_origem: BR
 autores: [cristiano-chaves-de-oliveira]
 edicoes:
   - ano: 2004

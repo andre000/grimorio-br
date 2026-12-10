@@ -2,7 +2,6 @@
 titulo: "Déloyal: um jogo narrativo sobre resistência & liberdade"
 tipo: livro-basico
 sistema: deloyal
-pais_de_origem: BR
 autores: [jorge-valpacos, rafao-araujo]
 edicoes:
   - ano: 2016

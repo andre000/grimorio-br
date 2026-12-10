@@ -2,7 +2,6 @@
 titulo: "Ceifadores: vida & morte em jogo"
 tipo: livro-basico
 sistema: l-aventure
-pais_de_origem: BR
 autores: [jorge-valpacos]
 edicoes:
   - ano: 2019

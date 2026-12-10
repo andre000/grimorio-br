@@ -2,7 +2,6 @@
 titulo: Serviço de Manutenção do Domo
 tipo: livro-basico
 sistema: servico-de-manutencao-do-domo
-pais_de_origem: BR
 autores: [jorge-valpacos, luis-oliveira]
 generos: [ficcao-cientifica]
 edicoes:

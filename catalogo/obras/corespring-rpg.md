@@ -2,7 +2,6 @@
 titulo: Corespring RPG
 tipo: livro-basico
 sistema: corespring
-pais_de_origem: BR
 autores: [ariel-nora, matheus-costa]
 generos: [ficcao-cientifica]
 edicoes:

@@ -10,14 +10,9 @@ function count(total: number, one: string, many: string): string {
 const entries = loadCatalog().people.map((person) => ({
   name: person.name,
   href: `/pessoas/${person.slug}/`,
-  detail: [
-    person.authoredWorks.length > 0 && count(person.authoredWorks.length, "Obra", "Obras"),
-    person.translatedEditions.length > 0 && count(person.translatedEditions.length, "tradução", "traduções"),
-  ]
-    .filter(Boolean)
-    .join(" · "),
+  detail: person.authoredWorks.length > 0 ? count(person.authoredWorks.length, "Obra", "Obras") : "",
 }));
 ---
-<Base title="Pessoas" description="Autores, autoras e tradutores de RPG brasileiro e de edições em português.">
-  <EntryIndex title="Pessoas" intro="Quem escreveu ou traduziu as Obras do catálogo." entries={entries} />
+<Base title="Pessoas" description="Autores e autoras de RPG brasileiro.">
+  <EntryIndex title="Pessoas" intro="Quem escreveu as Obras do catálogo." entries={entries} />
 </Base>

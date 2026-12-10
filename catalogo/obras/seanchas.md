@@ -2,7 +2,6 @@
 titulo: SeanchaS
 tipo: livro-basico
 sistema: seanchas
-pais_de_origem: BR
 autores: [jorge-valpacos, jefferson-neves]
 edicoes:
   - ano: 2018

@@ -2,7 +2,6 @@
 titulo: Angus RPG
 tipo: livro-basico
 sistema: angus-rpg
-pais_de_origem: BR
 autores: [orlando-paes-filho]
 edicoes:
   - ano: 2004

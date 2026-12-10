@@ -1,12 +1,12 @@
 # Como contribuir com o Grimório BR
 
-O Grimório BR é um catálogo aberto de RPGs brasileiros e de Edições publicadas em português. Ele só aponta para fora: guarda informações e links, nunca arquivos.
+O Grimório BR é um catálogo aberto de RPGs brasileiros. Ele só aponta para fora: guarda informações e links, nunca arquivos.
 
 Você não precisa saber programar para contribuir. Cada Obra é um arquivo de texto, e você edita esse arquivo direto pelo site do GitHub.
 
 ## O que entra no catálogo
 
-- Obras brasileiras e Obras estrangeiras que tenham ao menos uma Edição em português.
+- Obras brasileiras que tenham ao menos uma Edição em português.
 - Links para onde encontrar cada Edição: lojas, sites de editoras, páginas gratuitas e acervos.
 
 ## O que não entra
@@ -14,6 +14,7 @@ Você não precisa saber programar para contribuir. Cada Obra é um arquivo de t
 - PDFs, imagens de capa ou qualquer arquivo de terceiros.
 - Links para cópias não autorizadas.
 - Obras sem nenhuma Edição em português.
+- Obras criadas fora do Brasil, mesmo que tenham tradução em português.
 
 ## As palavras que usamos
 
@@ -27,8 +28,7 @@ Você não precisa saber programar para contribuir. Cada Obra é um arquivo de t
 | **Gênero** | A ambientação ou o tema da Obra: fantasia, folclore brasileiro, horror… Uma Obra pode ter vários. A lista fica em `catalogo/generos.yml`. |
 | **Sistema** | O conjunto de regras que a Obra usa. |
 | **Editora** | Quem publica uma Edição. |
-| **Pessoa** | Alguém que participa de Obras, como **Autor** ou como **Tradutor**. |
-| **Obra estrangeira** | Uma Obra criada fora do Brasil. |
+| **Pessoa** | Alguém que participa de Obras como **Autor**. |
 
 O glossário completo está em [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -71,7 +71,6 @@ Para citar uma Editora, Pessoa ou Sistema dentro de uma Obra, use o nome do arqu
 | `titulo` | sim | `Lâmina de Cobre` | |
 | `tipo` | sim | `livro-basico` | Um dos valores de `catalogo/tipos.yml`. |
 | `sistema` | sim | `regras-de-cobre` | O nome do arquivo em `catalogo/sistemas/`. |
-| `pais_de_origem` | sim | `BR` | O código de 2 letras do país, em maiúsculas: `BR`, `US`, `FR`. |
 | `autores` | sim | `[ana-lima, bruno-reis]` | Ao menos uma Pessoa. |
 | `generos` | não | `[fantasia, folclore-brasileiro]` | Valores de `catalogo/generos.yml`. Falta um Gênero? Proponha no mesmo pull request, acrescentando-o ao arquivo. |
 | `edicoes` | sim | | Ao menos uma Edição, e ao menos uma delas em português. |
@@ -85,7 +84,6 @@ O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
 | `ano` | sim | `1995` | |
 | `idioma` | sim | `pt-BR` | Para português, use um código que comece com `pt`, como `pt-BR` ou `pt-PT`. |
 | `editora` | sim | `dragao-de-papel` | O nome do arquivo em `catalogo/editoras/`. |
-| `tradutores` | não | `[carla-souza]` | **Só em Obra estrangeira.** |
 | `numero` | não | `2` | O número da edição: `2` para "2ª edição". Começa em 1. |
 | `isbn` | não | `978-85-7522-123-4` | 10 ou 13 dígitos; o de 10 pode terminar em `X`. Use hífens entre os dígitos ou escreva entre aspas (`"9788575221234"`): sem isso, o zero do começo se perde. |
 | `notas` | não | `Revisada e ampliada.` | Um comentário curto sobre esta Edição. |
@@ -100,10 +98,6 @@ O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
 | `verificado_em` | sim | `2026-11-25` | A data em que você abriu o link, no formato `AAAA-MM-DD`. |
 | `estado` | sim | `ok` | `ok` ou `quebrado`. |
 | `notas` | não | `Só PDF` | Poucas palavras que aparecem no título do link. Use quando a Edição tem dois links da mesma modalidade no mesmo site, para dizer o que muda entre eles. |
-
-### Obra estrangeira
-
-Use [`catalogo/modelos/obra-estrangeira.md`](catalogo/modelos/obra-estrangeira.md). A diferença é o `pais_de_origem` e o campo `tradutores` na Edição em português.
 
 ## Adicionar uma Edição
 
@@ -162,7 +156,7 @@ redes:
 
 Só perfis públicos usados para o trabalho. Nada de perfil pessoal ou privado.
 
-Antes de criar, procure na pasta se já existe. Uma mesma Pessoa pode ser Autor de uma Obra e Tradutor de outra: ela tem um arquivo só.
+Antes de criar, procure na pasta se já existe. Uma Pessoa tem um arquivo só, mesmo que seja Autor de várias Obras.
 
 ## Quando a validação recusa
 
@@ -192,8 +186,6 @@ As recusas mais comuns:
 | `Editora 'x' não existe. Confira a grafia ou cadastre em editoras/x.md.` | Corrija o nome. Se a Editora for nova, cadastre-a. O mesmo vale para Pessoa e Sistema. |
 | `A Obra precisa de ao menos uma Edição em português.` | O catálogo só aceita Obras com Edição em português. |
 | `A Obra precisa de ao menos um Autor.` | Preencha `autores` com ao menos uma Pessoa. |
-| `Use o código de 2 letras do país.` | Escreva `BR`, `US`, `FR`… em maiúsculas, não o nome do país. |
-| `Só Edição de Obra estrangeira tem Tradutor.` | Tire o `tradutores` ou confira o `pais_de_origem`. |
 | `Use só letras minúsculas sem acento, números e hífens.` | Renomeie o arquivo. |
 | `O bloco entre --- não é YAML válido` | Confira o recuo e os dois-pontos. Copiar o modelo de novo ajuda. |
 

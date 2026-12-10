@@ -19,8 +19,6 @@ function work(overrides: Partial<Work> = {}): Work {
     category: { slug: "livro-basico", name: "Livro básico" },
     system: { slug: "3det", name: "3D&T" },
     genres: [{ slug: "fantasia", name: "Fantasia" }],
-    originCountry: "BR",
-    isForeignWork: false,
     decades: [1990],
     authors: [{ slug: "marcelo-cassaro", name: "Marcelo Cassaro" }],
     notes: "RPG de anime.",
@@ -29,14 +27,12 @@ function work(overrides: Partial<Work> = {}): Work {
         year: 1994,
         language: "pt-BR",
         publisher: { slug: "daemon", name: "Daemon" },
-        translators: [],
         whereToFind: [],
       },
       {
         year: 2024,
         language: "pt-BR",
         publisher: { slug: "jambo", name: "Jambo" },
-        translators: [{ slug: "ana", name: "Ana" }],
         isbn: "978-65-88634-82-0",
         whereToFind: [],
       },
@@ -92,14 +88,10 @@ describe("workData", () => {
       publisher: { "@type": "Organization", name: "Daemon", url: "https://grimoriobr.com/editoras/daemon/" },
     });
     expect(data.workExample[1].isbn).toBe("978-65-88634-82-0");
-    expect(data.workExample[1].translator).toEqual([
-      { "@type": "Person", name: "Ana", url: "https://grimoriobr.com/pessoas/ana/" },
-    ]);
   });
 
-  it("leaves out isbn and translator when the Edição has none", () => {
+  it("leaves out isbn when the Edição has none", () => {
     expect(data.workExample[0]).not.toHaveProperty("isbn");
-    expect(data.workExample[0]).not.toHaveProperty("translator");
   });
 });
 
@@ -117,7 +109,6 @@ describe("publisherData and personData", () => {
     notes: "",
     socialLinks: [],
     authoredWorks: [],
-    translatedEditions: [],
   };
 
   it("describes an Editora as an Organization with its social links", () => {

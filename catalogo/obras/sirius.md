@@ -2,7 +2,6 @@
 titulo: SiRIUS
 tipo: livro-basico
 sistema: sirius
-pais_de_origem: BR
 autores: [rogerio-mendes]
 edicoes:
   - ano: 2002

@@ -2,7 +2,6 @@
 titulo: O Legado RPG
 tipo: livro-basico
 sistema: o-legado-rpg
-pais_de_origem: BR
 autores: [ph-autarquia, felipe-alvin]
 generos: [fantasia]
 edicoes:

@@ -2,7 +2,6 @@
 titulo: Lições RPG
 tipo: livro-basico
 sistema: licoes-rpg
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [fantasia]
 edicoes:

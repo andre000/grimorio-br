@@ -2,7 +2,6 @@
 titulo: Skyfall RPG
 tipo: livro-basico
 sistema: skyfall
-pais_de_origem: BR
 autores: [pedro-coimbra, silvia-sala]
 generos: [fantasia]
 edicoes:

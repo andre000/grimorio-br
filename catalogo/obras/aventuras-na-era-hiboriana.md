@@ -2,7 +2,6 @@
 titulo: Aventuras na Era Hiboriana RPG
 tipo: livro-basico
 sistema: aventuras-na-era-hiboriana
-pais_de_origem: BR
 autores: [j-m-pimentel, bruno-sathler]
 generos: [fantasia]
 edicoes:

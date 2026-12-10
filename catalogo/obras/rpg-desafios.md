@@ -2,7 +2,6 @@
 titulo: RPG Desafios
 tipo: livro-basico
 sistema: rpg-desafios
-pais_de_origem: BR
 autores: [renata-brasil-araujo]
 edicoes:
   - ano: 2009

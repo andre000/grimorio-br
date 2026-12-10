@@ -2,7 +2,6 @@
 titulo: O Bonde Fantástico
 tipo: livro-basico
 sistema: powered-by-the-apocalypse
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [fantasia]
 edicoes:

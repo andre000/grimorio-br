@@ -2,7 +2,6 @@
 titulo: "Pesadelos Terríveis: Beladona RPG"
 tipo: livro-basico
 sistema: pesadelos-terriveis
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [horror]
 edicoes:

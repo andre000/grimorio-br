@@ -2,7 +2,6 @@
 titulo: Asas da Vizinhança
 tipo: livro-basico
 sistema: asas-da-vizinhanca
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [fantasia]
 edicoes:

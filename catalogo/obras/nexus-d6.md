@@ -2,7 +2,6 @@
 titulo: Nexus D6
 tipo: livro-basico
 sistema: nexus-d6
-pais_de_origem: BR
 autores: [joao-carlos-lucena]
 generos: [fantasia]
 edicoes:

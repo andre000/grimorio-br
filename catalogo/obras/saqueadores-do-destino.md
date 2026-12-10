@@ -2,7 +2,6 @@
 titulo: Saqueadores do Destino
 tipo: livro-basico
 sistema: saqueadores-do-destino
-pais_de_origem: BR
 autores: [jorge-valpacos, jefferson-neves]
 generos: [fantasia]
 edicoes:

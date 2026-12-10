@@ -2,7 +2,6 @@
 titulo: Arquivos Paranormais
 tipo: livro-basico
 sistema: l-aventure
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [horror, misterio]
 edicoes:

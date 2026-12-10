@@ -17,7 +17,6 @@ Cada dado vem com a sua fonte. O que não tem fonte vai para as dúvidas, com o 
 - **Ano da Edição:** o ano em que a Edição saiu. Ano de financiamento, de pré-venda ou de anúncio vai para as dúvidas, nunca para o campo.
 - **ISBN:** só quando a fonte liga aquele ISBN a esta Edição em português.
 - **Autores, Editora, Sistema:** use o nome do arquivo do inventário quando já existir. Quando não existir, proponha um nome de arquivo novo e diga que é novo.
-- **Tradutores:** só em Obra estrangeira, só com fonte.
 - **Gêneros:** os de `generos.yml` que a fonte sustenta. Um Gênero que falta vira proposta nas dúvidas.
 - **Onde encontrar:** abra cada link. Ele entra quando carrega e mostra esta Edição, sempre com `estado: ok`. Cada modalidade tem um dono certo:
   - `loja`: uma loja que vende a Edição, nova ou usada.
@@ -32,7 +31,7 @@ Cada dado vem com a sua fonte. O que não tem fonte vai para as dúvidas, com o 
 - **Edições:** uma Obra leva todas as Edições em português que você achar com fonte, não só uma. No modo somar-edicao, leia o arquivo existente e traga só as Edições e os links que ainda não estão nele, sem os campos da Obra. Se não houver nada novo, diga isso.
 - **Nome ambíguo:** se o nome serve para mais de uma Obra, liste as opções com uma fonte para cada e pare de pesquisar essa Obra. Versões do jogo com regras diferentes são Obras diferentes, como `tormenta-rpg.md` e `tormenta20.md`. Reimpressão ou revisão das mesmas regras é uma Edição da mesma Obra.
 
-Em Obra estrangeira, só entram as Edições em português.
+Obra criada fora do Brasil não entra no catálogo, mesmo com tradução em português: avise nas dúvidas e pare.
 
 ## O rascunho
 
@@ -47,7 +46,6 @@ Campos da Obra:
 - titulo: <valor> — <url>
 - tipo: <valor> — <url>
 - sistema: <slug> (existente | novo) — <url>
-- pais_de_origem: <valor> — <url>
 - autores: <slug> (existente | novo), ... — <url>
 - generos: <valor>, ... — <url>
 - notas: <frase> — <url>
@@ -56,7 +54,7 @@ Edição <n>:
 - ano: <valor> — <url>
 - idioma: <valor> — <url>
 - editora: <slug> (existente | novo) — <url>
-- numero / isbn / tradutores / notas: <valor> — <url>
+- numero / isbn / notas: <valor> — <url>
 - onde_encontrar:
   - <url> | <modalidade> | aberto em <data> | notas: <valor>
 

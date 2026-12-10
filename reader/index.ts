@@ -14,12 +14,6 @@ const referenceLabels: Record<ReferenceKind, string> = {
   people: "Pessoa",
   systems: "Sistema",
 };
-const homeCountry = "BR";
-
-function isForeign(originCountry: unknown): boolean {
-  return originCountry !== homeCountry;
-}
-
 const whereToFindSchema = z.strictObject({
   url: z.url({ protocol: /^https?$/ }),
   modalidade: z.enum(accessOptions),
@@ -88,7 +82,6 @@ function createEditionSchema(known: KnownSlugs) {
       .max(lastYear, yearMessage),
     idioma: z.string(),
     editora: referenceTo(known, "publishers"),
-    tradutores: z.array(referenceTo(known, "people")).optional(),
     numero: z.int().min(1, "O número da edição começa em 1.").optional(),
     isbn: isbnSchema.optional(),
     notas: z.string().optional(),
@@ -107,7 +100,6 @@ function createWorkSchema(lists: FixedLists, known: KnownSlugs) {
         .refine((genres) => new Set(genres).size === genres.length, "Há Gênero repetido na lista.")
         .optional(),
       sistema: referenceTo(known, "systems"),
-      pais_de_origem: z.string().regex(/^[A-Z]{2}$/, "Use o código de 2 letras do país. Ex.: BR, US, FR."),
       autores: z
         .array(referenceTo(known, "people"))
         .min(1, "A Obra precisa de ao menos um Autor."),
@@ -117,22 +109,7 @@ function createWorkSchema(lists: FixedLists, known: KnownSlugs) {
           editions.some((edition) => typeof edition?.idioma !== "string" || /^pt(-|$)/.test(edition.idioma)),
         { message: "A Obra precisa de ao menos uma Edição em português.", when: () => true },
       ),
-    })
-    .superRefine(
-      (work, ctx) => {
-        if (isForeign(work.pais_de_origem) || !Array.isArray(work.edicoes)) return;
-        work.edicoes.forEach((edition, index) => {
-          if (Array.isArray(edition?.tradutores) && edition.tradutores.length > 0) {
-            ctx.addIssue({
-              code: "custom",
-              path: ["edicoes", index, "tradutores"],
-              message: "Só Edição de Obra estrangeira tem Tradutor.",
-            });
-          }
-        });
-      },
-      { when: () => true },
-    );
+    });
 }
 
 type WorkSchema = ReturnType<typeof createWorkSchema>;
@@ -155,7 +132,6 @@ export type Edition = {
   year: number;
   language: string;
   publisher: NamedRef;
-  translators: NamedRef[];
   number?: number;
   isbn?: string;
   notes?: string;
@@ -168,8 +144,6 @@ export type Work = {
   category: NamedRef;
   system: NamedRef;
   genres: NamedRef[];
-  originCountry: string;
-  isForeignWork: boolean;
   decades: number[];
   authors: NamedRef[];
   notes: string;
@@ -188,7 +162,7 @@ type NamedEntry = NamedRef & { notes: string; source?: string; socialLinks: Soci
 
 export type Publisher = NamedEntry & { editions: EditionSummary[] };
 
-export type Person = NamedEntry & { authoredWorks: WorkRef[]; translatedEditions: EditionSummary[] };
+export type Person = NamedEntry & { authoredWorks: WorkRef[] };
 
 export type System = NamedEntry & { works: WorkRef[] };
 
@@ -339,8 +313,6 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
       category: { slug: raw.tipo, name: names.categories[raw.tipo] as string },
       system: { slug: raw.sistema, name: names.systems[raw.sistema] as string },
       genres: refsTo(raw.generos ?? [], names.genres),
-      originCountry: raw.pais_de_origem,
-      isForeignWork: isForeign(raw.pais_de_origem),
       decades: decadesOf(raw.edicoes.map((edition) => edition.ano)),
       authors: refsTo(raw.autores, names.people),
       notes: entry.body.trim(),
@@ -348,7 +320,6 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
         year: edition.ano,
         language: edition.idioma,
         publisher: { slug: edition.editora, name: names.publishers[edition.editora] as string },
-        translators: refsTo(edition.tradutores ?? [], names.people),
         ...(edition.numero !== undefined && { number: edition.numero }),
         ...(edition.isbn !== undefined && { isbn: edition.isbn }),
         ...(edition.notas !== undefined && { notes: edition.notas }),
@@ -402,9 +373,6 @@ function toPerson(entry: NamedEntry, works: Work[]): Person {
       .filter((work) => work.authors.some((author) => author.slug === entry.slug))
       .map(workRef)
       .sort(byTitle),
-    translatedEditions: summarizeEditions(works, (edition) =>
-      edition.translators.some((translator) => translator.slug === entry.slug),
-    ),
   };
 }
 

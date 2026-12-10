@@ -2,7 +2,6 @@
 titulo: Trevas
 tipo: livro-basico
 sistema: daemon
-pais_de_origem: BR
 autores: [marcelo-del-debbio, norson-botrel]
 generos: [horror]
 edicoes:

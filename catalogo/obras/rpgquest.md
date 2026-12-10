@@ -2,7 +2,6 @@
 titulo: RPGQuest
 tipo: livro-basico
 sistema: rpgquest
-pais_de_origem: BR
 autores: [norson-botrel]
 generos: [fantasia]
 edicoes:

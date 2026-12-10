@@ -2,7 +2,6 @@
 titulo: Herdeiros dos Antigos
 tipo: livro-basico
 sistema: herdeiros-dos-antigos
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [horror]
 edicoes:

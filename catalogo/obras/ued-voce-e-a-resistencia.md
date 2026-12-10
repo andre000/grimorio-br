@@ -2,7 +2,6 @@
 titulo: UED – Você é a Resistência
 tipo: livro-basico
 sistema: ued-voce-e-a-resistencia
-pais_de_origem: BR
 autores: [fabiano-saccol, julio-matos]
 generos: [ficcao-cientifica, pos-apocaliptico]
 edicoes:

@@ -2,7 +2,6 @@
 titulo: "Encantos: amizade, magia e aventura"
 tipo: livro-basico
 sistema: l-aventure
-pais_de_origem: BR
 autores: [jorge-valpacos]
 generos: [fantasia]
 edicoes:

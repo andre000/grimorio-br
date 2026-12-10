@@ -2,15 +2,13 @@ import { describe, expect, it } from "vitest";
 import type { NamedRef, Work } from "#reader";
 import { decadePages, genrePages, listIntro } from "./lists.ts";
 
-function work(slug: string, genres: NamedRef[], editions: [number, string][], isForeignWork = false): Work {
+function work(slug: string, genres: NamedRef[], editions: [number, string][]): Work {
   return {
     slug,
     title: slug,
     category: { slug: "livro-basico", name: "Livro básico" },
     system: { slug: "s", name: "S" },
     genres,
-    originCountry: isForeignWork ? "US" : "BR",
-    isForeignWork,
     decades: [...new Set(editions.map(([year]) => Math.floor(year / 10) * 10))],
     authors: [],
     notes: "",
@@ -18,7 +16,6 @@ function work(slug: string, genres: NamedRef[], editions: [number, string][], is
       year,
       language: "pt-BR",
       publisher: { slug: publisher, name: publisher },
-      translators: [],
       whereToFind: [],
     })),
   };
@@ -73,22 +70,6 @@ describe("listIntro", () => {
 
   it("counts Obras, years and Editoras", () => {
     expect(listIntro(national, "RPGs de horror")).toBe("3 RPGs de horror publicados no Brasil entre 1994 e 2025, de 2 editoras.");
-  });
-
-  it("mentions foreign Obras when there are any", () => {
-    const works = [...national, work("d", [horror], [[2000, "Devir"]], true)];
-    expect(listIntro(works, "RPGs de horror")).toBe(
-      "4 RPGs de horror publicados no Brasil entre 1994 e 2025, de 3 editoras. Inclui obras nacionais e edições em português de jogos estrangeiros.",
-    );
-  });
-
-  it("does not mention national Obras when all of them are foreign", () => {
-    const works = [
-      work("a", [], [[2000, "Devir"]], true),
-      work("b", [], [[2001, "Devir"]], true),
-      work("c", [], [[2002, "Devir"]], true),
-    ];
-    expect(listIntro(works, "RPGs")).toBe("3 RPGs publicados no Brasil entre 2000 e 2002, de 1 editora.");
   });
 
   it("uses a single year when all Edições share it", () => {

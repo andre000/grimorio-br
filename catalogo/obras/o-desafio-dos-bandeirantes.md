@@ -2,7 +2,6 @@
 titulo: "O Desafio dos Bandeirantes: Aventuras na Terra de Santa Cruz"
 tipo: livro-basico
 sistema: o-desafio-dos-bandeirantes
-pais_de_origem: BR
 autores: [carlos-klimick, luiz-eduardo-ricon, flavio-andrade]
 generos: [historico, fantasia, folclore-brasileiro]
 edicoes:

@@ -2,7 +2,6 @@
 titulo: Defensores de Tóquio - Manual 4D&T
 tipo: livro-basico
 sistema: 4det
-pais_de_origem: BR
 autores: [marcelo-cassaro]
 edicoes:
   - ano: 2006

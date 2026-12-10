@@ -28,8 +28,7 @@
 | Gênero | `Genre` |
 | Sistema | `System` |
 | Editora | `Publisher` |
-| Pessoa / Autor / Tradutor | `Person` / `Author` / `Translator` |
-| Obra estrangeira | `ForeignWork` |
+| Pessoa / Autor | `Person` / `Author` |
 | Catálogo / Leitor do catálogo | `Catalog` / `readCatalog` |
 
 ## Agent skills

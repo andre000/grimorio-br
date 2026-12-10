@@ -5,7 +5,6 @@ import Base from "../../layouts/Base.astro";
 import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
 import SectionHeading from "#shared/components/SectionHeading/SectionHeading.astro";
 import WorkGrid from "#shared/components/WorkGrid/WorkGrid.astro";
-import EditionSummaryList from "#shared/components/EditionSummaryList/EditionSummaryList.astro";
 import { loadCatalog } from "#shared/catalog.ts";
 import type { Person } from "#reader";
 
@@ -22,12 +21,6 @@ const works = loadCatalog().works;
     <section class="content">
       <SectionHeading title="Autoria" />
       <WorkGrid works={person.authoredWorks} catalog={works} />
-    </section>
-  )}
-  {person.translatedEditions.length > 0 && (
-    <section class="content">
-      <SectionHeading title="Traduções" />
-      <EditionSummaryList editions={person.translatedEditions} />
     </section>
   )}
 </Base>

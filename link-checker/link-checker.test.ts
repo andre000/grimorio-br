@@ -11,7 +11,6 @@ function edition(year: number, links: WhereToFind[]): Edition {
     year,
     language: "pt-BR",
     publisher: { slug: "dragao-de-papel", name: "Dragão de Papel" },
-    translators: [],
     whereToFind: links,
   };
 }
@@ -23,8 +22,6 @@ function work(slug: string, title: string, editions: Edition[]): Work {
     category: { slug: "livro-basico", name: "Livro básico" },
     system: { slug: "regras-de-cobre", name: "Regras de Cobre" },
     genres: [],
-    originCountry: "BR",
-    isForeignWork: false,
     decades: [],
     authors: [],
     notes: "",

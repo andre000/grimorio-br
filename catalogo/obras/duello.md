@@ -2,7 +2,6 @@
 titulo: Duello
 tipo: livro-basico
 sistema: duello
-pais_de_origem: BR
 autores: [jorge-valpacos]
 edicoes:
   - ano: 2017

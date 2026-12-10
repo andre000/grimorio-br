@@ -2,7 +2,6 @@
 titulo: Abandonai Toda Esperança
 tipo: livro-basico
 sistema: abandonai-toda-esperanca
-pais_de_origem: BR
 autores: [jefferson-neves]
 generos: [horror]
 edicoes:

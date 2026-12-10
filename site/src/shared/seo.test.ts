@@ -17,14 +17,12 @@ function work(overrides: Partial<Work> = {}): Work {
     category: { slug: "livro-basico", name: "Livro básico" },
     system: { slug: "3det", name: "3D&T" },
     genres: [],
-    originCountry: "BR",
-    isForeignWork: false,
     decades: [1990],
     authors: [],
     notes: "",
     editions: [
-      { year: 1998, language: "pt-BR", publisher: { slug: "jambo", name: "Jambo" }, translators: [], whereToFind: [] },
-      { year: 1994, language: "pt-BR", publisher: { slug: "daemon", name: "Daemon" }, translators: [], whereToFind: [] },
+      { year: 1998, language: "pt-BR", publisher: { slug: "jambo", name: "Jambo" }, whereToFind: [] },
+      { year: 1994, language: "pt-BR", publisher: { slug: "daemon", name: "Daemon" }, whereToFind: [] },
     ],
     ...overrides,
   };
@@ -52,7 +50,6 @@ function person(overrides: Partial<Person> = {}): Person {
     notes: "",
     socialLinks: [],
     authoredWorks: [{ slug: "a", title: "A" }, { slug: "b", title: "B" }],
-    translatedEditions: [{ work: { slug: "c", title: "C" }, year: 2000, language: "pt-BR" }],
     ...overrides,
   };
 }
@@ -156,12 +153,8 @@ describe("publisherDescription", () => {
 });
 
 describe("personDescription", () => {
-  it("counts authored Obras and translated Edições", () => {
-    expect(personDescription(person())).toBe("Obras de RPG de Ana: 2 de autoria e 1 de tradução.");
-  });
-
-  it("leaves out translations when there are none", () => {
-    expect(personDescription(person({ translatedEditions: [] }))).toBe("Obras de RPG de Ana: 2 de autoria.");
+  it("counts authored Obras", () => {
+    expect(personDescription(person())).toBe("Obras de RPG de Ana: 2 de autoria.");
   });
 });
 

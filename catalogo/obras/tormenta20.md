@@ -2,7 +2,6 @@
 titulo: Tormenta20
 tipo: livro-basico
 sistema: tormenta20
-pais_de_origem: BR
 autores: [marcelo-cassaro, j-m-trevisan, leonel-caldela, guilherme-dei-svaldi, rafael-dei-svaldi, rogerio-saladino]
 generos: [fantasia]
 edicoes:

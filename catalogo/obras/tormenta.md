@@ -2,7 +2,6 @@
 titulo: Tormenta
 tipo: cenario
 sistema: 3det
-pais_de_origem: BR
 autores: [marcelo-cassaro, rogerio-saladino, j-m-trevisan]
 generos: [fantasia]
 edicoes:

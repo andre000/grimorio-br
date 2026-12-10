@@ -2,7 +2,6 @@
 titulo: Monstros
 tipo: livro-basico
 sistema: monstros
-pais_de_origem: BR
 autores: [artur-vecchi]
 generos: [fantasia]
 edicoes:
