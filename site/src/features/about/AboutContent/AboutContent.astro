@@ -1,16 +1,19 @@
 ---
 import { project } from "#shared/config.ts";
 import { accessDescriptions, accessLabels, accessOrder } from "#shared/labels.ts";
-import AboutMural from "../AboutMural/AboutMural.astro";
+import AboutPoster from "../AboutPoster/AboutPoster.astro";
 import styles from "./AboutContent.module.css";
 ---
 <section class={styles.band}>
   <div class:list={["content", styles.inner]}>
-    <h1 class={styles.title}>Sobre o catálogo</h1>
-    <p class={styles.lead}>
-      O {project.name} é um catálogo aberto e sem fins lucrativos do RPG feito no Brasil e das Edições publicadas em
-      português. Ele junta num lugar só o que existe, de quem é e onde encontrar.
-    </p>
+    <div class={styles.intro}>
+      <h1 class={styles.title}>Sobre o catálogo</h1>
+      <p class={styles.lead}>
+        O {project.name} é um catálogo aberto e sem fins lucrativos do RPG feito no Brasil e das Edições publicadas em
+        português. Ele junta num lugar só o que existe, de quem é e onde encontrar.
+      </p>
+    </div>
+    <AboutPoster />
   </div>
 </section>
 <div class:list={["content", styles.body]}>
@@ -72,7 +75,4 @@ import styles from "./AboutContent.module.css";
       código do site usa a licença MIT.
     </p>
   </section>
-  <div class={styles.mural}>
-    <AboutMural />
-  </div>
 </div>

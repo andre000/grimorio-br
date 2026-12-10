@@ -5,7 +5,22 @@
 
 .inner {
   display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.intro {
+  display: grid;
   gap: var(--space-4);
+}
+
+@media (min-width: 52rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+
+  .inner > :last-child { justify-self: center; }
 }
 
 .title {
@@ -23,25 +38,6 @@
   display: grid;
   gap: var(--space-6);
   padding-top: var(--space-6);
-}
-
-.mural { max-width: 30rem; }
-
-@media (min-width: 60rem) {
-  .body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
-    column-gap: var(--space-7);
-    align-items: start;
-  }
-
-  .body > .section { grid-column: 1; }
-
-  .mural {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-self: stretch;
-    max-width: none;
-  }
 }
 
 .section {
