@@ -1,0 +1,3 @@
+---
+nome: Malditos Goblins
+---
