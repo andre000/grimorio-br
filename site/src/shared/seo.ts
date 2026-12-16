@@ -1,6 +1,7 @@
-import type { Catalog, Person, Publisher, System, Work } from "#reader";
+import type { Catalog, NamedRef, Person, Publisher, System, Work, WorkRef } from "#reader";
 
 const MAX_DESCRIPTION = 160;
+const MAX_TITLE = 48;
 
 export function truncate(text: string, max = MAX_DESCRIPTION): string {
   if (text.length <= max) return text;
@@ -34,10 +35,45 @@ export function homeDescription(catalog: Catalog): string {
   );
 }
 
+function authorList(authors: NamedRef[]): string {
+  const names = authors.map((author) => author.name);
+  return names.length > 2 ? `${names[0]} e outros` : joinList(names);
+}
+
+function titleList(works: WorkRef[], max = 3): string {
+  const titles = works.map((work) => work.title);
+  if (titles.length <= max) return joinList(titles);
+  return `${titles.slice(0, max).join(", ")} e mais ${titles.length - max}`;
+}
+
+function withNotes(text: string, notes: string): string {
+  const sentence = firstSentence(notes);
+  const full = sentence ? `${text} ${sentence}` : text;
+  return full.length <= MAX_DESCRIPTION ? full : truncate(text);
+}
+
+function firstEdition(work: Work) {
+  return [...work.editions].sort((a, b) => a.year - b.year)[0];
+}
+
+export function workTitle(work: Work): string {
+  const kind = work.category.slug === "livro-basico" ? "RPG" : `${lower(work.category.name)} de RPG`;
+  const base = `${work.title}: ${kind}`;
+  const authors = authorList(work.authors);
+  const full = authors ? `${base} de ${authors}` : base;
+  return full.length <= MAX_TITLE ? full : base;
+}
+
 export function workDescription(work: Work): string {
+  const first = firstEdition(work);
   const fromNotes = firstSentence(work.notes);
-  if (fromNotes) return truncate(fromNotes);
-  const first = [...work.editions].sort((a, b) => a.year - b.year)[0];
+  if (fromNotes) {
+    const authors = authorList(work.authors);
+    const publisherIsAuthor = first && work.authors.length === 1 && work.authors[0]?.name === first.publisher.name;
+    const when = first ? ` (${publisherIsAuthor ? first.year : `${first.publisher.name}, ${first.year}`})` : "";
+    const full = `${fromNotes} ${work.category.name}${authors ? ` de ${authors}` : ""}${when}.`;
+    return full.length <= MAX_DESCRIPTION ? full : truncate(fromNotes);
+  }
   const genres = work.genres.length > 0 ? ` de ${joinList(work.genres.map((genre) => lower(genre.name)))}` : "";
   const published = first ? `, publicado por ${first.publisher.name} em ${first.year}` : "";
   return truncate(`${work.title}, ${lower(work.category.name)}${genres}${published}.`);
@@ -58,12 +94,29 @@ export function publisherDescription(publisher: Publisher): string {
   return truncate(`${count(works, "obra", "obras")} ${verb} por ${publisher.name}${when}.${notes ? ` ${notes}` : ""}`);
 }
 
+export function publisherTitle(publisher: Publisher): string {
+  return `${publisher.name}: editora de RPG`;
+}
+
+export function personTitle(person: Person): string {
+  return `${person.name}: obras de RPG`;
+}
+
+export function systemTitle(system: System): string {
+  return `${system.name}: sistema de RPG`;
+}
+
 export function personDescription(person: Person): string {
-  const authored = person.authoredWorks.length;
-  return truncate(`Obras de RPG de ${person.name}${authored > 0 ? `: ${authored.toLocaleString("pt-BR")} de autoria` : ""}.`);
+  const works = person.authoredWorks.length > 0 ? `: ${titleList(person.authoredWorks)}` : "";
+  return withNotes(`Obras de RPG de ${person.name}${works}.`, person.notes);
 }
 
 export function systemDescription(system: System): string {
   const verb = system.works.length === 1 ? "que usa" : "que usam";
-  return truncate(`${count(system.works.length, "obra", "obras")} ${verb} o sistema ${system.name}.`);
+  const works = system.works.length > 0 ? `: ${titleList(system.works)}` : "";
+  return withNotes(`${count(system.works.length, "obra", "obras")} ${verb} o sistema ${system.name}${works}.`, system.notes);
+}
+
+export function ogImagePath(pathname: string): string {
+  return `/og${pathname.replace(/\/$/, "")}.png`;
 }

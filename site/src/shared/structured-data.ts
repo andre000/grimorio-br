@@ -1,5 +1,5 @@
 import type { NamedRef, Person, Publisher, Work } from "#reader";
-import { workDescription } from "./seo.ts";
+import { ogImagePath, workDescription } from "./seo.ts";
 
 const CONTEXT = "https://schema.org";
 
@@ -24,8 +24,15 @@ export function websiteData(site: URL, name: string): object {
     "@context": CONTEXT,
     "@type": "WebSite",
     name,
+    alternateName: ["Grimório", "grimoriobr.com"],
     url: absolute("/", site),
     inLanguage: "pt-BR",
+    publisher: {
+      "@type": "Organization",
+      name,
+      url: absolute("/", site),
+      logo: absolute("/logo.png", site),
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: `${absolute("/busca/", site)}?q={search_term_string}`,
@@ -41,6 +48,7 @@ export function workData(work: Work, site: URL): object {
     name: work.title,
     url: absolute(`/obras/${work.slug}/`, site),
     description: workDescription(work),
+    image: absolute(ogImagePath(`/obras/${work.slug}/`), site),
     genre: work.genres.map((genre) => genre.name),
     author: work.authors.map((author) => personRef(author, site)),
     workExample: work.editions.map((edition) => ({

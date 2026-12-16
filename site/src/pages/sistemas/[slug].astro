@@ -1,5 +1,5 @@
 ---
-import { systemDescription } from "#shared/seo.ts";
+import { ogImagePath, systemDescription, systemTitle } from "#shared/seo.ts";
 import { breadcrumbData } from "#shared/structured-data.ts";
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { system } = Astro.props as { system: System };
 const works = loadCatalog().works;
 ---
-<Base title={system.name} description={systemDescription(system)} structuredData={[breadcrumbData([{ name: "Início", path: "/" }, { name: "Sistemas", path: "/sistemas/" }, { name: system.name, path: `/sistemas/${system.slug}/` }], Astro.site!)]}>
+<Base title={systemTitle(system)} image={ogImagePath(`/sistemas/${system.slug}/`)} description={systemDescription(system)} structuredData={[breadcrumbData([{ name: "Início", path: "/" }, { name: "Sistemas", path: "/sistemas/" }, { name: system.name, path: `/sistemas/${system.slug}/` }], Astro.site!)]}>
   <EntryHeader index={{ href: "/sistemas/", label: "Sistemas" }} name={system.name} morphTitle={system.slug} notes={system.notes} source={system.source} />
   <section class="content">
     <SectionHeading title="Obras que usam este Sistema" />

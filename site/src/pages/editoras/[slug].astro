@@ -1,5 +1,5 @@
 ---
-import { publisherDescription } from "#shared/seo.ts";
+import { ogImagePath, publisherDescription, publisherTitle } from "#shared/seo.ts";
 import { breadcrumbData, publisherData } from "#shared/structured-data.ts";
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 
 const { publisher } = Astro.props as { publisher: Publisher };
 ---
-<Base title={publisher.name} description={publisherDescription(publisher)} structuredData={[publisherData(publisher, Astro.site!), breadcrumbData([{ name: "Início", path: "/" }, { name: "Editoras", path: "/editoras/" }, { name: publisher.name, path: `/editoras/${publisher.slug}/` }], Astro.site!)]}>
+<Base title={publisherTitle(publisher)} image={ogImagePath(`/editoras/${publisher.slug}/`)} description={publisherDescription(publisher)} structuredData={[publisherData(publisher, Astro.site!), breadcrumbData([{ name: "Início", path: "/" }, { name: "Editoras", path: "/editoras/" }, { name: publisher.name, path: `/editoras/${publisher.slug}/` }], Astro.site!)]}>
   <EntryHeader index={{ href: "/editoras/", label: "Editoras" }} name={publisher.name} notes={publisher.notes} source={publisher.source} socialLinks={publisher.socialLinks} />
   <section class="content">
     <SectionHeading title="Edições publicadas" />

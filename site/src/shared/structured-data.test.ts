@@ -59,6 +59,8 @@ describe("websiteData", () => {
     expect(data.name).toBe("Grimório BR");
     expect(data.url).toBe("https://grimoriobr.com/");
     expect(data.inLanguage).toBe("pt-BR");
+    expect(data.alternateName).toContain("grimoriobr.com");
+    expect(data.publisher.logo).toBe("https://grimoriobr.com/logo.png");
     expect(data.potentialAction.target).toBe("https://grimoriobr.com/busca/?q={search_term_string}");
     expect(data.potentialAction["query-input"]).toBe("required name=search_term_string");
   });
@@ -71,7 +73,8 @@ describe("workData", () => {
     expect(data["@type"]).toBe("Book");
     expect(data.name).toBe("3DeT");
     expect(data.url).toBe("https://grimoriobr.com/obras/3det/");
-    expect(data.description).toBe("RPG de anime.");
+    expect(data.description).toBe("RPG de anime. Livro básico de Marcelo Cassaro (Daemon, 1994).");
+    expect(data.image).toBe("https://grimoriobr.com/og/obras/3det.png");
     expect(data.genre).toEqual(["Fantasia"]);
     expect(data.author).toEqual([
       { "@type": "Person", name: "Marcelo Cassaro", url: "https://grimoriobr.com/pessoas/marcelo-cassaro/" },

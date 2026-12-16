@@ -3,11 +3,16 @@ import type { Catalog, Person, Publisher, System, Work } from "#reader";
 import {
   firstSentence,
   homeDescription,
+  ogImagePath,
   personDescription,
+  personTitle,
+  publisherTitle,
   publisherDescription,
   systemDescription,
+  systemTitle,
   truncate,
   workDescription,
+  workTitle,
 } from "./seo.ts";
 
 function work(overrides: Partial<Work> = {}): Work {
@@ -110,9 +115,43 @@ describe("homeDescription", () => {
   });
 });
 
+describe("workTitle", () => {
+  const authors = [{ slug: "ana", name: "Ana" }, { slug: "bia", name: "Bia" }, { slug: "caio", name: "Caio" }];
+
+  it("calls a livro básico just RPG and names the authors", () => {
+    expect(workTitle(work({ authors: authors.slice(0, 2) }))).toBe("3DeT: RPG de Ana e Bia");
+  });
+
+  it("names the Tipo of other Obras", () => {
+    expect(workTitle(work({ category: { slug: "suplemento", name: "Suplemento" } }))).toBe("3DeT: suplemento de RPG");
+  });
+
+  it("names only the first author when there are more than two", () => {
+    expect(workTitle(work({ authors }))).toBe("3DeT: RPG de Ana e outros");
+  });
+
+  it("drops the authors when the title gets too long", () => {
+    const title = "Um título de obra bem comprido mesmo";
+    expect(workTitle(work({ title, authors: [{ slug: "x", name: "Alguém Com Nome Longo" }] }))).toBe(`${title}: RPG`);
+  });
+});
+
 describe("workDescription", () => {
-  it("uses the first sentence of the notes", () => {
-    expect(workDescription(work({ notes: "Jogo de horror. Segunda frase." }))).toBe("Jogo de horror.");
+  it("adds the Tipo, authors and first Edição after the notes", () => {
+    const authors = [{ slug: "ana", name: "Ana" }];
+    expect(workDescription(work({ notes: "Jogo de horror. Segunda frase.", authors }))).toBe(
+      "Jogo de horror. Livro básico de Ana (Daemon, 1994).",
+    );
+  });
+
+  it("leaves the Editora out when it is the author", () => {
+    const authors = [{ slug: "daemon", name: "Daemon" }];
+    expect(workDescription(work({ notes: "Jogo de horror.", authors }))).toBe("Jogo de horror. Livro básico de Daemon (1994).");
+  });
+
+  it("keeps only the notes when the facts do not fit", () => {
+    const notes = `${"Uma frase longa ".repeat(9).trim()}.`;
+    expect(workDescription(work({ notes }))).toBe(notes);
   });
 
   it("describes the Obra from its data when it has no notes", () => {
@@ -152,18 +191,41 @@ describe("publisherDescription", () => {
   });
 });
 
+describe("entry titles", () => {
+  it("says what each page is about", () => {
+    expect(publisherTitle(publisher())).toBe("Daemon: editora de RPG");
+    expect(personTitle(person())).toBe("Ana: obras de RPG");
+    expect(systemTitle(system(1))).toBe("3D&T: sistema de RPG");
+  });
+});
+
 describe("personDescription", () => {
-  it("counts authored Obras", () => {
-    expect(personDescription(person())).toBe("Obras de RPG de Ana: 2 de autoria.");
+  it("lists the authored Obras", () => {
+    expect(personDescription(person())).toBe("Obras de RPG de Ana: A e B.");
+  });
+
+  it("counts the rest when there are more than three", () => {
+    const authoredWorks = ["A", "B", "C", "D", "E"].map((title) => ({ slug: title, title }));
+    expect(personDescription(person({ authoredWorks }))).toBe("Obras de RPG de Ana: A, B, C e mais 2.");
+  });
+
+  it("adds the first sentence of the notes", () => {
+    expect(personDescription(person({ notes: "Autora gaúcha. Outra frase." }))).toBe("Obras de RPG de Ana: A e B. Autora gaúcha.");
   });
 });
 
 describe("systemDescription", () => {
   it("uses the singular for one Obra", () => {
-    expect(systemDescription(system(1))).toBe("1 obra que usa o sistema 3D&T.");
+    expect(systemDescription(system(1))).toBe("1 obra que usa o sistema 3D&T: W0.");
   });
 
   it("uses the plural for several Obras", () => {
-    expect(systemDescription(system(3))).toBe("3 obras que usam o sistema 3D&T.");
+    expect(systemDescription(system(3))).toBe("3 obras que usam o sistema 3D&T: W0, W1 e W2.");
+  });
+});
+
+describe("ogImagePath", () => {
+  it("maps a page to its share image", () => {
+    expect(ogImagePath("/obras/mono/")).toBe("/og/obras/mono.png");
   });
 });

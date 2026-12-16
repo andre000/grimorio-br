@@ -4,7 +4,7 @@ import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
 import WorkGrid from "#shared/components/WorkGrid/WorkGrid.astro";
 import { loadCatalog } from "#shared/catalog.ts";
 import { decadePages, listIntro, type DecadePage } from "#shared/lists.ts";
-import { truncate } from "#shared/seo.ts";
+import { ogImagePath, truncate } from "#shared/seo.ts";
 import { breadcrumbData, itemListData } from "#shared/structured-data.ts";
 
 export function getStaticPaths() {
@@ -27,7 +27,7 @@ const structuredData = [
   ),
 ];
 ---
-<Base title={title} description={truncate(intro)} structuredData={structuredData}>
+<Base title={title} image={ogImagePath(`/decadas/${page.decade}/`)} description={truncate(intro)} structuredData={structuredData}>
   <EntryHeader index={{ href: "/decadas/", label: "Décadas" }} name={title} notes={intro} />
   <section class="content">
     <WorkGrid works={page.works} catalog={works} />
