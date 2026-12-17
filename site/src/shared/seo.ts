@@ -57,10 +57,12 @@ function firstEdition(work: Work) {
 }
 
 export function workTitle(work: Work): string {
-  const kind = work.category.slug === "livro-basico" ? "RPG" : `${lower(work.category.name)} de RPG`;
-  const base = `${work.title}: ${kind}`;
+  const isCore = work.category.slug === "livro-basico";
+  const category = lower(work.category.name);
+  const kind = /\bRPG\b/i.test(work.title) ? (isCore ? "" : category) : isCore ? "RPG" : `${category} de RPG`;
+  const base = kind ? `${work.title}: ${kind}` : work.title;
   const authors = authorList(work.authors);
-  const full = authors ? `${base} de ${authors}` : base;
+  const full = authors ? `${base}${kind ? "" : ","} de ${authors}` : base;
   return full.length <= MAX_TITLE ? full : base;
 }
 

@@ -130,6 +130,12 @@ describe("workTitle", () => {
     expect(workTitle(work({ authors }))).toBe("3DeT: RPG de Ana e outros");
   });
 
+  it("does not repeat RPG when the title already has it", () => {
+    const sacramento = work({ title: "Sacramento RPG", authors: [{ slug: "t", name: "Thiago Elias" }, { slug: "r", name: "Ramon Mineiro" }] });
+    expect(workTitle(sacramento)).toBe("Sacramento RPG, de Thiago Elias e Ramon Mineiro");
+    expect(workTitle(work({ title: "Tormenta RPG", category: { slug: "suplemento", name: "Suplemento" } }))).toBe("Tormenta RPG: suplemento");
+  });
+
   it("drops the authors when the title gets too long", () => {
     const title = "Um título de obra bem comprido mesmo";
     expect(workTitle(work({ title, authors: [{ slug: "x", name: "Alguém Com Nome Longo" }] }))).toBe(`${title}: RPG`);

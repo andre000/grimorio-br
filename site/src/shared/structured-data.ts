@@ -24,7 +24,7 @@ export function websiteData(site: URL, name: string): object {
     "@context": CONTEXT,
     "@type": "WebSite",
     name,
-    alternateName: ["Grimório", "grimoriobr.com"],
+    alternateName: "Grimório",
     url: absolute("/", site),
     inLanguage: "pt-BR",
     publisher: {

@@ -59,7 +59,7 @@ describe("websiteData", () => {
     expect(data.name).toBe("Grimório BR");
     expect(data.url).toBe("https://grimoriobr.com/");
     expect(data.inLanguage).toBe("pt-BR");
-    expect(data.alternateName).toContain("grimoriobr.com");
+    expect(data.alternateName).toBe("Grimório");
     expect(data.publisher.logo).toBe("https://grimoriobr.com/logo.png");
     expect(data.potentialAction.target).toBe("https://grimoriobr.com/busca/?q={search_term_string}");
     expect(data.potentialAction["query-input"]).toBe("required name=search_term_string");
