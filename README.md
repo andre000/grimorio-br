@@ -22,7 +22,7 @@
 
 ## O que é
 
-Quem joga, mestra ou pesquisa RPG no Brasil encontra a informação espalhada entre lojas, redes sociais e sites de editoras. O Grimório BR junta tudo num lugar só, neutro e aberto.
+Quem joga ou mestra RPG no Brasil encontra a informação espalhada entre lojas, redes sociais e sites de editoras. O Grimório BR junta tudo num lugar só, neutro e aberto.
 
 Cada página mostra uma **Obra** com todas as suas **Edições** e, para cada Edição, os links de **Onde encontrar**. Dá para navegar por Editora, Pessoa, Sistema, Gênero e década, e buscar com filtros.
 
