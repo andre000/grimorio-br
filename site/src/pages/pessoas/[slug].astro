@@ -1,5 +1,6 @@
 ---
 import { ogImagePath, personDescription, personTitle } from "#shared/seo.ts";
+import { isThinPerson } from "#shared/indexing.ts";
 import { breadcrumbData, personData } from "#shared/structured-data.ts";
 import Base from "../../layouts/Base.astro";
 import EntryHeader from "#shared/components/EntryHeader/EntryHeader.astro";
@@ -15,7 +16,7 @@ export function getStaticPaths() {
 const { person } = Astro.props as { person: Person };
 const works = loadCatalog().works;
 ---
-<Base title={personTitle(person)} image={ogImagePath(`/pessoas/${person.slug}/`)} description={personDescription(person)} structuredData={[personData(person, Astro.site!), breadcrumbData([{ name: "Início", path: "/" }, { name: "Pessoas", path: "/pessoas/" }, { name: person.name, path: `/pessoas/${person.slug}/` }], Astro.site!)]}>
+<Base noindex={isThinPerson(person)} title={personTitle(person)} image={ogImagePath(`/pessoas/${person.slug}/`)} description={personDescription(person)} structuredData={[personData(person, Astro.site!), breadcrumbData([{ name: "Início", path: "/" }, { name: "Pessoas", path: "/pessoas/" }, { name: person.name, path: `/pessoas/${person.slug}/` }], Astro.site!)]}>
   <EntryHeader index={{ href: "/pessoas/", label: "Pessoas" }} name={person.name} notes={person.notes} source={person.source} socialLinks={person.socialLinks} />
   {person.authoredWorks.length > 0 && (
     <section class="content">
