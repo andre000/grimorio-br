@@ -45,6 +45,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       PROBLEMS: ${{ needs.check.outputs.problems }}
+      TITLE: Links com problema e Edições em financiamento
     steps:
       - uses: actions/download-artifact@v8
         if: env.PROBLEMS != '0'
@@ -56,13 +57,13 @@ jobs:
           number=$(gh issue list --label links-quebrados --state open --json number --jq '.[0].number // empty')
           if [ "$PROBLEMS" = "0" ]; then
             if [ -n "$number" ]; then
-              gh issue close "$number" --comment "Nenhum problema nos links nesta semana."
+              gh issue close "$number" --comment "Nada para conferir nesta semana."
             fi
             exit 0
           fi
           gh label create links-quebrados --color B4471F --description "Aviso do verificador de links" 2>/dev/null || true
           if [ -n "$number" ]; then
-            gh issue edit "$number" --body-file relatorio/links-quebrados.md
+            gh issue edit "$number" --title "$TITLE" --body-file relatorio/links-quebrados.md
           else
-            gh issue create --title "Links com problema no catálogo" --label links-quebrados --body-file relatorio/links-quebrados.md
+            gh issue create --title "$TITLE" --label links-quebrados --body-file relatorio/links-quebrados.md
           fi

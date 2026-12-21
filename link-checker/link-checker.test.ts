@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Edition, WhereToFind, Work } from "../reader/index.ts";
-import { checkLinks, formatReport, type LinkRequest } from "./index.ts";
+import { checkLinks, crowdfundingEditions, formatReport, type LinkRequest } from "./index.ts";
 
 function link(url: string, status: WhereToFind["status"] = "ok"): WhereToFind {
   return { url, access: "loja", checkedAt: "2026-11-01", status };
@@ -143,6 +143,19 @@ describe("checkLinks", () => {
     expect(peak).toBe(3);
   });
 
+  it("skips Ludopedia links, which refuse robots", async () => {
+    const works = [
+      work("lamina-de-cobre", "Lâmina de Cobre", [
+        edition(1994, [
+          link("https://ludopedia.com.br/jogo/lamina-de-cobre"),
+          link("https://www.ludopedia.com.br/jogo/lamina-de-cobre"),
+        ]),
+      ]),
+    ];
+
+    expect(await checkLinks(works, fakeInternet({}))).toEqual([]);
+  });
+
   it("lists broken links in catalog order", async () => {
     const works = [
       work("a-obra", "A Obra", [edition(1990, [link("https://x.exemplo/1"), link("https://x.exemplo/2")])]),
@@ -156,6 +169,48 @@ describe("checkLinks", () => {
     const broken = await checkLinks(works, slowFirst, { concurrency: 3 });
 
     expect(broken.map((item) => item.url)).toEqual(["https://x.exemplo/1", "https://x.exemplo/2", "https://x.exemplo/3"]);
+  });
+
+  it("lists the Editions still in crowdfunding, with their links", () => {
+    const works = [
+      work("lamina-de-cobre", "Lâmina de Cobre", [
+        edition(1994, [link("https://loja.exemplo/lamina")]),
+        { ...edition(2026, [link("https://catarse.exemplo/lamina")]), crowdfunding: true },
+      ]),
+      work("cripta-de-vidro", "Cripta de Vidro", [edition(1990, [])]),
+    ];
+
+    expect(crowdfundingEditions(works)).toEqual([
+      {
+        work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" },
+        edition: { year: 2026, language: "pt-BR", publisher: "Dragão de Papel" },
+        urls: ["https://catarse.exemplo/lamina"],
+      },
+    ]);
+  });
+
+  it("adds a separate section for Editions in crowdfunding to the report", () => {
+    const report = formatReport([], "2026-12-21", [
+      {
+        work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" },
+        edition: { year: 2026, language: "pt-BR", publisher: "Dragão de Papel" },
+        urls: ["https://catarse.exemplo/lamina"],
+      },
+    ]);
+
+    expect(report).toBe(
+      [
+        "O verificador de links rodou em 2026-12-21.",
+        "",
+        "## Em financiamento (1)",
+        "",
+        "Confira se o livro já saiu. Se saiu, apague `em_financiamento` e troque o `ano` pelo ano em que ele saiu.",
+        "",
+        "- **Lâmina de Cobre** (`catalogo/obras/lamina-de-cobre.md`), Edição de 2026 · pt-BR · Dragão de Papel",
+        "  - https://catarse.exemplo/lamina",
+        "",
+      ].join("\n"),
+    );
   });
 
   it("formats a report that separates broken links from links to check by hand", () => {

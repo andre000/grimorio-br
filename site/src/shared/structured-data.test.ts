@@ -96,6 +96,14 @@ describe("workData", () => {
   it("leaves out isbn when the Edição has none", () => {
     expect(data.workExample[0]).not.toHaveProperty("isbn");
   });
+
+  it("leaves out datePublished when the Edição is still in crowdfunding", () => {
+    const funding = work({
+      editions: [{ year: 2026, language: "pt-BR", publisher: { slug: "jambo", name: "Jambo" }, crowdfunding: true, whereToFind: [] }],
+    });
+    const result = workData(funding, site) as Record<string, any>;
+    expect(result.workExample[0]).not.toHaveProperty("datePublished");
+  });
 });
 
 describe("publisherData and personData", () => {

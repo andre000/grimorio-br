@@ -1,6 +1,6 @@
 import { appendFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkLinks, formatReport, type LinkRequest } from "../link-checker/index.ts";
+import { checkLinks, crowdfundingEditions, formatReport, type LinkRequest } from "../link-checker/index.ts";
 import { readCatalog } from "../reader/index.ts";
 
 const result = readCatalog(join(process.cwd(), "catalogo"));
@@ -20,8 +20,10 @@ const request: LinkRequest = async (url, { signal }) => {
 };
 
 const problems = await checkLinks(result.catalog.works, request);
-const report = formatReport(problems, new Date().toISOString().slice(0, 10));
+const crowdfunding = crowdfundingEditions(result.catalog.works);
+const report = formatReport(problems, new Date().toISOString().slice(0, 10), crowdfunding);
+const items = problems.length + crowdfunding.length;
 
 if (process.env.REPORT_PATH) writeFileSync(process.env.REPORT_PATH, report);
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `problems=${problems.length}\n`);
-console.log(problems.length === 0 ? "Nenhum problema nos links." : report);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `problems=${items}\n`);
+console.log(items === 0 ? "Nenhum problema nos links." : report);

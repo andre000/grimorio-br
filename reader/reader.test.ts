@@ -599,6 +599,52 @@ edicoes:
     expect(work?.editions[0]).toMatchObject({ number: 2, isbn: "978-85-7522-123-4", notes: "Revisada e ampliada." });
   });
 
+  it("marks an Edition that is still in crowdfunding", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    em_financiamento: true\n",
+      ),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.works[0]?.editions[0]?.crowdfunding).toBe(true);
+  });
+
+  it("leaves an Edition out of crowdfunding when the field is false", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    em_financiamento: false\n",
+      ),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.works[0]?.editions[0]).not.toHaveProperty("crowdfunding");
+  });
+
+  it("rejects a crowdfunding flag that is not true or false", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    em_financiamento: sim\n",
+      ),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].em_financiamento",
+          reason: "Tipo de valor errado: esperado boolean.",
+        },
+      ],
+    });
+  });
+
   it("rejects an unknown Genre, an invalid ISBN and an edition number below 1", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork

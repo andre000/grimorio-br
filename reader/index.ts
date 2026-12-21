@@ -85,6 +85,7 @@ function createEditionSchema(known: KnownSlugs) {
     numero: z.int().min(1, "O número da edição começa em 1.").optional(),
     isbn: isbnSchema.optional(),
     notas: z.string().optional(),
+    em_financiamento: z.boolean().optional(),
     onde_encontrar: z.array(whereToFindSchema).optional(),
   });
 }
@@ -135,6 +136,7 @@ export type Edition = {
   number?: number;
   isbn?: string;
   notes?: string;
+  crowdfunding?: true;
   whereToFind: WhereToFind[];
 };
 
@@ -323,6 +325,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
         ...(edition.numero !== undefined && { number: edition.numero }),
         ...(edition.isbn !== undefined && { isbn: edition.isbn }),
         ...(edition.notas !== undefined && { notes: edition.notas }),
+        ...(edition.em_financiamento === true && { crowdfunding: true as const }),
         whereToFind: (edition.onde_encontrar ?? []).map((link) => ({
           url: link.url,
           access: link.modalidade,

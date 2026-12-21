@@ -1,4 +1,4 @@
-import type { Work, WorkRef } from "../reader/index.ts";
+import type { Edition, Work, WorkRef } from "../reader/index.ts";
 
 export type LinkRequest = (url: string, init: { signal: AbortSignal }) => Promise<{ status: number }>;
 
@@ -15,6 +15,13 @@ export type LinkProblem = {
 type ProbeResult = { reason: string; verdict: LinkVerdict } | undefined;
 
 const robotBlockingStatuses = new Set([401, 403, 429]);
+
+const skippedHosts = ["ludopedia.com.br"];
+
+function isSkipped(url: string): boolean {
+  const { hostname } = new URL(url);
+  return skippedHosts.some((host) => hostname === host || hostname.endsWith(`.${host}`));
+}
 
 export type CheckOptions = { timeoutMs?: number; concurrency?: number };
 
@@ -43,17 +50,32 @@ async function probe(url: string, request: LinkRequest, timeoutMs: number): Prom
 
 type LinkToCheck = Omit<LinkProblem, "reason" | "verdict">;
 
+type EditionContext = Pick<LinkProblem, "work" | "edition">;
+
+function contextOf(work: Work, edition: Edition): EditionContext {
+  return {
+    work: { slug: work.slug, title: work.title },
+    edition: { year: edition.year, language: edition.language, publisher: edition.publisher.name },
+  };
+}
+
 function linksToCheck(works: Work[]): LinkToCheck[] {
   return works.flatMap((work) =>
     work.editions.flatMap((edition) =>
       edition.whereToFind
-        .filter((link) => link.status === "ok")
-        .map((link) => ({
-          work: { slug: work.slug, title: work.title },
-          edition: { year: edition.year, language: edition.language, publisher: edition.publisher.name },
-          url: link.url,
-        })),
+        .filter((link) => link.status === "ok" && !isSkipped(link.url))
+        .map((link) => ({ ...contextOf(work, edition), url: link.url })),
     ),
+  );
+}
+
+export type CrowdfundingEdition = EditionContext & { urls: string[] };
+
+export function crowdfundingEditions(works: Work[]): CrowdfundingEdition[] {
+  return works.flatMap((work) =>
+    work.editions
+      .filter((edition) => edition.crowdfunding)
+      .map((edition) => ({ ...contextOf(work, edition), urls: edition.whereToFind.map((link) => link.url) })),
   );
 }
 
@@ -91,17 +113,30 @@ const reportSections: { verdict: LinkVerdict; title: string; advice: string }[] 
   },
 ];
 
-export function formatReport(problems: LinkProblem[], date: string): string {
+function editionLine({ work, edition }: EditionContext): string {
+  return `- **${work.title}** (\`catalogo/obras/${work.slug}.md\`), Edição de ${edition.year} · ${edition.language} · ${edition.publisher}`;
+}
+
+export function formatReport(problems: LinkProblem[], date: string, crowdfunding: CrowdfundingEdition[] = []): string {
   const lines = [`O verificador de links rodou em ${date}.`, ""];
   for (const section of reportSections) {
     const items = problems.filter((problem) => problem.verdict === section.verdict);
     if (items.length === 0) continue;
     lines.push(`## ${section.title} (${items.length})`, "", section.advice, "");
     for (const item of items) {
-      lines.push(
-        `- **${item.work.title}** (\`catalogo/obras/${item.work.slug}.md\`), Edição de ${item.edition.year} · ${item.edition.language} · ${item.edition.publisher}`,
-        `  - ${item.url} — ${item.reason}`,
-      );
+      lines.push(editionLine(item), `  - ${item.url} — ${item.reason}`);
+    }
+    lines.push("");
+  }
+  if (crowdfunding.length > 0) {
+    lines.push(
+      `## Em financiamento (${crowdfunding.length})`,
+      "",
+      "Confira se o livro já saiu. Se saiu, apague `em_financiamento` e troque o `ano` pelo ano em que ele saiu.",
+      "",
+    );
+    for (const item of crowdfunding) {
+      lines.push(editionLine(item), ...item.urls.map((url) => `  - ${url}`));
     }
     lines.push("");
   }

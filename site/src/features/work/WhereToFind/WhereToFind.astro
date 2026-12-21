@@ -22,7 +22,8 @@ const EditionHeading = showSummary ? "h4" : "h3";
 
 function editionTitle(edition: Edition): string {
   const number = edition.number !== undefined ? ` · ${edition.number}ª edição` : "";
-  return `${edition.year} · ${languageName(edition.language)}${number}`;
+  const crowdfunding = edition.crowdfunding ? " · em financiamento" : "";
+  return `${edition.year} · ${languageName(edition.language)}${number}${crowdfunding}`;
 }
 ---
 <section class={styles.card} aria-labelledby="onde-encontrar" data-pagefind-ignore>

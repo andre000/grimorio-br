@@ -1,0 +1,3 @@
+# Edição em financiamento entra no catálogo
+
+O catálogo só aceitava Edições já publicadas, e o ano de uma campanha de financiamento coletivo não valia como ano da Edição. Mas boa parte do RPG nacional nasce em financiamento, e um jogo podia passar mais de um ano fora do catálogo esperando a entrega. Decidimos aceitar a Edição durante a campanha, com o campo `em_financiamento: true` e o ano da campanha em `ano`. O site mostra "em financiamento" ao lado da Edição e não informa ao Google uma data de publicação. O verificador de links lista essas Edições toda semana, para alguém conferir se o livro já saiu. Quando sair, o campo é apagado e o `ano` passa a ser o da publicação. O risco aceito é uma campanha falhar e a Edição ficar no catálogo: nesse caso, ela é apagada.
