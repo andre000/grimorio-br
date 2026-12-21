@@ -9,5 +9,16 @@ edicoes:
     idioma: pt-BR
     editora: lampiao-game-studio
     notas: Financiado no Catarse em 2022.
+  - ano: 2026
+    idioma: pt-BR
+    editora: universo-simulado
+    numero: 2
+    em_financiamento: true
+    notas: Financiada no Catarse em 2026.
+    onde_encontrar:
+      - url: https://www.catarse.com.br/ssc2
+        modalidade: loja
+        verificado_em: 2026-12-21
+        estado: ok
 ---
 RPG solo de fantasia sombria inspirado no mangá Berserk e no black metal.
