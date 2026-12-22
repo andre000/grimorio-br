@@ -16,6 +16,11 @@ edicoes:
         modalidade: loja
         verificado_em: 2026-11-27
         estado: ok
+      - url: https://universosimulado.com.br/produto/thordezilhas-sabres-caravelas-2-edicao-pdf-modulo-basico/
+        modalidade: editora
+        notas: Só PDF
+        verificado_em: 2026-12-22
+        estado: ok
       - url: https://sebodorpg.com.br/produtos/thordezilhas-sabres-caravelas-2-edicao-rpg/
         modalidade: loja
         verificado_em: 2026-11-27
