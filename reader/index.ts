@@ -74,8 +74,15 @@ const firstYear = 1900;
 const lastYear = new Date().getFullYear() + 1;
 const yearMessage = `Ano inválido: use um ano entre ${firstYear} e ${lastYear}.`;
 
+const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+const monthSchema = z
+  .string({ error: (issue) => (issue.input === undefined ? undefined : "Use o ano e o mês, no formato AAAA-MM. Ex.: 2027-03") })
+  .regex(monthPattern, "Use o ano e o mês, no formato AAAA-MM. Ex.: 2027-03");
+
 function createEditionSchema(known: KnownSlugs) {
-  return z.strictObject({
+  return z
+    .strictObject({
     ano: z
       .int()
       .min(firstYear, yearMessage)
@@ -86,8 +93,13 @@ function createEditionSchema(known: KnownSlugs) {
     isbn: isbnSchema.optional(),
     notas: z.string().optional(),
     em_financiamento: z.boolean().optional(),
+    entrega_prevista: monthSchema.optional(),
     onde_encontrar: z.array(whereToFindSchema).optional(),
-  });
+  })
+    .refine((edition) => edition.entrega_prevista === undefined || edition.em_financiamento === true, {
+      message: "Use entrega_prevista só junto com em_financiamento: true.",
+      path: ["entrega_prevista"],
+    });
 }
 
 function createWorkSchema(lists: FixedLists, known: KnownSlugs) {
@@ -137,6 +149,7 @@ export type Edition = {
   isbn?: string;
   notes?: string;
   crowdfunding?: true;
+  expectedDelivery?: string;
   whereToFind: WhereToFind[];
 };
 
@@ -326,6 +339,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
         ...(edition.isbn !== undefined && { isbn: edition.isbn }),
         ...(edition.notas !== undefined && { notes: edition.notas }),
         ...(edition.em_financiamento === true && { crowdfunding: true as const }),
+        ...(edition.entrega_prevista !== undefined && { expectedDelivery: edition.entrega_prevista }),
         whereToFind: (edition.onde_encontrar ?? []).map((link) => ({
           url: link.url,
           access: link.modalidade,

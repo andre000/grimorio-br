@@ -645,6 +645,59 @@ edicoes:
     });
   });
 
+  it("reads the expected delivery month of an Edition in crowdfunding", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    em_financiamento: true\n    entrega_prevista: 2027-03\n",
+      ),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.works[0]?.editions[0]).toMatchObject({ crowdfunding: true, expectedDelivery: "2027-03" });
+  });
+
+  it("rejects an expected delivery that is not a year and month", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    em_financiamento: true\n    entrega_prevista: março de 2027\n",
+      ),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].entrega_prevista",
+          reason: "Use o ano e o mês, no formato AAAA-MM. Ex.: 2027-03",
+        },
+      ],
+    });
+  });
+
+  it("rejects an expected delivery on an Edition that is not in crowdfunding", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    entrega_prevista: 2027-03\n",
+      ),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].entrega_prevista",
+          reason: "Use entrega_prevista só junto com em_financiamento: true.",
+        },
+      ],
+    });
+  });
+
   it("rejects an unknown Genre, an invalid ISBN and an edition number below 1", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork

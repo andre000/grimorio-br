@@ -14,7 +14,7 @@ Cada dado vem com a sua fonte. O que não tem fonte vai para as dúvidas, com o 
 
 ## Os campos
 
-- **Ano da Edição:** o ano em que a Edição saiu. Se o livro ainda está numa campanha de financiamento coletivo que não terminou de entregar, use o ano da campanha e marque `em_financiamento: true`. Ano de pré-venda ou de anúncio, sem campanha, vai para as dúvidas, nunca para o campo.
+- **Ano da Edição:** o ano em que a Edição saiu. Se o livro ainda está numa campanha de financiamento coletivo que não terminou de entregar, use o ano da campanha e marque `em_financiamento: true`. Se a campanha diz o mês previsto de entrega, ponha em `entrega_prevista` (AAAA-MM). Ano de pré-venda ou de anúncio, sem campanha, vai para as dúvidas, nunca para o campo.
 - **ISBN:** só quando a fonte liga aquele ISBN a esta Edição em português.
 - **Autores, Editora, Sistema:** use o nome do arquivo do inventário quando já existir. Quando não existir, proponha um nome de arquivo novo e diga que é novo.
 - **Gêneros:** os de `generos.yml` que a fonte sustenta. Um Gênero que falta vira proposta nas dúvidas.
@@ -54,7 +54,7 @@ Edição <n>:
 - ano: <valor> — <url>
 - idioma: <valor> — <url>
 - editora: <slug> (existente | novo) — <url>
-- numero / isbn / notas / em_financiamento: <valor> — <url>
+- numero / isbn / notas / em_financiamento / entrega_prevista: <valor> — <url>
 - onde_encontrar:
   - <url> | <modalidade> | aberto em <data> | notas: <valor>
 

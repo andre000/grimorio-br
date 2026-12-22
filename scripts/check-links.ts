@@ -20,8 +20,9 @@ const request: LinkRequest = async (url, { signal }) => {
 };
 
 const problems = await checkLinks(result.catalog.works, request);
-const crowdfunding = crowdfundingEditions(result.catalog.works);
-const report = formatReport(problems, new Date().toISOString().slice(0, 10), crowdfunding);
+const today = new Date().toISOString().slice(0, 10);
+const crowdfunding = crowdfundingEditions(result.catalog.works, today.slice(0, 7));
+const report = formatReport(problems, today, crowdfunding);
 const items = problems.length + crowdfunding.length;
 
 if (process.env.REPORT_PATH) writeFileSync(process.env.REPORT_PATH, report);

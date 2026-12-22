@@ -18,6 +18,10 @@ _Evitar_: Versão, impressão, produto
 Uma Edição cuja campanha de financiamento coletivo ainda não terminou de entregar o livro. O ano dela é o ano da campanha.
 _Evitar_: Pré-venda, lançamento, previsto
 
+**Entrega prevista**:
+O mês em que a campanha de uma Edição Em financiamento promete entregar o livro.
+_Evitar_: Data de lançamento, fim da campanha
+
 **Tipo**:
 A categoria de uma Obra dentro de uma lista fixa (livro básico, suplemento, aventura, cenário, fanzine…).
 _Evitar_: Formato, categoria

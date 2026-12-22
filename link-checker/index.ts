@@ -69,13 +69,21 @@ function linksToCheck(works: Work[]): LinkToCheck[] {
   );
 }
 
-export type CrowdfundingEdition = EditionContext & { urls: string[] };
+export type CrowdfundingEdition = EditionContext & { expectedDelivery?: string; urls: string[] };
 
-export function crowdfundingEditions(works: Work[]): CrowdfundingEdition[] {
+function isDue(edition: Edition, month: string): boolean {
+  return edition.expectedDelivery === undefined || edition.expectedDelivery < month;
+}
+
+export function crowdfundingEditions(works: Work[], month: string): CrowdfundingEdition[] {
   return works.flatMap((work) =>
     work.editions
-      .filter((edition) => edition.crowdfunding)
-      .map((edition) => ({ ...contextOf(work, edition), urls: edition.whereToFind.map((link) => link.url) })),
+      .filter((edition) => edition.crowdfunding && isDue(edition, month))
+      .map((edition) => ({
+        ...contextOf(work, edition),
+        ...(edition.expectedDelivery !== undefined && { expectedDelivery: edition.expectedDelivery }),
+        urls: edition.whereToFind.map((link) => link.url),
+      })),
   );
 }
 
@@ -132,11 +140,12 @@ export function formatReport(problems: LinkProblem[], date: string, crowdfunding
     lines.push(
       `## Em financiamento (${crowdfunding.length})`,
       "",
-      "Confira se o livro já saiu. Se saiu, apague `em_financiamento` e troque o `ano` pelo ano em que ele saiu.",
+      "Confira se o livro já saiu. Se saiu, apague `em_financiamento` e `entrega_prevista` e troque o `ano` pelo ano em que ele saiu. Se ainda não saiu, ponha a nova data em `entrega_prevista`.",
       "",
     );
     for (const item of crowdfunding) {
-      lines.push(editionLine(item), ...item.urls.map((url) => `  - ${url}`));
+      const delivery = item.expectedDelivery ? ` · entrega prevista para ${item.expectedDelivery}` : "";
+      lines.push(`${editionLine(item)}${delivery}`, ...item.urls.map((url) => `  - ${url}`));
     }
     lines.push("");
   }

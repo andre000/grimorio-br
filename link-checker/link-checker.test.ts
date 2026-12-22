@@ -180,13 +180,47 @@ describe("checkLinks", () => {
       work("cripta-de-vidro", "Cripta de Vidro", [edition(1990, [])]),
     ];
 
-    expect(crowdfundingEditions(works)).toEqual([
+    expect(crowdfundingEditions(works, "2026-12")).toEqual([
       {
         work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" },
         edition: { year: 2026, language: "pt-BR", publisher: "Dragão de Papel" },
         urls: ["https://catarse.exemplo/lamina"],
       },
     ]);
+  });
+
+  it("lists an Edition in crowdfunding only after its expected delivery month has passed", () => {
+    const works = [
+      work("lamina-de-cobre", "Lâmina de Cobre", [
+        { ...edition(2025, []), crowdfunding: true, expectedDelivery: "2026-11" },
+        { ...edition(2026, []), crowdfunding: true, expectedDelivery: "2026-12" },
+        { ...edition(2026, []), crowdfunding: true, expectedDelivery: "2027-03" },
+      ]),
+    ];
+
+    expect(crowdfundingEditions(works, "2026-12")).toEqual([
+      {
+        work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" },
+        edition: { year: 2025, language: "pt-BR", publisher: "Dragão de Papel" },
+        expectedDelivery: "2026-11",
+        urls: [],
+      },
+    ]);
+  });
+
+  it("shows the expected delivery month in the crowdfunding section", () => {
+    const report = formatReport([], "2026-12-21", [
+      {
+        work: { slug: "lamina-de-cobre", title: "Lâmina de Cobre" },
+        edition: { year: 2025, language: "pt-BR", publisher: "Dragão de Papel" },
+        expectedDelivery: "2026-11",
+        urls: [],
+      },
+    ]);
+
+    expect(report).toContain(
+      "- **Lâmina de Cobre** (`catalogo/obras/lamina-de-cobre.md`), Edição de 2025 · pt-BR · Dragão de Papel · entrega prevista para 2026-11",
+    );
   });
 
   it("adds a separate section for Editions in crowdfunding to the report", () => {
@@ -204,7 +238,7 @@ describe("checkLinks", () => {
         "",
         "## Em financiamento (1)",
         "",
-        "Confira se o livro já saiu. Se saiu, apague `em_financiamento` e troque o `ano` pelo ano em que ele saiu.",
+        "Confira se o livro já saiu. Se saiu, apague `em_financiamento` e `entrega_prevista` e troque o `ano` pelo ano em que ele saiu. Se ainda não saiu, ponha a nova data em `entrega_prevista`.",
         "",
         "- **Lâmina de Cobre** (`catalogo/obras/lamina-de-cobre.md`), Edição de 2026 · pt-BR · Dragão de Papel",
         "  - https://catarse.exemplo/lamina",
