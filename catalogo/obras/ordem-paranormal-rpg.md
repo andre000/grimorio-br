@@ -18,5 +18,9 @@ edicoes:
         modalidade: loja
         verificado_em: 2026-11-27
         estado: ok
+      - url: https://ludopedia.com.br/jogo/ordem-paranormal
+        modalidade: acervo
+        verificado_em: 2026-12-22
+        estado: ok
 ---
 O RPG do universo criado por Rafael “Cellbit” Lange.

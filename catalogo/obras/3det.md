@@ -28,5 +28,15 @@ edicoes:
         modalidade: gratuito
         verificado_em: 2026-11-27
         estado: ok
+  - ano: 1996
+    idioma: pt-BR
+    editora: trama
+    numero: 2
+    notas: Segunda versão, Advanced Defensores de Tóquio (AD&T), na revista Dragão Brasil Especial 3.
+    onde_encontrar:
+      - url: https://ludopedia.com.br/jogo/advanced-defensores-de-toquio-2-edicao
+        modalidade: acervo
+        verificado_em: 2026-12-22
+        estado: ok
 ---
 RPG de Marcelo Cassaro inspirado em anime, mangá, tokusatsu e videogames, que começou como Defensores de Tóquio.
