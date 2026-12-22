@@ -14,6 +14,7 @@ edicoes:
     editora: universo-simulado
     numero: 2
     em_financiamento: true
+    entrega_prevista: 2027-12
     notas: Financiada no Catarse em 2026.
     onde_encontrar:
       - url: https://www.catarse.com.br/ssc2

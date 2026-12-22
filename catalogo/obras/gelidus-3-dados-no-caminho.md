@@ -9,6 +9,11 @@ edicoes:
     idioma: pt-BR
     editora: jogador-solo
     onde_encontrar:
+      - url: https://hotmart.com/pt-br/marketplace/produtos/gelidus-3-dados-no-caminho/J90711358B
+        modalidade: loja
+        notas: Só PDF
+        verificado_em: 2026-12-22
+        estado: ok
       - url: https://www.amazon.com.br/dp/B0F9CJNF7Z
         modalidade: loja
         verificado_em: 2026-12-22

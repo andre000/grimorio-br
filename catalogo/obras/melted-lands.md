@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: anatopia
     em_financiamento: true
+    entrega_prevista: 2027-09
     notas: PDF liberado aos apoiadores; impresso previsto para setembro de 2027.
     onde_encontrar:
       - url: https://www.catarse.com.br/melted-lands-rpg
