@@ -20,7 +20,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/corespring
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG narrativo e tático de ficção científica sobre rebeldes que lutam contra um Império opressor.

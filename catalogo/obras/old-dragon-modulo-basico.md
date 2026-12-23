@@ -18,7 +18,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/old-dragon-modulo-basico
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 Livro básico da 1ª edição do Old Dragon, RPG brasileiro da linha OSR.

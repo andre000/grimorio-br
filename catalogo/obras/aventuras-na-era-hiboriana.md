@@ -19,7 +19,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/aventuras-na-era-hiboriana-rpg
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG ambientado no mundo de Conan, de Robert E. Howard, que pode ser jogado solo, em grupo sem mestre ou com um Mediador.

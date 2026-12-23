@@ -11,7 +11,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/millenia
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
       - url: https://www.estantevirtual.com.br/livro/millenia-rpg-de-ficcao-cientifica-H6N-0481-000
         modalidade: loja

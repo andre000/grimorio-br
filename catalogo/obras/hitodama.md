@@ -12,7 +12,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/hitodama-a-jornada-das-almas
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG em que os jogadores são Shinigamis que mantêm o ciclo das almas, para grupo ou jogo solo.

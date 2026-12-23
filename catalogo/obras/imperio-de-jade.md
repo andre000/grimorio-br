@@ -20,7 +20,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/imperio-de-jade
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 Livro básico ambientado em Tamu-ra, o império de inspiração oriental do mundo de Tormenta.

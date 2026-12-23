@@ -25,7 +25,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/nebula-rpg-piratas-de-marduk
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de ação em que os personagens são piratas espaciais fugindo da OMEGA num futuro distante.

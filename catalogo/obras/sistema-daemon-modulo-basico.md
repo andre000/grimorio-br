@@ -10,7 +10,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/sistema-daemon-modulo-basico
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 As regras básicas do Sistema Daemon.

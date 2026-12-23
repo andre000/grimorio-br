@@ -15,7 +15,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/malditos-goblins
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 Mini RPG de humor em que os jogadores são goblins fracotes que morrem por qualquer coisa.

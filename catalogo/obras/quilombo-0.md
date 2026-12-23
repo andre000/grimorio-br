@@ -12,8 +12,8 @@ edicoes:
     onde_encontrar:
       - url: https://www.saudaafro.com.br/quilombo-zero-rpg/
         modalidade: loja
-        verificado_em: 2026-11-27
-        estado: ok
+        verificado_em: 2026-12-23
+        estado: quebrado
       - url: https://oficinadogrio.itch.io/quilomb0
         modalidade: gratuito
         verificado_em: 2026-11-27

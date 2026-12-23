@@ -11,7 +11,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/o-desafio-dos-bandeirantes-aventuras-na-terra-de-santa-cruz
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de fantasia histórica passado numa versão mítica do Brasil colonial, a Terra de Santa Cruz, por volta de 1650.

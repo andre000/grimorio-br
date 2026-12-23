@@ -23,7 +23,7 @@ edicoes:
     onde_encontrar:
       - url: https://www.drivethrurpg.com/pt/product/568423/mono
         modalidade: loja
-        verificado_em: 2026-12-11
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de fantasia simples e rápido, jogado com um só d6.

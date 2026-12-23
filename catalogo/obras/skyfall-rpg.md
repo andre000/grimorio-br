@@ -20,7 +20,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/skyfall-livro-basico
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de fantasia compatível com 5e, no continente de Opath, onde ilhas caem do céu.

@@ -11,7 +11,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/monstros-rpg
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
       - url: https://www.estantevirtual.com.br/livro/monstros-rpg-GDG-2402-000
         modalidade: loja

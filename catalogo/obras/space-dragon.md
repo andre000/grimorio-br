@@ -18,7 +18,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/space-dragon-modulo-basico
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
   - ano: 2020
     idioma: pt-BR
@@ -33,7 +33,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/space-dragon-caixa-intergalatica
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de ficção científica pulp feito sobre as regras do Old Dragon.

@@ -17,7 +17,7 @@ edicoes:
     onde_encontrar:
       - url: https://retropunk.com.br/editora/roleplaying/terra_devastada_edicao_apocalipse/
         modalidade: editora
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de sobrevivência num mundo pós-apocalíptico tomado por zumbis.

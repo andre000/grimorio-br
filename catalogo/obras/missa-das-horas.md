@@ -12,7 +12,7 @@ edicoes:
     onde_encontrar:
       - url: https://assimilareditora.com.br/produto/assimilacao-rpg-missa-das-horas/
         modalidade: editora
-        verificado_em: 2026-12-07
+        verificado_em: 2026-12-23
         estado: ok
 ---
 Primeira aventura oficial de Assimilação RPG, sobre uma revolta contra o culto que domina um abrigo subterrâneo.

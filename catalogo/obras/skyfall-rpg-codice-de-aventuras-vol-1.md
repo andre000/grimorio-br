@@ -15,7 +15,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/skyfall-codice-de-aventuras-vol-1
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 Coletânea de 12 aventuras para Skyfall RPG no continente de Opath, do nível 1 ao 12.

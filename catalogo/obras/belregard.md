@@ -17,7 +17,7 @@ edicoes:
         estado: ok
       - url: https://www.skoob.com.br/book/980508
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de horror num cenário medieval cru e brutal, inspirado na Europa após a queda do Império Romano.

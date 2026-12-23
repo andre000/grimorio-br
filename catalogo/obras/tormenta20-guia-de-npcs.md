@@ -13,7 +13,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/tormenta-20-guia-de-npc-s
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
   - ano: 2024
     idioma: pt-BR

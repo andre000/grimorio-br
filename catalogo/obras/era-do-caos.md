@@ -12,7 +12,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/era-do-caos
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 Um Brasil urbano de futuro próximo em que criaturas do folclore nacional tentam se adaptar à cidade.

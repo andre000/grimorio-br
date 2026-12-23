@@ -12,11 +12,11 @@ edicoes:
     onde_encontrar:
       - url: https://retropunk.com.br/editora/roleplaying/fora_de_catalogo/abismo_infinito/
         modalidade: editora
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
       - url: https://ludopedia.com.br/jogo/abismo-infinito
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG narrativo de horror psicológico sobre astronautas presos em pesadelos lúcidos longe da Terra.

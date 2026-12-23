@@ -21,7 +21,7 @@ edicoes:
         estado: ok
       - url: https://ludopedia.com.br/jogo/assimilacao-rpg
         modalidade: acervo
-        verificado_em: 2026-12-07
+        verificado_em: 2026-12-23
         estado: ok
   - ano: 2026
     idioma: pt-BR
@@ -29,12 +29,12 @@ edicoes:
     onde_encontrar:
       - url: https://assimilareditora.com.br/produto/assimilacao-rpg-livro-basico-e-digital/
         modalidade: editora
-        verificado_em: 2026-12-07
+        verificado_em: 2026-12-23
         estado: ok
         notas: Físico + PDF
       - url: https://assimilareditora.com.br/produto/assimilacao-rpg-livro-basico-versao-digital/
         modalidade: editora
-        verificado_em: 2026-12-07
+        verificado_em: 2026-12-23
         estado: ok
         notas: Só PDF
 ---

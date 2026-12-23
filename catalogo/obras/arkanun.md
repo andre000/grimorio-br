@@ -54,7 +54,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/arkanun
         modalidade: acervo
-        verificado_em: 2026-11-27
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de horror gótico na Europa medieval do século XIV, o primeiro livro do Sistema Daemon.

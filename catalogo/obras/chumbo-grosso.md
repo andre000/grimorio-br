@@ -11,7 +11,7 @@ edicoes:
     onde_encontrar:
       - url: https://ludopedia.com.br/jogo/chumbo-grosso
         modalidade: acervo
-        verificado_em: 2026-12-10
+        verificado_em: 2026-12-23
         estado: ok
 ---
 RPG de humor em que caipiras defendem a Terra de uma invasão alienígena.
