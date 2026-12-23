@@ -307,7 +307,7 @@ Cartão branco de raio 1.75rem com uma lista de edições em ordem de ano; cada 
 - **Movimento:** a seta de link externo dá um passo de 2px para fora no hover e no foco; o toque afunda a linha para scale(0.985).
 
 ### Campanhas perto de fechar
-Bloco de papel pardo na home, abaixo de "Lançamentos recentes", com as campanhas abertas em ordem de fechamento. Cada linha começa com uma mini folhinha de calendário (mês numa faixa verde, dia em Bricolage 800). Até 7 dias do fim, a faixa fica vermelho-terra e o "fecha em N dias" fica em tinta terra. A conta dos dias é feita no navegador, e o bloco some quando nenhuma campanha está aberta.
+Bloco de papel pardo na home, abaixo de "Lançamentos recentes", com até 4 campanhas abertas em ordem de fechamento, sem rótulo acima do título. O sistema some da linha quando tem o mesmo nome da Obra, e a data por extenso fica disponível ao leitor de tela. Cada linha começa com uma mini folhinha de calendário (mês numa faixa verde, dia em Bricolage 800). Até 7 dias do fim, a faixa fica vermelho-terra e o "fecha em N dias" fica em tinta terra. A conta dos dias é feita no navegador, e o bloco some quando nenhuma campanha está aberta.
 
 ### Tile Band
 Faixa decorativa de 1.5rem de altura, azulejo de 1.5rem em campo verde, sobre o rodapé.

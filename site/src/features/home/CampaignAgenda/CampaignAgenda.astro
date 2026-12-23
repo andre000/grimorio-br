@@ -1,5 +1,6 @@
 ---
-import { type ClosingCampaign, todayInBrazil } from "../home.ts";
+import type { ClosingCampaign } from "../home.ts";
+import { todayInBrazil } from "../campaign-days.ts";
 import styles from "./CampaignAgenda.module.css";
 
 interface Props {
@@ -8,27 +9,36 @@ interface Props {
 }
 
 const { campaigns, headingId } = Astro.props;
-const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const crowdfundingSearch = `/busca/?${new URLSearchParams({ Situação: "Em financiamento" })}`;
-
 const [thisYear, thisMonth] = todayInBrazil(new Date()).split("-").map(Number);
 
 function parts(iso: string) {
   const [year, month, day] = iso.split("-");
-  const name = months[Number(month) - 1];
-  const monthsAhead = (Number(year) - thisYear!) * 12 + Number(month) - thisMonth!;
-  return { month: monthsAhead >= 12 ? `${name}/${year!.slice(2)}` : name, day: Number(day), short: `${day}/${month}` };
+  const name = months[Number(month) - 1]!;
+  const short = name.slice(0, 3);
+  const showYear = (Number(year) - thisYear!) * 12 + Number(month) - thisMonth! >= 12;
+  return {
+    month: showYear ? `${short}/${year!.slice(2)}` : short,
+    day: Number(day),
+    short: `${day}/${month}`,
+    spoken: `${Number(day)} de ${name}${showYear ? ` de ${year}` : ""}`,
+  };
+}
+
+function sameName(a: string, b: string): boolean {
+  return a.localeCompare(b, "pt-BR", { sensitivity: "base" }) === 0;
 }
 ---
 <div class={styles.head}>
-  <span class={styles.label}>Financiamento coletivo</span>
   <h2 id={headingId}>Campanhas perto de fechar</h2>
-  <p class={styles.lead}>Ainda dá tempo de apoiar.</p>
+  <p class={styles.lead}>Financiamentos coletivos que terminam em breve. Ainda dá tempo de apoiar.</p>
   <a href={crowdfundingSearch}>Ver todas em financiamento&nbsp;<span aria-hidden="true">→</span></a>
 </div>
 <ol class={styles.list}>
   {campaigns.map(({ work, campaignEnd }) => {
     const date = parts(campaignEnd);
+    const system = sameName(work.system.name, work.title) ? undefined : work.system.name;
     return (
       <li data-campaign-end={campaignEnd}>
         <a class={styles.row} href={`/obras/${work.slug}/`}>
@@ -38,9 +48,11 @@ function parts(iso: string) {
           </span>
           <span class={styles.text}>
             <strong>{work.title}</strong>
-            <span>{work.system.name}&nbsp;· <span class={styles.when} data-campaign-phrase>até {date.short}</span></span>
+            <span>
+              {system && <>{system}&nbsp;· </>}
+              <time class={styles.when} datetime={campaignEnd}><span data-campaign-phrase>até {date.short}</span><span class="visually-hidden"> ({date.spoken})</span></time>
+            </span>
           </span>
-          <span class={styles.arrow} aria-hidden="true">→</span>
         </a>
       </li>
     );

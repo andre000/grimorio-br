@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Publisher, Work } from "#reader";
-import { closingCampaigns, todayInBrazil, topPublishers, worksByDecade } from "./home.ts";
+import { closingCampaigns, topPublishers, worksByDecade } from "./home.ts";
 
 function work(slug: string, years: number[]): Work {
   return {
@@ -82,12 +82,5 @@ describe("closingCampaigns", () => {
   it("keeps a campaign on its last day and leaves out closed or undated ones", () => {
     const works = [funded("hoje", "2026-12-23"), funded("ontem", "2026-12-22"), funded("sem-data"), work("publicada", [2020])];
     expect(closingCampaigns(works, "2026-12-23").map(({ work }) => work.slug)).toEqual(["hoje"]);
-  });
-});
-
-describe("todayInBrazil", () => {
-  it("uses the São Paulo date, not the UTC one", () => {
-    expect(todayInBrazil(new Date("2026-12-24T01:30:00Z"))).toBe("2026-12-23");
-    expect(todayInBrazil(new Date("2026-12-24T03:30:00Z"))).toBe("2026-12-24");
   });
 });

@@ -1,8 +1,14 @@
-export function daysUntil(isoDate: string, now: Date): number {
+export function todayInBrazil(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(now);
+}
+
+function dayNumber(isoDate: string): number {
   const [year, month, day] = isoDate.split("-").map(Number);
-  const end = Date.UTC(year!, month! - 1, day!);
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((end - today) / 86_400_000);
+  return Date.UTC(year!, month! - 1, day!) / 86_400_000;
+}
+
+export function daysUntil(isoDate: string, now: Date): number {
+  return dayNumber(isoDate) - dayNumber(todayInBrazil(now));
 }
 
 export function closingPhrase(days: number): string {

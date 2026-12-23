@@ -4,14 +4,6 @@
   gap: var(--space-3);
 }
 
-.label {
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-
 .head h2 {
   font-size: var(--text-headline);
   line-height: 1.05;
@@ -35,8 +27,8 @@
 
 .row {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
-  align-items: start;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
   gap: var(--space-3);
   min-height: 4rem;
   padding-block: var(--space-2);
@@ -44,7 +36,7 @@
   text-decoration: none;
 }
 
-.list li:first-child .row { border-top: 1px solid var(--color-line); }
+.list li:last-child .row { border-bottom: 0; }
 
 .page {
   display: grid;
@@ -92,17 +84,8 @@
 
 [data-urgent] [data-campaign-phrase] { color: var(--color-red-ink); font-weight: 700; }
 
-.arrow {
-  align-self: center;
-  font-weight: 800;
-  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .row:hover strong { text-decoration: underline; text-decoration-color: var(--color-red); }
-  .row:hover .arrow { transform: translateX(4px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .arrow { transition: none; }
-}
+.row:focus-visible { border-radius: var(--radius-sm); }

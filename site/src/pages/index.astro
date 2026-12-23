@@ -5,7 +5,8 @@ import { project } from "#shared/config.ts";
 import { decadePages, genrePages } from "#shared/lists.ts";
 import Base from "../layouts/Base.astro";
 import HomeMosaic from "#features/home/HomeMosaic/HomeMosaic.astro";
-import { closingCampaigns, todayInBrazil } from "#features/home/home.ts";
+import { closingCampaigns } from "#features/home/home.ts";
+import { todayInBrazil } from "#features/home/campaign-days.ts";
 import { loadCatalog } from "#shared/catalog.ts";
 
 const catalog = loadCatalog();
@@ -18,6 +19,6 @@ const today = todayInBrazil(new Date());
     systemCount={catalog.systems.length}
     genres={genrePages(catalog.works).slice(0, 4)}
     decadesWithPage={decadePages(catalog.works).map((page) => page.decade)}
-    campaigns={closingCampaigns(catalog.works, today, 8)}
+    campaigns={closingCampaigns(catalog.works, today, 4)}
   />
 </Base>

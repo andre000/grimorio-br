@@ -41,6 +41,3 @@ export function closingCampaigns(works: Work[], today: string, limit = Infinity)
     .slice(0, limit);
 }
 
-export function todayInBrazil(now: Date): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(now);
-}
