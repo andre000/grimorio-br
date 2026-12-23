@@ -87,7 +87,7 @@ O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
 | `numero` | não | `2` | O número da edição: `2` para "2ª edição". Começa em 1. |
 | `isbn` | não | `978-85-7522-123-4` | 10 ou 13 dígitos; o de 10 pode terminar em `X`. Use hífens entre os dígitos ou escreva entre aspas (`"9788575221234"`): sem isso, o zero do começo se perde. |
 | `notas` | não | `Revisada e ampliada.` | Um comentário curto sobre esta Edição. |
-| `em_financiamento` | não | `true` | Use quando a Edição está numa campanha de financiamento coletivo que ainda não entregou o livro. O `ano` é o ano da campanha. Quando o livro sair, apague o campo e troque o `ano` pelo ano em que ele saiu. |
+| `em_financiamento` | não | `true` | Use quando a Edição está numa campanha de financiamento coletivo que ainda não entregou o livro. O `ano` é o ano da campanha. Quando o livro sair, apague este campo e o `entrega_prevista`, e troque o `ano` pelo ano em que ele saiu. |
 | `entrega_prevista` | não | `2027-03` | O mês em que a campanha promete entregar o livro, no formato AAAA-MM. Só vale junto com `em_financiamento: true`. O verificador de links só lista a Edição depois que esse mês passar. Sem o campo, ela aparece toda semana. |
 | `onde_encontrar` | não | | Os links da Edição. Se você não achar nenhum, deixe o campo de fora: a Edição aparece como sem link disponível. |
 
