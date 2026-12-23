@@ -15,6 +15,7 @@ const filters = [
   ...work.genres.map((genre) => `Gênero:${genre.name}`),
   ...new Set(work.editions.map((edition) => `Editora:${edition.publisher.name}`)),
   ...work.decades.map((decade) => `Década:Anos ${decade}`),
+  ...(work.editions.some((edition) => edition.crowdfunding) ? ["Situação:Em financiamento"] : []),
 ];
 
 const years = work.editions.map((edition) => edition.year);

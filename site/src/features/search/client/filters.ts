@@ -22,7 +22,7 @@ type FilterGroup = {
   expanded: boolean;
 };
 
-const filterOrder = ["Tipo", "Gênero", "Sistema", "Editora", "Década"];
+const filterOrder = ["Situação", "Tipo", "Gênero", "Sistema", "Editora", "Década"];
 const collapsedSize = 6;
 const searchableGroupSize = 10;
 
