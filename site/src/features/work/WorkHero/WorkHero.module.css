@@ -67,6 +67,17 @@
 .chips .chipStrong { background: var(--color-green); color: var(--color-surface); }
 .chips .chipStrong:hover { border-color: var(--color-green-deep); background: var(--color-green-deep); }
 
+.chips .chipCrowdfunding {
+  gap: 0.35rem;
+  border: 2px dashed rgb(21 33 28 / 0.45);
+  background: var(--color-paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.chips .chipCrowdfunding:hover { border-color: var(--color-ink); }
+
+.chipCrowdfunding svg { width: 1em; height: 1em; flex: none; color: var(--color-red-ink); }
+
 .title {
   font-size: var(--text-display);
   line-height: 0.95;

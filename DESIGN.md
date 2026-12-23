@@ -278,7 +278,7 @@ Um só botão de verdade, sólido e direto.
 
 ### Chips
 - **Style:** pílula branca, Manrope 700 em 0.92rem, padding 0.3rem 0.85rem. Na Obra, chips de Tipo, Sistema e similares.
-- **State:** a variante forte (verde com texto branco) marca o tipo da entrada (chip de tipo na Obra e na entrada de Editora, Pessoa e Sistema). Os atalhos da home são pílulas vazadas com borda branca a 55% que viram brancas com texto verde no hover.
+- **State:** a variante forte (verde com texto branco) marca o tipo da entrada (chip de tipo na Obra e na entrada de Editora, Pessoa e Sistema). Na Obra com Edição em financiamento, o último chip é papel creme com borda tracejada de 2px e ícone de relógio em tinta terra, mostra o mês de entrega prevista ("Em financiamento · entrega mai/2027") e leva à Edição em "Onde encontrar". Os atalhos da home são pílulas vazadas com borda branca a 55% que viram brancas com texto verde no hover.
 
 ### Cards / Containers
 - **Corner Style:** 1rem para cartões de lista, 1.75rem para painéis.

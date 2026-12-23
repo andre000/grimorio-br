@@ -2,6 +2,7 @@
 import type { Edition } from "#reader";
 import { languageName } from "#shared/labels.ts";
 import WhereToFindLink from "../WhereToFindLink/WhereToFindLink.astro";
+import { CROWDFUNDING_ANCHOR, crowdfundingEdition } from "../crowdfunding.ts";
 import styles from "./WhereToFind.module.css";
 
 interface Props {
@@ -17,6 +18,7 @@ const availableNow = [...chronological]
       .filter((link) => link.status === "ok")
       .map((link) => ({ link, context: `Edição de ${edition.year} · ${edition.publisher.name}` })),
   );
+const crowdfunding = crowdfundingEdition(editions);
 const showSummary = editions.length > 1 && availableNow.length > 0;
 const EditionHeading = showSummary ? "h4" : "h3";
 
@@ -46,7 +48,7 @@ function editionTitle(edition: Edition): string {
     {showSummary && <h3 class={styles.sectionHeading}>Todas as Edições</h3>}
     <ol class={styles.editions}>
       {chronological.map((edition) => (
-        <li class={styles.edition}>
+        <li class={styles.edition} id={edition === crowdfunding ? CROWDFUNDING_ANCHOR : undefined}>
           <EditionHeading class={styles.editionHeading}>{editionTitle(edition)}</EditionHeading>
           <p class={styles.editionMeta}>
             Editora: <a href={`/editoras/${edition.publisher.slug}/`}>{edition.publisher.name}</a>
