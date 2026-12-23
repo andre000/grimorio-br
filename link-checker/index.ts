@@ -16,7 +16,13 @@ type ProbeResult = { reason: string; verdict: LinkVerdict } | undefined;
 
 const robotBlockingStatuses = new Set([401, 403, 429]);
 
-const skippedHosts = ["ludopedia.com.br"];
+const skippedHosts = [
+  "ludopedia.com.br",
+  "retropunk.com.br",
+  "drivethrurpg.com",
+  "skoob.com.br",
+  "assimilareditora.com.br",
+];
 
 function isSkipped(url: string): boolean {
   const { hostname } = new URL(url);
