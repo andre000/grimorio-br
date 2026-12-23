@@ -25,3 +25,22 @@ export function topPublishers(publishers: Publisher[], limit: number): Publisher
     .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "pt-BR"))
     .slice(0, limit);
 }
+
+export type ClosingCampaign = { work: Work; campaignEnd: string };
+
+export function closingCampaigns(works: Work[], today: string, limit = Infinity): ClosingCampaign[] {
+  return works
+    .flatMap((work) => {
+      const ends = work.editions
+        .filter((edition) => edition.crowdfunding && edition.campaignEnd !== undefined && edition.campaignEnd >= today)
+        .map((edition) => edition.campaignEnd as string)
+        .sort();
+      return ends[0] ? [{ work, campaignEnd: ends[0] }] : [];
+    })
+    .sort((a, b) => a.campaignEnd.localeCompare(b.campaignEnd) || a.work.title.localeCompare(b.work.title, "pt-BR"))
+    .slice(0, limit);
+}
+
+export function todayInBrazil(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo" }).format(now);
+}

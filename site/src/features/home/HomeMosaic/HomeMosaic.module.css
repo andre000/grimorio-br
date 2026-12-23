@@ -246,6 +246,13 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
   letter-spacing: -0.03em;
 }
 
+.agenda {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: var(--space-5);
+  background: var(--color-paper-deep);
+}
+
 .decades,
 .publishers { grid-column: span 6; }
 
@@ -337,6 +344,7 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
   .stats, .featured { grid-column: span 3; }
   .category { grid-column: span 3; }
   .recent, .about, .decades, .publishers { grid-column: 1 / -1; }
+  .agenda { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 }
 
 @media (max-width: 40rem) {
@@ -349,7 +357,7 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
   .category { grid-column: span 1; min-height: 8.5rem; padding: var(--space-3); gap: var(--space-2); }
   .category::after { width: 3rem; height: 3rem; }
   .category strong { font-size: var(--text-xl); }
-  .recent, .decades, .publishers { padding: var(--space-4) var(--space-3); }
+  .recent, .agenda, .decades, .publishers { padding: var(--space-4) var(--space-3); }
   .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
   .publisherList { grid-template-columns: minmax(0, 1fr); }
 }

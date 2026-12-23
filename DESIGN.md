@@ -297,7 +297,7 @@ Um só botão de verdade, sólido e direto.
 - **Rodapé:** campo verde-floresta, nome em Bricolage 800, texto legal em verde claro, precedido pela faixa de azulejo.
 
 ### Cover Placeholder (assinatura)
-Capa gerada em proporção 3:4: faixa de azulejo nos 30% superiores, título em Bricolage 800 (12.5cqi) ancorado embaixo, categoria em linha simples logo abaixo. Cor de campo determinística pelo slug (ver Colors). Na grade, uma Obra com alguma Edição em financiamento ganha uma fita diagonal no canto superior direito: papel creme, texto tinta em Manrope 800, costura tracejada e a sombra da tinta; tudo em `cqi`, para a fita acompanhar o tamanho da capa. Tamanhos sm (raio 0.5rem, sem sombra), md (raio 1rem) e lg (raio 1.75rem). Na grade, hover e foco levantam a capa 4px e giram -1deg em 220ms, e a faixa de azulejo corre 11% em 520ms; o toque afunda a capa para scale(0.98). A home é um mosaico de blocos numa grade de 12 colunas (busca, total de Obras, destaque, Tipos, lançamentos recentes, décadas, Editoras), que entram em sequência (560ms, 45ms entre blocos) e sobem 3px no hover. A capa da grade e a capa grande da Obra têm o mesmo `view-transition-name` (`capa-<slug>`, só com a prop `morph`), então a capa cresce até a página da Obra na navegação.
+Capa gerada em proporção 3:4: faixa de azulejo nos 30% superiores, título em Bricolage 800 (12.5cqi) ancorado embaixo, categoria em linha simples logo abaixo. Cor de campo determinística pelo slug (ver Colors). Na grade, uma Obra com alguma Edição em financiamento ganha uma fita diagonal no canto superior direito: papel creme, texto tinta em Manrope 800, costura tracejada e a sombra da tinta; tudo em `cqi`, para a fita acompanhar o tamanho da capa. Tamanhos sm (raio 0.5rem, sem sombra), md (raio 1rem) e lg (raio 1.75rem). Na grade, hover e foco levantam a capa 4px e giram -1deg em 220ms, e a faixa de azulejo corre 11% em 520ms; o toque afunda a capa para scale(0.98). A home é um mosaico de blocos numa grade de 12 colunas (busca, total de Obras, destaque, Tipos, lançamentos recentes, campanhas perto de fechar, décadas, Editoras), que entram em sequência (560ms, 45ms entre blocos) e sobem 3px no hover. A capa da grade e a capa grande da Obra têm o mesmo `view-transition-name` (`capa-<slug>`, só com a prop `morph`), então a capa cresce até a página da Obra na navegação.
 
 ### Where To Find (assinatura)
 Cartão branco de raio 1.75rem com uma lista de edições em ordem de ano; cada edição tem linhas de link em grade (modalidade em Bricolage 800 à esquerda, domínio com ícone de link externo à direita, data de verificação embaixo).
@@ -305,6 +305,9 @@ Cartão branco de raio 1.75rem com uma lista de edições em ordem de ano; cada 
 - **Editora:** a única linha preenchida: vermelho-terra com texto branco, hover em terra queimada.
 - **Quebrado:** borda tracejada, texto esmaecido, domínio riscado, aviso em tinta terra 700 com o ícone de azulejo rachado, e não é link (é um `div`).
 - **Movimento:** a seta de link externo dá um passo de 2px para fora no hover e no foco; o toque afunda a linha para scale(0.985).
+
+### Campanhas perto de fechar
+Bloco de papel pardo na home, abaixo de "Lançamentos recentes", com as campanhas abertas em ordem de fechamento. Cada linha começa com uma mini folhinha de calendário (mês numa faixa verde, dia em Bricolage 800). Até 7 dias do fim, a faixa fica vermelho-terra e o "fecha em N dias" fica em tinta terra. A conta dos dias é feita no navegador, e o bloco some quando nenhuma campanha está aberta.
 
 ### Tile Band
 Faixa decorativa de 1.5rem de altura, azulejo de 1.5rem em campo verde, sobre o rodapé.

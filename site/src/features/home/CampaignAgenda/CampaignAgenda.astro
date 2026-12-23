@@ -1,0 +1,66 @@
+---
+import { type ClosingCampaign, todayInBrazil } from "../home.ts";
+import styles from "./CampaignAgenda.module.css";
+
+interface Props {
+  campaigns: ClosingCampaign[];
+  headingId: string;
+}
+
+const { campaigns, headingId } = Astro.props;
+const months = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const crowdfundingSearch = `/busca/?${new URLSearchParams({ Situação: "Em financiamento" })}`;
+
+const [thisYear, thisMonth] = todayInBrazil(new Date()).split("-").map(Number);
+
+function parts(iso: string) {
+  const [year, month, day] = iso.split("-");
+  const name = months[Number(month) - 1];
+  const monthsAhead = (Number(year) - thisYear!) * 12 + Number(month) - thisMonth!;
+  return { month: monthsAhead >= 12 ? `${name}/${year!.slice(2)}` : name, day: Number(day), short: `${day}/${month}` };
+}
+---
+<div class={styles.head}>
+  <span class={styles.label}>Financiamento coletivo</span>
+  <h2 id={headingId}>Campanhas perto de fechar</h2>
+  <p class={styles.lead}>Ainda dá tempo de apoiar.</p>
+  <a href={crowdfundingSearch}>Ver todas em financiamento&nbsp;<span aria-hidden="true">→</span></a>
+</div>
+<ol class={styles.list}>
+  {campaigns.map(({ work, campaignEnd }) => {
+    const date = parts(campaignEnd);
+    return (
+      <li data-campaign-end={campaignEnd}>
+        <a class={styles.row} href={`/obras/${work.slug}/`}>
+          <span class={styles.page} aria-hidden="true">
+            <span class={styles.month}>{date.month}</span>
+            <span class={styles.day}>{date.day}</span>
+          </span>
+          <span class={styles.text}>
+            <strong>{work.title}</strong>
+            <span>{work.system.name}&nbsp;· <span class={styles.when} data-campaign-phrase>até {date.short}</span></span>
+          </span>
+          <span class={styles.arrow} aria-hidden="true">→</span>
+        </a>
+      </li>
+    );
+  })}
+</ol>
+
+<script>
+  import { closingPhrase, daysUntil } from "../campaign-days.ts";
+
+  const now = new Date();
+  for (const item of document.querySelectorAll<HTMLElement>("[data-campaign-end]")) {
+    const days = daysUntil(item.dataset.campaignEnd!, now);
+    if (days < 0) {
+      item.remove();
+      continue;
+    }
+    item.toggleAttribute("data-urgent", days <= 7);
+    item.querySelector("[data-campaign-phrase]")!.textContent = closingPhrase(days);
+  }
+  for (const tile of document.querySelectorAll<HTMLElement>("[data-campaign-agenda]")) {
+    if (!tile.querySelector("[data-campaign-end]")) tile.remove();
+  }
+</script>

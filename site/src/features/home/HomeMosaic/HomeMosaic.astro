@@ -1,6 +1,7 @@
 ---
 import type { Publisher, Work } from "#reader";
-import { topPublishers, worksByDecade } from "../home.ts";
+import { type ClosingCampaign, topPublishers, worksByDecade } from "../home.ts";
+import CampaignAgenda from "../CampaignAgenda/CampaignAgenda.astro";
 import type { GenrePage } from "#shared/lists.ts";
 import { recentWorks } from "#shared/recent-works.ts";
 import CoverPlaceholder from "#shared/components/CoverPlaceholder/CoverPlaceholder.astro";
@@ -13,9 +14,10 @@ interface Props {
   systemCount: number;
   genres: GenrePage[];
   decadesWithPage: number[];
+  campaigns: ClosingCampaign[];
 }
 
-const { works, publishers, systemCount, genres, decadesWithPage } = Astro.props;
+const { works, publishers, systemCount, genres, decadesWithPage, campaigns } = Astro.props;
 
 const [featured, ...recent] = recentWorks(works, 5);
 const categoryColors = ["green", "blue", "red", "yellow"];
@@ -109,8 +111,14 @@ function search(filter: string, value: string): string {
     <span class={styles.small}>Como o catálogo é feito <span aria-hidden="true">→</span></span>
   </a>
 
+  {campaigns.length > 0 && (
+    <section class:list={[styles.tile, styles.agenda]} aria-labelledby="campanhas" data-campaign-agenda style="--i: 9">
+      <CampaignAgenda campaigns={campaigns} headingId="campanhas" />
+    </section>
+  )}
+
   {decades.length > 0 && (
-    <section class:list={[styles.tile, styles.decades]} aria-labelledby="decadas" style="--i: 9">
+    <section class:list={[styles.tile, styles.decades]} aria-labelledby="decadas" style="--i: 10">
       <div class={styles.tileHead}>
         <h2 id="decadas">Por década</h2>
       </div>
@@ -129,7 +137,7 @@ function search(filter: string, value: string): string {
   )}
 
   {ranking.length > 0 && (
-    <section class:list={[styles.tile, styles.publishers]} aria-labelledby="editoras" style="--i: 10">
+    <section class:list={[styles.tile, styles.publishers]} aria-labelledby="editoras" style="--i: 11">
       <div class={styles.tileHead}>
         <h2 id="editoras">Editoras</h2>
         <a href="/editoras/">Ver todas</a>
