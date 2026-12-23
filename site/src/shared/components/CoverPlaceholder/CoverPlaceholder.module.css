@@ -42,7 +42,6 @@
   font-family: var(--font-body);
   font-weight: 600;
   font-size: max(0.55rem, 6.5cqi);
-  opacity: 0.85;
 }
 
 .title {

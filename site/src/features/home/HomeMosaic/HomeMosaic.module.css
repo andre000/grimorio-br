@@ -335,7 +335,6 @@ a.tile:active { transform: scale(0.99); transition-duration: 90ms; }
   font-weight: 600;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
-  opacity: 0.8;
 }
 
 @media (max-width: 63.99rem) {

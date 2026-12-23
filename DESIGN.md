@@ -231,7 +231,7 @@ No código, cada degrau é um token `--text-*` em `site/src/styles/tokens.css` (
 - **Meta** (400, 0.92rem, ink-muted): sistema e anos sob cartões, contagens de filtro (tabular-nums), trilhas de navegação. **Fine** (0.82rem): datas de verificação.
 
 ### Named Rules
-**The Plain Category Rule.** A categoria aparece sob o título da capa como uma linha simples em Manrope 600, com opacidade 0.85, em caixa normal. Nunca como eyebrow em caixa alta acima do título, nem em lugar nenhum do site.
+**The Plain Category Rule.** A categoria aparece sob o título da capa como uma linha simples em Manrope 600, em branco puro e caixa normal; a diferença para o título vem só do peso, porque transparência deixa o texto abaixo de 4,5:1 na capa vermelha. Nunca como eyebrow em caixa alta acima do título, nem em lugar nenhum do site.
 
 **The Tabular Year Rule.** Anos, contagens e datas usam `tabular-nums` quando aparecem em coluna (lista de edições, contagem de filtros).
 
