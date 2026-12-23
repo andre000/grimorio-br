@@ -8,6 +8,7 @@ edicoes:
     idioma: pt-BR
     editora: editora-movimento
     em_financiamento: true
+    fim_campanha: 2026-05-02
     entrega_prevista: 2026-07
     onde_encontrar:
       - url: https://www.catarse.com.br/verdadesesegredosrpg

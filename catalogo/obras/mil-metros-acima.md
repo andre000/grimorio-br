@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: bondstone-studio
     em_financiamento: true
+    fim_campanha: 2027-01-01
     onde_encontrar:
       - url: https://www.catarse.com.br/milmetrosacima
         modalidade: loja

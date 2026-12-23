@@ -14,6 +14,7 @@ edicoes:
     editora: universo-simulado
     numero: 2
     em_financiamento: true
+    fim_campanha: 2027-01-08
     entrega_prevista: 2027-12
     notas: Financiada no Catarse em 2026.
     onde_encontrar:

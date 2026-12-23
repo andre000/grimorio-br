@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: nozes-game-studio
     em_financiamento: true
+    fim_campanha: 2027-01-12
     entrega_prevista: 2027-12
     onde_encontrar:
       - url: https://www.catarse.com.br/codexmaster

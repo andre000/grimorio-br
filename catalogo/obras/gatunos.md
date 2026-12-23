@@ -21,6 +21,7 @@ edicoes:
     editora: coisinha-verde
     numero: 2
     em_financiamento: true
+    fim_campanha: 2026-07-07
     notas: "Gatunos: Crimes em Porto Linber."
     onde_encontrar:
       - url: https://www.catarse.com.br/gatunosrpg

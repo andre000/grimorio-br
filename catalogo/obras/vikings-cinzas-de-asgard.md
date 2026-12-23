@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: rpg-solo-brasil
     em_financiamento: true
+    fim_campanha: 2027-01-08
     notas: Só PDF.
     onde_encontrar:
       - url: https://www.catarse.com.br/vikings-cinzas-de-asgard

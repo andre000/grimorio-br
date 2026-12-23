@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: enila-ramos-de-mattos
     em_financiamento: true
+    fim_campanha: 2026-12-31
     entrega_prevista: 2027-01
     notas: Revista física + PDF.
     onde_encontrar:

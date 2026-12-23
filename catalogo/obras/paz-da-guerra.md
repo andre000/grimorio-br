@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: conrado-serrado-de-almeida
     em_financiamento: true
+    fim_campanha: 2026-12-27
     notas: Pré-release digital liberado aos apoiadores.
     onde_encontrar:
       - url: https://www.catarse.com.br/paz-da-guerra

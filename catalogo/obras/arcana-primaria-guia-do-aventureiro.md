@@ -18,6 +18,7 @@ edicoes:
     idioma: pt-BR
     editora: nozes-game-studio
     em_financiamento: true
+    fim_campanha: 2026-12-07
     entrega_prevista: 2027-03
     notas: Primeira edição impressa; PDF beta liberado aos apoiadores.
     onde_encontrar:

@@ -80,6 +80,10 @@ const monthSchema = z
   .string({ error: (issue) => (issue.input === undefined ? undefined : "Use o ano e o mês, no formato AAAA-MM. Ex.: 2027-03") })
   .regex(monthPattern, "Use o ano e o mês, no formato AAAA-MM. Ex.: 2027-03");
 
+const campaignEndSchema = z.iso.date({
+  error: (issue) => (issue.input === undefined ? undefined : "Use a data no formato AAAA-MM-DD. Ex.: 2027-01-12"),
+});
+
 function createEditionSchema(known: KnownSlugs) {
   return z
     .strictObject({
@@ -94,11 +98,16 @@ function createEditionSchema(known: KnownSlugs) {
     notas: z.string().optional(),
     em_financiamento: z.boolean().optional(),
     entrega_prevista: monthSchema.optional(),
+    fim_campanha: campaignEndSchema.optional(),
     onde_encontrar: z.array(whereToFindSchema).optional(),
   })
     .refine((edition) => edition.entrega_prevista === undefined || edition.em_financiamento === true, {
       message: "Use entrega_prevista só junto com em_financiamento: true.",
       path: ["entrega_prevista"],
+    })
+    .refine((edition) => edition.fim_campanha === undefined || edition.em_financiamento === true, {
+      message: "Use fim_campanha só junto com em_financiamento: true.",
+      path: ["fim_campanha"],
     });
 }
 
@@ -150,6 +159,7 @@ export type Edition = {
   notes?: string;
   crowdfunding?: true;
   expectedDelivery?: string;
+  campaignEnd?: string;
   whereToFind: WhereToFind[];
 };
 
@@ -340,6 +350,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
         ...(edition.notas !== undefined && { notes: edition.notas }),
         ...(edition.em_financiamento === true && { crowdfunding: true as const }),
         ...(edition.entrega_prevista !== undefined && { expectedDelivery: edition.entrega_prevista }),
+        ...(edition.fim_campanha !== undefined && { campaignEnd: edition.fim_campanha }),
         whereToFind: (edition.onde_encontrar ?? []).map((link) => ({
           url: link.url,
           access: link.modalidade,

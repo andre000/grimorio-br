@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: anatopia
     em_financiamento: true
+    fim_campanha: 2027-01-12
     entrega_prevista: 2027-09
     notas: PDF liberado aos apoiadores; impresso previsto para setembro de 2027.
     onde_encontrar:

@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: new-order
     em_financiamento: true
+    fim_campanha: 2025-07-12
     notas: Selo The Last Order; PDF beta liberado aos apoiadores.
     onde_encontrar:
       - url: https://www.catarse.com.br/ashes

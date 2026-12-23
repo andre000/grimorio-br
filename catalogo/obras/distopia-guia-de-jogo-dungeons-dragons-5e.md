@@ -9,6 +9,7 @@ edicoes:
     idioma: pt-BR
     editora: tria-editora
     em_financiamento: true
+    fim_campanha: 2023-08-31
     onde_encontrar:
       - url: https://www.catarse.com.br/distopia_campanha
         modalidade: loja

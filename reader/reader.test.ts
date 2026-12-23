@@ -698,6 +698,59 @@ edicoes:
     });
   });
 
+  it("reads the campaign end date of an Edition in crowdfunding", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    em_financiamento: true\n    fim_campanha: 2027-01-12\n",
+      ),
+    });
+
+    const result = readCatalog(dir);
+
+    expect(result.ok && result.catalog.works[0]?.editions[0]).toMatchObject({ crowdfunding: true, campaignEnd: "2027-01-12" });
+  });
+
+  it("rejects a campaign end that is not a full date", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    em_financiamento: true\n    fim_campanha: 2027-01\n",
+      ),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].fim_campanha",
+          reason: "Use a data no formato AAAA-MM-DD. Ex.: 2027-01-12",
+        },
+      ],
+    });
+  });
+
+  it("rejects a campaign end on an Edition that is not in crowdfunding", () => {
+    const dir = createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        "    editora: dragao-de-papel\n",
+        "    editora: dragao-de-papel\n    fim_campanha: 2027-01-12\n",
+      ),
+    });
+
+    expect(readCatalog(dir)).toEqual({
+      ok: false,
+      errors: [
+        {
+          file: "obras/lamina-de-cobre.md",
+          field: "edicoes[0].fim_campanha",
+          reason: "Use fim_campanha só junto com em_financiamento: true.",
+        },
+      ],
+    });
+  });
+
   it("rejects an unknown Genre, an invalid ISBN and an edition number below 1", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork

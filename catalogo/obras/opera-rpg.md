@@ -28,6 +28,7 @@ edicoes:
     editora: new-order
     numero: 2
     em_financiamento: true
+    fim_campanha: 2025-09-19
     notas: PDF à venda desde dezembro de 2026; livro físico ainda pela campanha.
     onde_encontrar:
       - url: https://operarpg.com.br/loja/operarpg2ed
