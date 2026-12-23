@@ -8,9 +8,10 @@ interface Props {
   category: string;
   size?: "sm" | "md" | "lg";
   morph?: boolean;
+  crowdfunding?: boolean;
 }
 
-const { slug, title, category, size = "md", morph = false } = Astro.props;
+const { slug, title, category, size = "md", morph = false, crowdfunding = false } = Astro.props;
 ---
 <div
   class:list={[styles.cover, styles[size]]}
@@ -22,4 +23,5 @@ const { slug, title, category, size = "md", morph = false } = Astro.props;
   <div class={styles.tiles}></div>
   <span class={styles.title}>{title}</span>
   <span class={styles.category}>{category}</span>
+  {crowdfunding && <span class={styles.ribbon}>Em financiamento</span>}
 </div>

@@ -17,6 +17,10 @@ const items = works.flatMap((ref) => {
   return work ? [work] : [];
 });
 
+function isCrowdfunding(work: Work): boolean {
+  return work.editions.some((edition) => edition.crowdfunding);
+}
+
 function yearsOf(work: Work): string {
   const years = work.editions.map((edition) => edition.year);
   const first = Math.min(...years);
@@ -28,8 +32,9 @@ function yearsOf(work: Work): string {
   {items.map((work) => (
     <li>
       <a class={styles.card} href={`/obras/${work.slug}/`}>
-        <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} morph />
+        <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} crowdfunding={isCrowdfunding(work)} morph />
         <span class={styles.title} data-morph-work-title={work.slug}>{work.title}</span>
+        {isCrowdfunding(work) && <span class="visually-hidden">Em financiamento</span>}
         <span class={styles.meta}>{work.system.name} · <span class={styles.years}>{yearsOf(work)}</span></span>
       </a>
     </li>
