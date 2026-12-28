@@ -139,11 +139,11 @@ function loadFonts() {
   if (fonts) return fonts;
   const file = (pkg: string, name: string) => readFileSync(join(process.cwd(), "node_modules/@fontsource", pkg, "files", name));
   fonts = [
-    { name: "Bricolage Grotesque", data: file("bricolage-grotesque", "bricolage-grotesque-latin-700-normal.woff"), weight: 700, style: "normal" },
-    { name: "Bricolage Grotesque", data: file("bricolage-grotesque", "bricolage-grotesque-latin-800-normal.woff"), weight: 800, style: "normal" },
-    { name: "Manrope", data: file("manrope", "manrope-latin-500-normal.woff"), weight: 500, style: "normal" },
-    { name: "Manrope", data: file("manrope", "manrope-latin-600-normal.woff"), weight: 600, style: "normal" },
-    { name: "Manrope", data: file("manrope", "manrope-latin-700-normal.woff"), weight: 700, style: "normal" },
+    { name: "Bricolage Grotesque", data: file("bricolage-grotesque", "bricolage-grotesque-latin-700-normal.woff2"), weight: 700, style: "normal" },
+    { name: "Bricolage Grotesque", data: file("bricolage-grotesque", "bricolage-grotesque-latin-800-normal.woff2"), weight: 800, style: "normal" },
+    { name: "Manrope", data: file("manrope", "manrope-latin-500-normal.woff2"), weight: 500, style: "normal" },
+    { name: "Manrope", data: file("manrope", "manrope-latin-600-normal.woff2"), weight: 600, style: "normal" },
+    { name: "Manrope", data: file("manrope", "manrope-latin-700-normal.woff2"), weight: 700, style: "normal" },
   ];
   return fonts;
 }
