@@ -8,7 +8,7 @@ import styles from "./SearchResults.module.css";
   <h1 class={styles.pageTitle}>Catálogo</h1>
   <form class={styles.form} role="search" data-search-form>
     <label class={styles.label} for="search-input">Buscar no catálogo</label>
-    <input class={styles.input} id="search-input" type="search" placeholder="Título ou palavra" autocomplete="off" />
+    <input class={styles.input} id="search-input" type="search" placeholder="Título ou autor" autocomplete="off" />
   </form>
   <div class={styles.layout}>
     <SearchFilters />
@@ -40,7 +40,7 @@ import styles from "./SearchResults.module.css";
         <button class={styles.clear} type="button" data-search-clear>Limpar filtros</button>
       </div>
       <section class={styles.entries} aria-labelledby="busca-entradas" data-search-entries hidden>
-        <h2 class={styles.entriesTitle} id="busca-entradas">Editoras, Pessoas e Sistemas</h2>
+        <h2 class={styles.entriesTitle} id="busca-entradas">Gêneros, Editoras, Pessoas e Sistemas</h2>
         <ul class={styles.entriesList} data-search-entries-list></ul>
       </section>
       <div class={styles.empty} data-search-empty hidden>
@@ -76,6 +76,7 @@ import styles from "./SearchResults.module.css";
       <a class={styles.entryLink}>
         <span class={styles.entryKind} data-entry-kind></span>
         <span data-entry-name></span>
+        <span class={styles.entryTotal} data-entry-total hidden></span>
       </a>
     </li>
   </template>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { Work } from "#reader";
 import { searchableEntries } from "./searchable-entries.ts";
 
 describe("searchableEntries", () => {
@@ -14,5 +15,16 @@ describe("searchableEntries", () => {
       { kind: "Pessoa", name: "Ana", url: "/pessoas/ana/" },
       { kind: "Sistema", name: "D20", url: "/sistemas/d20/" },
     ]);
+  });
+
+  it("lists a Gênero first, with how many Obras its page has", () => {
+    const works = ["a", "b", "c"].map((slug) => ({
+      slug,
+      title: slug,
+      genres: [{ slug: "horror", name: "Horror" }],
+      editions: [{ year: 2020 }],
+    })) as unknown as Work[];
+    const entries = searchableEntries({ works, publishers: [], people: [], systems: [] });
+    expect(entries).toEqual([{ kind: "Gênero", name: "Horror", url: "/generos/horror/", total: 3 }]);
   });
 });

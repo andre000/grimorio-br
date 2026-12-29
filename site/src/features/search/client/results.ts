@@ -53,6 +53,9 @@ export function renderEntries(root: HTMLElement, entries: SearchableEntry[], ter
       item.querySelector("a")!.href = entry.url;
       find(item, "entry-kind").textContent = entry.kind;
       find(item, "entry-name").textContent = entry.name;
+      const total = find(item, "entry-total");
+      total.hidden = entry.total === undefined;
+      total.textContent = entry.total === undefined ? "" : `Ver as ${entry.total.toLocaleString("pt-BR")} Obras`;
       return item;
     }),
   );

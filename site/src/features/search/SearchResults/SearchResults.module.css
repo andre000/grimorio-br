@@ -323,6 +323,8 @@
   font-weight: 600;
 }
 
+.entryTotal { color: var(--color-green); font-size: var(--text-sm); }
+
 .message:focus { outline: none; }
 
 @media (max-width: 51.99rem) {
