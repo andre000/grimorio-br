@@ -88,11 +88,15 @@
 .meta { color: var(--color-ink-muted); font-size: var(--text-md); }
 .meta a { color: var(--color-ink); }
 
+.correction { color: var(--color-ink-muted); font-size: var(--text-sm); }
+.correction a { color: var(--color-ink); font-weight: 700; white-space: nowrap; }
+
 .notes { max-width: 65ch; font-size: var(--text-lg); }
 
 @media (max-width: 51.99rem) {
   .band { padding-bottom: var(--space-6); }
   .layout { gap: var(--space-4); }
   .chips a { min-height: 2.5rem; }
-  .notes { order: 1; }
+  .notes,
+  .correction { order: 1; }
 }

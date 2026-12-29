@@ -1,8 +1,10 @@
 ---
 import type { Work } from "#reader";
+import { project } from "#shared/config.ts";
 import CoverPlaceholder from "#shared/components/CoverPlaceholder/CoverPlaceholder.astro";
 import PersonLinks from "../PersonLinks/PersonLinks.astro";
 import WhereToFind from "../WhereToFind/WhereToFind.astro";
+import { correctionLink } from "../correction-link.ts";
 import { CROWDFUNDING_ANCHOR, crowdfundingEdition, crowdfundingLabel } from "../crowdfunding.ts";
 import styles from "./WorkHero.module.css";
 
@@ -49,6 +51,10 @@ const years = [...new Set(work.editions.map((edition) => edition.year))].sort((a
       </p>
       {work.notes && <p class={styles.notes}>{work.notes}</p>}
       <WhereToFind editions={work.editions} />
+      <p class={styles.correction} data-pagefind-ignore>
+        Achou um erro ou um link quebrado?{" "}
+        <a href={correctionLink(project.email, work.title, new URL(`/obras/${work.slug}/`, Astro.site).href)}>Avise por e-mail</a>
+      </p>
     </div>
   </div>
 </section>
