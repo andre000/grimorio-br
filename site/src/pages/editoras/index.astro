@@ -6,9 +6,9 @@ import { loadCatalog } from "#shared/catalog.ts";
 const entries = loadCatalog().publishers.map((publisher) => ({
   name: publisher.name,
   href: `/editoras/${publisher.slug}/`,
-  detail: publisher.editions.length === 1 ? "1 Edição" : `${publisher.editions.length} Edições`,
+  detail: publisher.editions.length === 1 ? "1 edição" : `${publisher.editions.length} edições`,
 }));
 ---
 <Base title="Editoras" description="As editoras de RPG do catálogo: empresas, coletivos e gente que publica por conta própria.">
-  <EntryIndex title="Editoras" intro="Quem publicou as Edições do catálogo: empresas, coletivos e gente que publica por conta própria." entries={entries} />
+  <EntryIndex title="Editoras" intro="Quem publicou as edições do catálogo: empresas, coletivos e gente que publica por conta própria." entries={entries} />
 </Base>

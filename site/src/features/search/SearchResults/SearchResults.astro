@@ -32,7 +32,7 @@ import styles from "./SearchResults.module.css";
       </div>
       <noscript>
         <p class={styles.noscript}>
-          A busca precisa de JavaScript ligado no navegador. Sem ele, dá para ver as Obras na <a href="/">página inicial</a>.
+          A busca precisa de JavaScript. Sem ele, veja a <a href="/obras/">lista com todas as obras</a>.
         </p>
       </noscript>
       <div class={styles.active} data-search-active hidden>
@@ -40,7 +40,7 @@ import styles from "./SearchResults.module.css";
         <button class={styles.clear} type="button" data-search-clear>Limpar filtros</button>
       </div>
       <section class={styles.entries} aria-labelledby="busca-entradas" data-search-entries hidden>
-        <h2 class={styles.entriesTitle} id="busca-entradas">Gêneros, Editoras, Pessoas e Sistemas</h2>
+        <h2 class={styles.entriesTitle} id="busca-entradas">Gêneros, editoras, pessoas e sistemas</h2>
         <ul class={styles.entriesList} data-search-entries-list></ul>
       </section>
       <div class={styles.empty} data-search-empty hidden>
@@ -58,7 +58,7 @@ import styles from "./SearchResults.module.css";
       <ol class={styles.results} data-search-results></ol>
       <div class={styles.more} data-search-more hidden>
         <p class={styles.moreCount} data-search-more-count></p>
-        <button class={styles.action} type="button" data-search-more-button>Mostrar mais Obras</button>
+        <button class={styles.action} type="button" data-search-more-button>Mostrar mais obras</button>
       </div>
     </div>
   </div>

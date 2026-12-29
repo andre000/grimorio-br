@@ -17,16 +17,16 @@ import styles from "./AboutContent.module.css";
 </section>
 <div class:list={["content", styles.body]}>
   <section class={styles.section} aria-labelledby="obra-e-edicao">
-    <h2 id="obra-e-edicao">Obra e Edição</h2>
+    <h2 id="obra-e-edicao">Obra e edição</h2>
     <p>
-      Uma <strong>Obra</strong> é o livro como criação: o livro básico de um jogo, um suplemento, uma aventura.
-      Uma <strong>Edição</strong> é cada vez que essa Obra foi publicada, com ano, Editora e idioma. Uma Obra pode ter
-      várias Edições.
+      Uma <strong>obra</strong> é o livro como criação: o livro básico de um jogo, um suplemento, uma aventura.
+      Uma <strong>edição</strong> é cada vez que essa obra foi publicada, com ano, editora e idioma. Uma obra pode ter
+      várias edições.
     </p>
   </section>
   <section class={styles.section} aria-labelledby="modalidades">
     <h2 id="modalidades">Onde encontrar</h2>
-    <p>O catálogo não hospeda nem vende arquivos. Cada Edição aponta para fora, e cada link tem uma Modalidade:</p>
+    <p>O catálogo não hospeda nem vende arquivos. Cada edição aponta para fora, e cada link tem uma modalidade:</p>
     <dl class={styles.modes}>
       {accessOrder.map((access) => (
         <div class={styles.mode}>
@@ -43,7 +43,7 @@ import styles from "./AboutContent.module.css";
   <section class={styles.section} aria-labelledby="quem-mantem">
     <h2 id="quem-mantem">Quem mantém</h2>
     <p>
-      O catálogo é mantido por voluntários. Cada Obra é um arquivo de texto, e toda mudança é revisada antes de
+      O catálogo é mantido por voluntários. Cada obra é um arquivo de texto, e toda mudança é revisada antes de
       entrar no site.
     </p>
   </section>
@@ -63,7 +63,7 @@ import styles from "./AboutContent.module.css";
   <section class={styles.section} aria-labelledby="contato">
     <h2 id="contato">Contato</h2>
     <p>
-      Achou um erro, quer sugerir uma Obra ou falar com quem mantém o catálogo? Escreva
+      Achou um erro, quer sugerir uma obra ou falar com quem mantém o catálogo? Escreva
       para <a href={`mailto:${project.email}`}>{project.email}</a>.
     </p>
   </section>

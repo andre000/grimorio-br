@@ -16,6 +16,7 @@
 
 - Código em inglês: componentes, variáveis, funções, tipos, classes e variáveis CSS, pastas de código e nomes de testes.
 - Em português: os dados em `catalogo/` (pastas, campos e valores), as URLs do site, os textos da interface e as mensagens de erro.
+- Nos textos do site, os termos do glossário vão em minúscula. As regras de texto estão em `docs/adr/0006-textos-do-site.md`.
 - Termos do glossário no código:
 
 | Glossário | Código |

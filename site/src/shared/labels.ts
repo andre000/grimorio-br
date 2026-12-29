@@ -40,8 +40,8 @@ export const accessLabels: Record<Access, string> = {
 };
 
 export const accessDescriptions: Record<Access, string> = {
-  loja: "Onde comprar a Edição.",
-  editora: "A página da Edição no site de quem publicou.",
-  gratuito: "A Edição está disponível de graça, com autorização de quem publicou.",
-  acervo: "Um arquivo ou biblioteca que guarda e documenta a Edição.",
+  loja: "Onde comprar a edição.",
+  editora: "A página da edição no site de quem publicou.",
+  gratuito: "A edição está disponível de graça, com autorização de quem publicou.",
+  acervo: "Um arquivo ou biblioteca que guarda e documenta a edição.",
 };

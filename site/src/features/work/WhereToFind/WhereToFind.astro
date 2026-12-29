@@ -35,8 +35,8 @@ function editionTitle(edition: Edition): string {
     <a href="/sobre/#modalidades">O que cada tipo de link quer dizer</a>
   </p>
   {showSummary && (
-    <section class={styles.available} aria-labelledby="disponivel-agora">
-      <h3 class={styles.sectionHeading} id="disponivel-agora">Disponível agora</h3>
+    <section class={styles.available} aria-labelledby="links-ativos">
+      <h3 class={styles.sectionHeading} id="links-ativos">Links ativos</h3>
       <ul class={styles.links}>
         {availableNow.map(({ link, context }) => (
           <li><WhereToFindLink link={link} context={context} /></li>
@@ -45,7 +45,7 @@ function editionTitle(edition: Edition): string {
     </section>
   )}
   <div class:list={[showSummary && styles.history]}>
-    {showSummary && <h3 class={styles.sectionHeading}>Todas as Edições</h3>}
+    {showSummary && <h3 class={styles.sectionHeading}>Todas as edições</h3>}
     <ol class={styles.editions}>
       {chronological.map((edition) => (
         <li class={styles.edition} id={edition === crowdfunding ? CROWDFUNDING_ANCHOR : undefined}>

@@ -9,9 +9,9 @@ import { truncate } from "#shared/seo.ts";
 
 const works = loadCatalog().works;
 const sorted = recentWorks(works, works.length);
-const title = "RPGs brasileiros e em português";
+const title = "RPGs brasileiros";
 const description = truncate(
-  `Todas as ${works.length.toLocaleString("pt-BR")} obras do catálogo: RPGs brasileiros e edições em português, da mais recente à mais antiga.`,
+  `Todas as ${works.length.toLocaleString("pt-BR")} obras do catálogo: RPGs brasileiros, da mais recente à mais antiga.`,
 );
 ---
 <Base title={title} description={description} structuredData={[itemListData(sorted, Astro.site!), breadcrumbData([{ name: "Início", path: "/" }, { name: "Obras", path: "/obras/" }], Astro.site!)]}>

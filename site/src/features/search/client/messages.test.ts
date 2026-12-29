@@ -3,9 +3,9 @@ import { emptyHint, resultCountMessage, showResultsLabel } from "./messages.ts";
 
 describe("resultCountMessage", () => {
   it("names the count, the term and the number of filters", () => {
-    expect(resultCountMessage(0, "", 0)).toBe("Nenhuma Obra encontrada.");
-    expect(resultCountMessage(1, "tagmar", 0)).toBe("1 Obra encontrada para “tagmar”.");
-    expect(resultCountMessage(12, "rpg", 2)).toBe("12 Obras encontradas para “rpg”, com 2 filtros.");
+    expect(resultCountMessage(0, "", 0)).toBe("Nenhuma obra encontrada.");
+    expect(resultCountMessage(1, "tagmar", 0)).toBe("1 obra encontrada para “tagmar”.");
+    expect(resultCountMessage(12, "rpg", 2)).toBe("12 obras encontradas para “rpg”, com 2 filtros.");
   });
 });
 
@@ -20,6 +20,6 @@ describe("emptyHint", () => {
 
 describe("showResultsLabel", () => {
   it("only offers Obras when there is something to show", () => {
-    expect([0, 1, 5].map(showResultsLabel)).toEqual(["Fechar filtros", "Ver 1 Obra", "Ver 5 Obras"]);
+    expect([0, 1, 5].map(showResultsLabel)).toEqual(["Fechar filtros", "Ver 1 obra", "Ver 5 obras"]);
   });
 });

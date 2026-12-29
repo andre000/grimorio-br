@@ -31,7 +31,7 @@ function lower(text: string): string {
 
 export function homeDescription(catalog: Catalog): string {
   return truncate(
-    `Catálogo aberto de RPGs brasileiros e edições em português: ${count(catalog.works.length, "obra", "obras")} de ${count(catalog.publishers.length, "editora", "editoras")}, com onde encontrar cada uma.`,
+    `Catálogo aberto de RPGs brasileiros: ${count(catalog.works.length, "obra", "obras")} de ${count(catalog.publishers.length, "editora", "editoras")}, com onde encontrar cada uma.`,
   );
 }
 

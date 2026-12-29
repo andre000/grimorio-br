@@ -19,7 +19,7 @@ const works = loadCatalog().works;
 <Base noindex={isThinSystem(system)} title={systemTitle(system)} image={ogImagePath(`/sistemas/${system.slug}/`)} description={systemDescription(system)} structuredData={[breadcrumbData([{ name: "Início", path: "/" }, { name: "Sistemas", path: "/sistemas/" }, { name: system.name, path: `/sistemas/${system.slug}/` }], Astro.site!)]}>
   <EntryHeader index={{ href: "/sistemas/", label: "Sistemas" }} name={system.name} morphTitle={system.slug} notes={system.notes} source={system.source} />
   <section class="content">
-    <SectionHeading title="Obras que usam este Sistema" />
+    <SectionHeading title="Obras que usam este sistema" />
     <WorkGrid works={system.works} catalog={works} />
   </section>
 </Base>

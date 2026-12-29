@@ -110,7 +110,7 @@ describe("homeDescription", () => {
   it("counts the Obras and Editoras", () => {
     const catalog: Catalog = { works: [work(), work({ slug: "b" })], publishers: [publisher()], people: [], systems: [] };
     expect(homeDescription(catalog)).toBe(
-      "Catálogo aberto de RPGs brasileiros e edições em português: 2 obras de 1 editora, com onde encontrar cada uma.",
+      "Catálogo aberto de RPGs brasileiros: 2 obras de 1 editora, com onde encontrar cada uma.",
     );
   });
 });

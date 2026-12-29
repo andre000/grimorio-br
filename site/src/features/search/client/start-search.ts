@@ -115,7 +115,7 @@ export async function startSearch(root: HTMLElement) {
   function updateMore() {
     const total = currentResults.length;
     find(root, "search-more").hidden = shownCount >= total;
-    moreCount.textContent = `Mostrando ${shownCount.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} Obras.`;
+    moreCount.textContent = `Mostrando ${shownCount.toLocaleString("pt-BR")} de ${total.toLocaleString("pt-BR")} obras.`;
   }
 
   function focusActiveFilter(index: number) {
@@ -170,10 +170,10 @@ export async function startSearch(root: HTMLElement) {
       updateMore();
       items[0]?.querySelector("a")?.focus();
     } catch {
-      moreCount.textContent = "Não deu para carregar mais Obras. Tente de novo.";
+      moreCount.textContent = "Não deu para carregar mais obras. Tente de novo.";
     } finally {
       moreButton.disabled = false;
-      moreButton.textContent = "Mostrar mais Obras";
+      moreButton.textContent = "Mostrar mais obras";
     }
   }
 

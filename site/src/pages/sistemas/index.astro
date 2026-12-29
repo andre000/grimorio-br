@@ -9,7 +9,7 @@ import type { FeaturedSystem } from "#features/systems/FeaturedSystems/FeaturedS
 const toEntry = (system: { name: string; slug: string; works: unknown[] }) => ({
   name: system.name,
   href: `/sistemas/${system.slug}/`,
-  detail: system.works.length === 1 ? "1 Obra" : `${system.works.length} Obras`,
+  detail: system.works.length === 1 ? "1 obra" : `${system.works.length} obras`,
 });
 
 const catalog = loadCatalog();
@@ -25,11 +25,11 @@ const featuredEntries: FeaturedSystem[] = featured.map((system) => ({
 }));
 const otherEntries = others.map(toEntry);
 const collapsedLabel = featured.length > 0
-  ? `Ver ${otherEntries.length === 1 ? "o outro Sistema" : `os outros ${otherEntries.length} Sistemas`}`
+  ? `Ver ${otherEntries.length === 1 ? "o outro sistema" : `os outros ${otherEntries.length} sistemas`}`
   : undefined;
 ---
 <Base title="Sistemas" description="Os sistemas de regras dos RPGs do catálogo e as obras que usam cada um.">
-  <EntryIndex title="Sistemas" intro="Os conjuntos de regras que as Obras do catálogo usam." entries={otherEntries} collapsedLabel={collapsedLabel}>
+  <EntryIndex title="Sistemas" intro="Os conjuntos de regras que as obras do catálogo usam." entries={otherEntries} collapsedLabel={collapsedLabel}>
     <FeaturedSystems title="Os mais usados" entries={featuredEntries} />
   </EntryIndex>
 </Base>
