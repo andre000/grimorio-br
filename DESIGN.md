@@ -293,7 +293,7 @@ Um só botão de verdade, sólido e direto.
 - **Filtros:** checkboxes nativos com `accent-color` verde, rótulo à esquerda e contagem tabular à direita, agrupados por fio de 1px.
 
 ### Navigation
-- **Cabeçalho:** fundo papel, fio inferior de 1px. Marca (azulejo 2.25rem + "Grimório BR" em Bricolage 800, 1.35rem) à esquerda, links em Manrope 700 sem sublinhado, que ganham sublinhado vermelho-terra no hover. A busca do cabeçalho quebra para a segunda linha abaixo de 60rem.
+- **Cabeçalho:** fundo papel, fio inferior de 1px. Marca (azulejo 2.25rem + "Grimório BR" em Bricolage 800, 1.35rem) à esquerda, links em Manrope 700 sem sublinhado, que ganham sublinhado vermelho-terra no hover; o da seção atual fica sempre sublinhado, com traço mais grosso. A busca do cabeçalho quebra para a segunda linha abaixo de 60rem.
 - **Rodapé:** campo verde-floresta, nome em Bricolage 800, texto legal em verde claro, precedido pela faixa de azulejo.
 
 ### Cover Placeholder (assinatura)

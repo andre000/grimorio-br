@@ -1,5 +1,6 @@
 ---
 import { project } from "../../config.ts";
+import { currentState } from "../../navigation.ts";
 import LogoMark from "../LogoMark/LogoMark.astro";
 import SearchForm from "../SearchForm/SearchForm.astro";
 import styles from "./SiteHeader.module.css";
@@ -9,6 +10,13 @@ interface Props {
 }
 
 const { showSearch } = Astro.props;
+const links = [
+  { href: "/busca/", label: "Catálogo" },
+  { href: "/editoras/", label: "Editoras" },
+  { href: "/pessoas/", label: "Pessoas" },
+  { href: "/sistemas/", label: "Sistemas" },
+  { href: "/sobre/", label: "Sobre" },
+];
 ---
 <header class={styles.header}>
   <div class:list={["content", styles.row]}>
@@ -18,11 +26,9 @@ const { showSearch } = Astro.props;
     </a>
     {showSearch && <div class={styles.search}><SearchForm variant="header" /></div>}
     <nav class={styles.nav} aria-label="Principal">
-      <a href="/busca/">Catálogo</a>
-      <a href="/editoras/">Editoras</a>
-      <a href="/pessoas/">Pessoas</a>
-      <a href="/sistemas/">Sistemas</a>
-      <a href="/sobre/">Sobre</a>
+      {links.map(({ href, label }) => (
+        <a href={href} aria-current={currentState(href, Astro.url.pathname)}>{label}</a>
+      ))}
     </nav>
   </div>
 </header>
