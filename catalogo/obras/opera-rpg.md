@@ -23,14 +23,16 @@ edicoes:
         notas: PDF
         verificado_em: 2026-12-22
         estado: ok
-  - ano: 2025
+  - ano: 2026
     idioma: pt-BR
     editora: new-order
     numero: 2
-    em_financiamento: true
-    fim_campanha: 2025-09-19
-    notas: PDF à venda desde dezembro de 2026; livro físico ainda pela campanha.
     onde_encontrar:
+      - url: https://newordereditora.com/loja/rpg/opera/opera-rpg/
+        modalidade: editora
+        notas: Físico e PDF
+        verificado_em: 2026-12-29
+        estado: ok
       - url: https://operarpg.com.br/loja/operarpg2ed
         modalidade: loja
         notas: Só PDF

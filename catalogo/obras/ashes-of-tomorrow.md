@@ -5,13 +5,21 @@ sistema: powered-by-the-apocalypse
 autores: [victor-n-dias, allan-camillo, lucas-marrara, nadja-lirio]
 generos: [pos-apocaliptico, fantasia]
 edicoes:
-  - ano: 2025
+  - ano: 2026
     idioma: pt-BR
     editora: new-order
-    em_financiamento: true
-    fim_campanha: 2025-07-12
-    notas: Selo The Last Order; PDF beta liberado aos apoiadores.
+    notas: Selo The Last Order.
     onde_encontrar:
+      - url: https://newordereditora.com/loja/rpg/ashes-of-tomorrow/ashes-of-tomorrow-livro-basico/
+        modalidade: editora
+        notas: Físico
+        verificado_em: 2026-12-29
+        estado: ok
+      - url: https://newordereditora.com/loja/rpg/ashes-of-tomorrow/ashes-of-tomorrow-pdf/
+        modalidade: editora
+        notas: PDF
+        verificado_em: 2026-12-29
+        estado: ok
       - url: https://www.catarse.com.br/ashes
         modalidade: loja
         verificado_em: 2026-12-22
