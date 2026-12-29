@@ -6,6 +6,7 @@ autores: [samuel-hernandez, leonardo-moreira]
 generos: [fantasia, horror]
 edicoes:
   - ano: 2023
+    lancamento: 2023-07-17
     idioma: pt-BR
     editora: buro
     isbn: "9786581633158"

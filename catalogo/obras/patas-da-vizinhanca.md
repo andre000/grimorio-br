@@ -5,6 +5,7 @@ sistema: asas-da-vizinhanca
 autores: [jorge-valpacos]
 edicoes:
   - ano: 2022
+    lancamento: 2022-07-20
     idioma: pt-BR
     editora: lampiao-game-studio
     notas: Lançado no volume 4 do projeto Alimente a Chama, com download gratuito.

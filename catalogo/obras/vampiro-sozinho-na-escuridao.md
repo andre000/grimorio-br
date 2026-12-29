@@ -6,6 +6,7 @@ autores: [j-m-pimentel]
 generos: [horror]
 edicoes:
   - ano: 2020
+    lancamento: 2020-05
     idioma: pt-BR
     editora: 101-games
     notas: Digital.
@@ -19,6 +20,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2020
+    lancamento: 2020-07-10
     idioma: pt-BR
     editora: new-order
     isbn: "978-65-00-00689-6"

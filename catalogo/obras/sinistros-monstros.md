@@ -6,6 +6,7 @@ autores: [luiz-claudio-goncalves]
 generos: [horror]
 edicoes:
   - ano: 2023
+    lancamento: 2023-06
     idioma: pt-BR
     editora: universo-simulado
     notas: Financiada no Catarse.

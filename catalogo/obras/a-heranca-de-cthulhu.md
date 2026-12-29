@@ -6,6 +6,7 @@ autores: [j-m-pimentel, bruno-sathler]
 generos: [horror, pos-apocaliptico]
 edicoes:
   - ano: 2020
+    lancamento: 2020-10
     idioma: pt-BR
     editora: 101-games
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [marcelo-rodrigues]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-12
     idioma: pt-BR
     editora: projeto-tagmar
     onde_encontrar:

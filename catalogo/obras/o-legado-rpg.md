@@ -6,6 +6,7 @@ autores: [ph-autarquia, felipe-alvin]
 generos: [fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-12
     idioma: pt-BR
     editora: craftando-jogos
     isbn: "9786599527319"

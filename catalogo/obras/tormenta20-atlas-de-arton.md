@@ -6,6 +6,7 @@ autores: [dan-ramos, davide-di-benedetto, glauco-lessa, guilherme-dei-svaldi, j-
 generos: [fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-11-23
     idioma: pt-BR
     editora: jambo
     numero: 1

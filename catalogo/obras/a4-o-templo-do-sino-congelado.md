@@ -6,6 +6,7 @@ autores: [rafael-nicoletti]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-02-14
     idioma: pt-BR
     editora: caramelo-jogos
     onde_encontrar:

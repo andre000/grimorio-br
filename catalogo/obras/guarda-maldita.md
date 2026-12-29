@@ -6,6 +6,7 @@ autores: [elves-cunha]
 generos: [horror]
 edicoes:
   - ano: 2025
+    lancamento: 2025-05-06
     idioma: pt-BR
     editora: elves-cunha
     onde_encontrar:

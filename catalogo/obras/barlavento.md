@@ -6,6 +6,7 @@ autores: [lucas-basso-salgado]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-11-10
     idioma: pt-BR
     editora: balde-galactico
     isbn: "978-65-984386-2-3"

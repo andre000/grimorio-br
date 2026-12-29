@@ -5,6 +5,7 @@ sistema: campfire-rpg
 autores: [caio-romero]
 edicoes:
   - ano: 2023
+    lancamento: 2023-10
     idioma: pt-BR
     editora: campfire-estudio
     notas: Digital, para membros do Campfire Clube.

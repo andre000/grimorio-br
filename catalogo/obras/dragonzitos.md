@@ -6,6 +6,7 @@ autores: [rafael-wernek-soares]
 generos: [fantasia]
 edicoes:
   - ano: 2020
+    lancamento: 2020-08
     idioma: pt-BR
     editora: rpgworld
     onde_encontrar:
@@ -14,6 +15,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2023
+    lancamento: 2023-07-26
     idioma: pt-BR
     editora: rpgworld
     numero: 2

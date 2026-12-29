@@ -6,6 +6,7 @@ autores: [ana-beatriz-vida, everson-franca, guilherme-dei-svaldi, ivo-eduardo-za
 generos: [horror, misterio]
 edicoes:
   - ano: 2026
+    lancamento: 2026-08-12
     idioma: pt-BR
     editora: jambo
     isbn: "9788583652649"

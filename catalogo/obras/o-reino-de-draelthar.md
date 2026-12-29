@@ -6,6 +6,7 @@ autores: [tiago-alves]
 generos: [fantasia, horror]
 edicoes:
   - ano: 2026
+    lancamento: 2026-01-09
     idioma: pt-BR
     editora: jogador-solo
     onde_encontrar:

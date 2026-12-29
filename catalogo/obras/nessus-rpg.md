@@ -6,6 +6,7 @@ autores: [lipe-goodman, rene-ricardo]
 generos: [ficcao-cientifica, pos-apocaliptico]
 edicoes:
   - ano: 2025
+    lancamento: 2025-01
     idioma: pt-BR
     editora: gynga-editora
     notas: Financiada no Catarse em 2023.

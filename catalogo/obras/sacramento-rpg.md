@@ -5,6 +5,7 @@ sistema: sacramento-rpg
 autores: [thiago-elias, ramon-mineiro]
 edicoes:
   - ano: 2024
+    lancamento: 2024-12-03
     idioma: pt-BR
     editora: jambo
     onde_encontrar:

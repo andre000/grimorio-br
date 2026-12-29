@@ -6,6 +6,7 @@ autores: [antonio-sa-neto, rafael-beltrame]
 generos: [fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-06-23
     idioma: pt-BR
     editora: buro
     numero: 2

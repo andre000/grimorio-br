@@ -5,6 +5,7 @@ sistema: 3det-victory
 autores: [bruno-schlatter, marcelo-cassaro, marlon-teske, tiago-orib]
 edicoes:
   - ano: 2025
+    lancamento: 2025-12-12
     idioma: pt-BR
     editora: jambo
     numero: 1

@@ -15,6 +15,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2025
+    lancamento: 2025-05
     idioma: pt-BR
     editora: gustavo-foletto
     notas: Versão completa, 68 páginas, personagens até o nível 10.

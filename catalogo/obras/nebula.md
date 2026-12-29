@@ -6,6 +6,7 @@ autores: [tiago-junges]
 generos: [ficcao-cientifica]
 edicoes:
   - ano: 2018
+    lancamento: 2018-05
     idioma: pt-BR
     editora: coisinha-verde
     onde_encontrar:

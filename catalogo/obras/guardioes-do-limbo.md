@@ -6,6 +6,7 @@ autores: [samuel-c-oliveira]
 generos: [horror, fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-03
     idioma: pt-BR
     editora: new-order
     isbn: "9788568458785"

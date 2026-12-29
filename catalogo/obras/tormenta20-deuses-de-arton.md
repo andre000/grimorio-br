@@ -6,6 +6,7 @@ autores: [guilherme-dei-svaldi, j-m-trevisan, leonel-caldela, marcelo-cassaro, r
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-08-12
     idioma: pt-BR
     editora: jambo
     numero: 1

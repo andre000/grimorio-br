@@ -21,6 +21,7 @@ edicoes:
         verificado_em: 2026-12-23
         estado: ok
   - ano: 2020
+    lancamento: 2020-12
     idioma: pt-BR
     editora: buro
     numero: 2

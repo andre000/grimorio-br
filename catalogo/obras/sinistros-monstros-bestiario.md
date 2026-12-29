@@ -6,6 +6,7 @@ autores: [saulo-daniel-ferreira-pontes]
 generos: [horror]
 edicoes:
   - ano: 2024
+    lancamento: 2024-07-22
     idioma: pt-BR
     editora: universo-simulado
     onde_encontrar:

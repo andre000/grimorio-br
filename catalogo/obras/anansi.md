@@ -5,6 +5,7 @@ sistema: anansi
 autores: [rayana-fridlund]
 edicoes:
   - ano: 2025
+    lancamento: 2025-03
     idioma: pt-BR
     editora: balde-galactico
     isbn: "978-65-984386-0-9"

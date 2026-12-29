@@ -6,6 +6,7 @@ autores: [elisa-guimaraes, everson-franca, kali-de-los-santos, karen-soarele, ya
 generos: [horror, misterio]
 edicoes:
   - ano: 2025
+    lancamento: 2025-11-12
     idioma: pt-BR
     editora: jambo
     isbn: "9788583651956"

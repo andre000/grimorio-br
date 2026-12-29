@@ -6,6 +6,7 @@ autores: [fabricio-oliveira-suarez]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-07-10
     idioma: pt-BR
     editora: old-dragon-editora
     isbn: "9786581633356"

@@ -5,6 +5,7 @@ sistema: cliche-rpg
 autores: [arthur-letona]
 edicoes:
   - ano: 2017
+    lancamento: 2017-03-30
     idioma: pt-BR
     editora: arthur-letona
     onde_encontrar:

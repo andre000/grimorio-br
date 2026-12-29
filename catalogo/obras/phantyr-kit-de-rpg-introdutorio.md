@@ -6,6 +6,7 @@ autores: [j-m-pimentel, bruno-sathler, diniz-albieri, miguel-beholder, fabio-med
 generos: [fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-12
     idioma: pt-BR
     editora: 101-games
     notas: Financiada no Catarse em 2023.

@@ -6,6 +6,7 @@ autores: [lucas-nascimento]
 generos: [ficcao-cientifica]
 edicoes:
   - ano: 2024
+    lancamento: 2024-08
     idioma: pt-BR
     editora: maloca-games
     isbn: 978-65-01-00635-2

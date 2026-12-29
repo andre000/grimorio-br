@@ -6,6 +6,7 @@ autores: [ettore-cagni]
 generos: [horror]
 edicoes:
   - ano: 2026
+    lancamento: 2026-07
     idioma: pt-BR
     editora: new-order
     onde_encontrar:

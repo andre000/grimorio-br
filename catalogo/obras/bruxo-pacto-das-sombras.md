@@ -6,6 +6,7 @@ autores: [j-m-pimentel, bruno-sathler]
 generos: [horror]
 edicoes:
   - ano: 2021
+    lancamento: 2021-01
     idioma: pt-BR
     editora: 101-games
     onde_encontrar:

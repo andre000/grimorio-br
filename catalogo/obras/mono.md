@@ -6,6 +6,7 @@ autores: [jordny-bor]
 generos: [fantasia]
 edicoes:
   - ano: 2024
+    lancamento: 2024-07-28
     idioma: pt-BR
     editora: jordny-bor
     onde_encontrar:

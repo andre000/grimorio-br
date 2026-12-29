@@ -6,6 +6,7 @@ autores: [marcelo-rodrigues, eduardo-baldur-wagner, eduardo-turini-ribeiro, thia
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-02-19
     idioma: pt-BR
     editora: projeto-tagmar
     notas: Revisada.

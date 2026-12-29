@@ -6,6 +6,7 @@ autores: [jorge-valpacos]
 generos: [horror]
 edicoes:
   - ano: 2017
+    lancamento: 2017-06-15
     idioma: pt-BR
     editora: avec
     onde_encontrar:

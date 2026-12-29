@@ -6,6 +6,7 @@ autores: [fabiano-neme]
 generos: [historico]
 edicoes:
   - ano: 2021
+    lancamento: 2021-08-13
     idioma: pt-BR
     editora: vorpal
     numero: 1

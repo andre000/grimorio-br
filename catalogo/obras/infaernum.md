@@ -6,6 +6,7 @@ autores: [caio-romero]
 generos: [horror, fantasia]
 edicoes:
   - ano: 2022
+    lancamento: 2022-04
     idioma: pt-BR
     editora: campfire-estudio
     onde_encontrar:
@@ -24,6 +25,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2023
+    lancamento: 2023-04
     idioma: pt-BR
     editora: campfire-estudio
     notas: Edição Apocalíptica, com os suplementos e a aventura Sacros Tentáculos.
@@ -33,6 +35,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2023
+    lancamento: 2023-08
     idioma: pt-BR
     editora: campfire-estudio
     notas: Bible Edition, só texto, sem ilustrações.

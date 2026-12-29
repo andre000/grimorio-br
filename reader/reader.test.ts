@@ -751,6 +751,33 @@ edicoes:
     });
   });
 
+  function withEditionFields(fields: string): string {
+    return createTestCatalog({
+      "obras/lamina-de-cobre.md": validWork.replace(
+        /- ano: \d+\n/,
+        `- ano: 2026\n${fields}`,
+      ),
+    });
+  }
+
+  it.each(["2026-07-16", "2026-07"])("reads the release date %s", (date) => {
+    const result = readCatalog(withEditionFields(`    lancamento: ${date}\n`));
+
+    expect(result.ok && result.catalog.works[0]?.editions[0]?.releaseDate).toBe(date);
+  });
+
+  it.each([
+    ["    lancamento: 2026\n", "Use AAAA-MM-DD ou, sem o dia, AAAA-MM. Ex.: 2026-07-16 ou 2026-07. Se só souber o ano, deixe o campo de fora."],
+    ["    lancamento: 2026-02-31\n", "Use AAAA-MM-DD ou, sem o dia, AAAA-MM. Ex.: 2026-07-16 ou 2026-07. Se só souber o ano, deixe o campo de fora."],
+    ["    lancamento: 2025-07\n", "O ano do lancamento precisa ser igual ao ano da Edição."],
+    ["    lancamento: 2026-07\n    em_financiamento: true\n", "Tire o lancamento enquanto a Edição estiver em financiamento."],
+  ])("rejects an invalid release date in %j", (fields, reason) => {
+    expect(readCatalog(withEditionFields(fields))).toEqual({
+      ok: false,
+      errors: [{ file: "obras/lamina-de-cobre.md", field: "edicoes[0].lancamento", reason }],
+    });
+  });
+
   it("rejects an unknown Genre, an invalid ISBN and an edition number below 1", () => {
     const dir = createTestCatalog({
       "obras/lamina-de-cobre.md": validWork

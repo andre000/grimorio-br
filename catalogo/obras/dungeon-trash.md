@@ -6,6 +6,7 @@ autores: [thiago-roos, thiago-elendil]
 generos: [horror, pos-apocaliptico]
 edicoes:
   - ano: 2024
+    lancamento: 2024-11-06
     idioma: pt-BR
     editora: dungeons-e-dados
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [marcelo-cassaro, marlon-teske, tiago-ribeiro]
 generos: [fantasia]
 edicoes:
   - ano: 2017
+    lancamento: 2017-10-30
     idioma: pt-BR
     editora: jambo
     isbn: 978-85-8365-076-8

@@ -6,6 +6,7 @@ autores: [tiago-junges]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-04
     idioma: pt-BR
     editora: coisinha-verde
     onde_encontrar:

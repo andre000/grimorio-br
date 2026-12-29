@@ -6,6 +6,7 @@ autores: [jonas-picholaro]
 generos: [historico, horror]
 edicoes:
   - ano: 2023
+    lancamento: 2023-08
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:

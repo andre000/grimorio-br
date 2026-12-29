@@ -5,6 +5,7 @@ sistema: cliche-rpg
 autores: [arthur-letona]
 edicoes:
   - ano: 2026
+    lancamento: 2026-03-07
     idioma: pt-BR
     editora: arthur-letona
     onde_encontrar:

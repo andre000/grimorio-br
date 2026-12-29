@@ -1,6 +1,6 @@
 ---
 import type { Edition } from "#reader";
-import { languageName } from "#shared/labels.ts";
+import { languageName, releaseDateLabel } from "#shared/labels.ts";
 import WhereToFindLink from "../WhereToFindLink/WhereToFindLink.astro";
 import { CROWDFUNDING_ANCHOR, crowdfundingEdition } from "../crowdfunding.ts";
 import styles from "./WhereToFind.module.css";
@@ -52,6 +52,11 @@ function editionTitle(edition: Edition): string {
           <EditionHeading class={styles.editionHeading}>{editionTitle(edition)}</EditionHeading>
           <p class={styles.editionMeta}>
             Editora: <a href={`/editoras/${edition.publisher.slug}/`}>{edition.publisher.name}</a>
+            {edition.releaseDate && (
+              <>
+                <span aria-hidden="true"> · </span>Lançamento: <time datetime={edition.releaseDate}>{releaseDateLabel(edition.releaseDate)}</time>
+              </>
+            )}
             {edition.isbn && (
               <>
                 <span aria-hidden="true"> · </span>ISBN <span class={styles.isbn}>{edition.isbn}</span>

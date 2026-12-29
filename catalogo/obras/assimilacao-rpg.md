@@ -6,6 +6,7 @@ autores: [rafael-knittel, vinicius-motta]
 generos: [pos-apocaliptico, horror]
 edicoes:
   - ano: 2025
+    lancamento: 2025-12
     idioma: pt-BR
     editora: new-order
     numero: 1

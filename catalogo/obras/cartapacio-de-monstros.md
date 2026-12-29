@@ -6,6 +6,7 @@ autores: [jonas-picholaro]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-11
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:

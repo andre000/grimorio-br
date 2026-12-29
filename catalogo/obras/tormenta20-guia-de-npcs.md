@@ -6,6 +6,7 @@ autores: [felipe-della-corte, guilherme-dei-svaldi, j-m-trevisan, karen-soarele,
 generos: [fantasia]
 edicoes:
   - ano: 2021
+    lancamento: 2021-06
     idioma: pt-BR
     editora: jambo
     numero: 1

@@ -6,6 +6,7 @@ autores: [tassio-lima-luzzi-tavares]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-01
     idioma: pt-BR
     editora: tassio-lima-luzzi-tavares
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [daniel-nilo]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-10-05
     idioma: pt-BR
     editora: caramelo-jogos
     onde_encontrar:

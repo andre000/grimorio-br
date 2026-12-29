@@ -6,6 +6,7 @@ autores: [sergio-gomes]
 generos: [fantasia, ficcao-cientifica]
 edicoes:
   - ano: 2023
+    lancamento: 2023-07
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:

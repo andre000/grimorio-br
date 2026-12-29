@@ -5,6 +5,7 @@ sistema: ronin
 autores: [tiago-junges]
 edicoes:
   - ano: 2019
+    lancamento: 2019-09
     idioma: pt-BR
     editora: coisinha-verde
     onde_encontrar:

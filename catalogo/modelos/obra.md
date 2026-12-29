@@ -6,6 +6,7 @@ autores: [nome-da-pessoa]
 generos: [fantasia, folclore-brasileiro]
 edicoes:
   - ano: 1995
+    lancamento: 1995-08
     idioma: pt-BR
     editora: nome-da-editora
     numero: 1

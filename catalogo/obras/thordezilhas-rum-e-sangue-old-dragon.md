@@ -6,6 +6,7 @@ autores: [luiz-claudio-goncalves]
 generos: [fantasia]
 edicoes:
   - ano: 2019
+    lancamento: 2019-12
     idioma: pt-BR
     editora: universo-simulado
     numero: 1

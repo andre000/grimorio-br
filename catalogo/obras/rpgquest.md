@@ -6,6 +6,7 @@ autores: [norson-botrel]
 generos: [fantasia]
 edicoes:
   - ano: 2008
+    lancamento: 2008-03-09
     idioma: pt-BR
     editora: daemon
     isbn: 978-85-87013-55-2

@@ -6,6 +6,7 @@ autores: [rafao-araujo]
 generos: [ficcao-cientifica]
 edicoes:
   - ano: 2018
+    lancamento: 2018-10
     idioma: pt-BR
     editora: gentle-ogre
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [jonas-picholaro]
 generos: [historico]
 edicoes:
   - ano: 2024
+    lancamento: 2024-07
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [davide-di-benedetto, guilherme-dei-svaldi]
 generos: [fantasia]
 edicoes:
   - ano: 2024
+    lancamento: 2024-12-03
     idioma: pt-BR
     editora: jambo
     numero: 1

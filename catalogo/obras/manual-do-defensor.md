@@ -5,6 +5,7 @@ sistema: 3det
 autores: [bruno-schlatter]
 edicoes:
   - ano: 2016
+    lancamento: 2016-12
     idioma: pt-BR
     editora: jambo
     isbn: 978-85-8365-054-6

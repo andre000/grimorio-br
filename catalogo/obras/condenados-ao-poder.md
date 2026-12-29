@@ -6,6 +6,7 @@ autores: [lucas-marinho, rhaniel-ratts]
 generos: [super-herois, ficcao-cientifica]
 edicoes:
   - ano: 2026
+    lancamento: 2026-07
     idioma: pt-BR
     editora: new-order
     isbn: "9786501440286"

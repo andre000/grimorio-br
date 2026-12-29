@@ -6,6 +6,7 @@ autores: [monica-de-faria]
 generos: [fantasia]
 edicoes:
   - ano: 2021
+    lancamento: 2021-11
     idioma: pt-BR
     editora: universo-simulado
     onde_encontrar:

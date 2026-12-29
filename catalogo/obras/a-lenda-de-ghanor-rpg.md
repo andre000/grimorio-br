@@ -6,6 +6,7 @@ autores: [felipe-della-corte, guilherme-dei-svaldi, leonel-caldela, rafael-dei-s
 generos: [fantasia]
 edicoes:
   - ano: 2022
+    lancamento: 2022-12-22
     idioma: pt-BR
     editora: jambo
     numero: 1

@@ -6,6 +6,7 @@ autores: [luiz-claudio-goncalves]
 generos: [fantasia, folclore-brasileiro]
 edicoes:
   - ano: 2026
+    lancamento: 2026-09
     idioma: pt-BR
     editora: universo-simulado
     notas: Financiada no Catarse.

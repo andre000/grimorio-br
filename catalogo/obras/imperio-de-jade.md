@@ -6,6 +6,7 @@ autores: [marcelo-cassaro, alvaro-freitas, guilherme-dei-svaldi]
 generos: [fantasia]
 edicoes:
   - ano: 2018
+    lancamento: 2018-10-19
     idioma: pt-BR
     editora: jambo
     isbn: 978-85-8365-088-1

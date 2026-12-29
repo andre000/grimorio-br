@@ -15,6 +15,7 @@ edicoes:
         verificado_em: 2026-11-27
         estado: ok
   - ano: 2024
+    lancamento: 2024-10-23
     idioma: pt-BR
     editora: avec
     isbn: 978-85-5447-208-5

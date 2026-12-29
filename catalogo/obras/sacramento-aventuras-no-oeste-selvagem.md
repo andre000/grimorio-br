@@ -5,6 +5,7 @@ sistema: sacramento-rpg
 autores: [thiago-elias, ramon-mineiro, davide-di-benedetto, miguel-souza]
 edicoes:
   - ano: 2025
+    lancamento: 2025-07
     idioma: pt-BR
     editora: jambo
     onde_encontrar:

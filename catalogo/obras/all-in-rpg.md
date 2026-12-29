@@ -5,6 +5,7 @@ sistema: all-in
 autores: [herbherth-kaue-novaes]
 edicoes:
   - ano: 2026
+    lancamento: 2026-07-12
     idioma: pt-BR
     editora: herbherth-kaue-novaes
     onde_encontrar:

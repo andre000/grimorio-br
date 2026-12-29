@@ -5,6 +5,7 @@ sistema: fate
 autores: [lucas-peixoto]
 edicoes:
   - ano: 2021
+    lancamento: 2021-04-08
     idioma: pt-BR
     editora: lucas-peixoto
     notas: Versão alpha, só PDF.
@@ -14,6 +15,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2026
+    lancamento: 2026-03
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:

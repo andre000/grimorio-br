@@ -6,6 +6,7 @@ autores: [alexsander-silva-de-araujo]
 generos: [fantasia]
 edicoes:
   - ano: 2021
+    lancamento: 2021-05
     idioma: pt-BR
     editora: red-abyss-studio
     isbn: "9786500219715"

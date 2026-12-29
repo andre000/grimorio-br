@@ -6,6 +6,7 @@ autores: [pedro-negrao-de-lima]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-01-17
     idioma: pt-BR
     editora: pedro-negrao-de-lima
     onde_encontrar:

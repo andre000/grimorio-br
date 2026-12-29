@@ -6,6 +6,7 @@ autores: [barbara-soares, camila-gamino, daniel-duran, gabriel-santana, guilherm
 generos: [fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-11-23
     idioma: pt-BR
     editora: jambo
     numero: 1

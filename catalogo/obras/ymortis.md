@@ -6,6 +6,7 @@ autores: [jonas-picholaro]
 generos: [fantasia, horror]
 edicoes:
   - ano: 2022
+    lancamento: 2022-06
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [jordan-tabosa]
 generos: [horror, fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-06
     idioma: pt-BR
     editora: covil-ludico
     onde_encontrar:

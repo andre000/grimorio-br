@@ -6,6 +6,7 @@ autores: [alexandre-aboud, danilo-de-alcantara, clayton-machado]
 generos: [fantasia]
 edicoes:
   - ano: 2022
+    lancamento: 2022-04
     idioma: en
     editora: dragori-games
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [fabio-campelo-teixeira]
 generos: [ficcao-cientifica]
 edicoes:
   - ano: 2023
+    lancamento: 2023-08
     idioma: pt-BR
     editora: zona-oeste-escrita
     numero: 1

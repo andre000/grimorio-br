@@ -6,6 +6,7 @@ autores: [romulo-machado]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-01-28
     idioma: pt-BR
     editora: reaver-workshop
     notas: Inclui a aventura Infestação Sombria.

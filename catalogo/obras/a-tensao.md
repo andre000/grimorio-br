@@ -6,6 +6,7 @@ autores: [hiram-alem, jorge-valpacos]
 generos: [ficcao-cientifica]
 edicoes:
   - ano: 2022
+    lancamento: 2022-06-22
     idioma: pt-BR
     editora: lampiao-game-studio
     notas: Lançado no volume 3 do projeto Alimente a Chama, com download gratuito.

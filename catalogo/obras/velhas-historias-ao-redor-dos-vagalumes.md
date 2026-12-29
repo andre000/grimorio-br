@@ -6,6 +6,7 @@ autores: [p-j-acacio]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-03
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:

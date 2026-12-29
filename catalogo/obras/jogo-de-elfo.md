@@ -6,6 +6,7 @@ autores: [guilherme-providello]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-10-02
     idioma: pt-BR
     editora: caramelo-jogos
     onde_encontrar:

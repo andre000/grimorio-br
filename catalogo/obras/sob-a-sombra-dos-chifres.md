@@ -6,6 +6,7 @@ autores: [jefferson-neves]
 generos: [horror, fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-07
     idioma: pt-BR
     editora: lampiao-game-studio
     notas: Financiado no Catarse em 2022.

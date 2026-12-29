@@ -1,6 +1,7 @@
 ---
 import type { Work } from "#reader";
 import { coverColorFor } from "#shared/cover.ts";
+import { latestReleaseKey } from "#shared/recent-works.ts";
 import styles from "./WorkSearchData.module.css";
 
 interface Props {
@@ -33,7 +34,7 @@ const meta = [
 const sorts = [
   `title:${work.title.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLocaleLowerCase("pt-BR")}`,
   `first:${firstYear}`,
-  `latest:${latestYear}`,
+  `latest:${latestReleaseKey(work)}`,
 ];
 ---
 <div class={styles.data} aria-hidden="true">

@@ -53,7 +53,7 @@ export function workData(work: Work, site: URL): object {
     author: work.authors.map((author) => personRef(author, site)),
     workExample: work.editions.map((edition) => ({
       "@type": "Book",
-      ...(edition.crowdfunding ? {} : { datePublished: String(edition.year) }),
+      ...(edition.crowdfunding ? {} : { datePublished: edition.releaseDate ?? String(edition.year) }),
       inLanguage: edition.language,
       publisher: {
         "@type": "Organization",

@@ -6,6 +6,7 @@ autores: [christopher-kastensmidt]
 generos: [fantasia, historico, folclore-brasileiro]
 edicoes:
   - ano: 2020
+    lancamento: 2020-01-10
     idioma: pt-BR
     editora: devir
     isbn: "978-85-7532-780-7"

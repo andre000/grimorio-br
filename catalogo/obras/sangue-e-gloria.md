@@ -6,6 +6,7 @@ autores: [panon-corvo-da-tempestade]
 generos: [fantasia]
 edicoes:
   - ano: 2019
+    lancamento: 2019-11
     idioma: pt-BR
     editora: ordem-do-graveto
     onde_encontrar:

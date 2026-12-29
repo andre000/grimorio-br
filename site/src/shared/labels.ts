@@ -15,6 +15,16 @@ export function languageName(code: string): string {
   return displayName(languages, code);
 }
 
+export function releaseDateLabel(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: "UTC",
+    year: "numeric",
+    month: "long",
+    ...(day !== undefined && { day: "numeric" }),
+  }).format(Date.UTC(year!, month! - 1, day ?? 1));
+}
+
 export function sourceName(url: string): string {
   const host = new URL(url).hostname.replace(/^www\./, "");
   return host === "wikipedia.org" || host.endsWith(".wikipedia.org") ? "Wikipédia" : host;

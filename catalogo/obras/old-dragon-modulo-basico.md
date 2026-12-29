@@ -6,6 +6,7 @@ autores: [antonio-sa-neto, rafael-beltrame, fabiano-neme]
 generos: [fantasia]
 edicoes:
   - ano: 2010
+    lancamento: 2010-11-06
     idioma: pt-BR
     editora: buro
     numero: 1

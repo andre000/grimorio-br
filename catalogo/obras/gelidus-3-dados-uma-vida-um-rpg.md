@@ -6,6 +6,7 @@ autores: [tiago-alves]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-09-23
     idioma: pt-BR
     editora: jogador-solo
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [leonel-caldela, rafael-dei-svaldi]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-12-12
     idioma: pt-BR
     editora: jambo
     isbn: "9788583652120"

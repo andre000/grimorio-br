@@ -6,6 +6,7 @@ autores: [tiago-alves]
 generos: [horror, pos-apocaliptico]
 edicoes:
   - ano: 2022
+    lancamento: 2022-05
     idioma: pt-BR
     editora: jogador-solo
     notas: Só PDF.
@@ -19,6 +20,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2025
+    lancamento: 2025-02-13
     idioma: pt-BR
     editora: jogador-solo
     notas: "Impressa, com o subtítulo \"3 Dados no caminho\"."

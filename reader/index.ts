@@ -84,6 +84,12 @@ const campaignEndSchema = z.iso.date({
   error: (issue) => (issue.input === undefined ? undefined : "Use a data no formato AAAA-MM-DD. Ex.: 2027-01-12"),
 });
 
+const releaseDateMessage = "Use AAAA-MM-DD ou, sem o dia, AAAA-MM. Ex.: 2026-07-16 ou 2026-07. Se só souber o ano, deixe o campo de fora.";
+
+const releaseDateSchema = z.union([z.iso.date(), z.string().regex(monthPattern)], {
+  error: (issue) => (issue.input === undefined ? undefined : releaseDateMessage),
+});
+
 function createEditionSchema(known: KnownSlugs) {
   return z
     .strictObject({
@@ -91,6 +97,7 @@ function createEditionSchema(known: KnownSlugs) {
       .int()
       .min(firstYear, yearMessage)
       .max(lastYear, yearMessage),
+    lancamento: releaseDateSchema.optional(),
     idioma: z.string(),
     editora: referenceTo(known, "publishers"),
     numero: z.int().min(1, "O número da edição começa em 1.").optional(),
@@ -108,6 +115,14 @@ function createEditionSchema(known: KnownSlugs) {
     .refine((edition) => edition.fim_campanha === undefined || edition.em_financiamento === true, {
       message: "Use fim_campanha só junto com em_financiamento: true.",
       path: ["fim_campanha"],
+    })
+    .refine((edition) => edition.lancamento === undefined || edition.em_financiamento !== true, {
+      message: "Tire o lancamento enquanto a Edição estiver em financiamento.",
+      path: ["lancamento"],
+    })
+    .refine((edition) => edition.lancamento === undefined || edition.lancamento.startsWith(`${edition.ano}-`), {
+      message: "O ano do lancamento precisa ser igual ao ano da Edição.",
+      path: ["lancamento"],
     });
 }
 
@@ -152,6 +167,7 @@ export type WorkRef = { slug: string; title: string };
 
 export type Edition = {
   year: number;
+  releaseDate?: string;
   language: string;
   publisher: NamedRef;
   number?: number;
@@ -343,6 +359,7 @@ function parseWork(entry: Entry, workSchema: WorkSchema, names: Names): ReadResu
       notes: entry.body.trim(),
       editions: raw.edicoes.map((edition) => ({
         year: edition.ano,
+        ...(edition.lancamento !== undefined && { releaseDate: edition.lancamento }),
         language: edition.idioma,
         publisher: { slug: edition.editora, name: names.publishers[edition.editora] as string },
         ...(edition.numero !== undefined && { number: edition.numero }),

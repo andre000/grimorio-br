@@ -6,6 +6,7 @@ autores: [rafael-lange, dan-ramos, guilherme-dei-svaldi, pedro-coimbra, rafael-d
 generos: [horror, misterio]
 edicoes:
   - ano: 2022
+    lancamento: 2022-12
     idioma: pt-BR
     editora: jambo
     isbn: 978-65-88634-13-4

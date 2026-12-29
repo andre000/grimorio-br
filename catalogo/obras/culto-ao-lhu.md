@@ -6,6 +6,7 @@ autores: [rafael-wernek-soares]
 generos: [horror, misterio]
 edicoes:
   - ano: 2020
+    lancamento: 2020-11
     idioma: pt-BR
     editora: rpgworld
     onde_encontrar:
@@ -14,6 +15,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2025
+    lancamento: 2025-04-26
     idioma: pt-BR
     editora: rpgworld
     isbn: "9786501412610"

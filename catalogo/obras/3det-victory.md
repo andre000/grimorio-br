@@ -6,6 +6,7 @@ autores: [marcelo-cassaro]
 generos: [super-herois]
 edicoes:
   - ano: 2024
+    lancamento: 2024-07
     idioma: pt-BR
     editora: jambo
     isbn: 978-65-88634-82-0

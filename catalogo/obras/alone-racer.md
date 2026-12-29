@@ -5,6 +5,7 @@ sistema: alone-racer
 autores: [alon-rurik]
 edicoes:
   - ano: 2026
+    lancamento: 2026-06
     idioma: pt-BR
     editora: alon-rurik
     onde_encontrar:

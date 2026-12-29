@@ -5,6 +5,7 @@ sistema: ronin
 autores: [tiago-junges]
 edicoes:
   - ano: 2025
+    lancamento: 2025-02
     idioma: pt-BR
     editora: coisinha-verde
     onde_encontrar:

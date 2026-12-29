@@ -6,6 +6,7 @@ autores: [tiago-alves]
 generos: [ficcao-cientifica]
 edicoes:
   - ano: 2025
+    lancamento: 2025-03-19
     idioma: pt-BR
     editora: jogador-solo
     onde_encontrar:

@@ -6,6 +6,7 @@ autores: [gilson-rocha]
 generos: [fantasia, ficcao-cientifica, horror]
 edicoes:
   - ano: 2024
+    lancamento: 2024-08
     idioma: pt-BR
     editora: cantina-dos-jogos
     notas: Impresso em papel fotográfico 10x15 cm.

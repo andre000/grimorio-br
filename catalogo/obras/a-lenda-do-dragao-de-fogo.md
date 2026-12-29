@@ -6,6 +6,7 @@ autores: [nina-bichara, thiago-rosa]
 generos: [fantasia]
 edicoes:
   - ano: 2024
+    lancamento: 2024-07
     idioma: pt-BR
     editora: jambo
     notas: Edição Definitiva de Karyu Densetsu.

@@ -82,6 +82,7 @@ O texto depois do segundo `---` são as **notas** da Obra. Ele é opcional.
 | Campo | Obrigatório | Exemplo | Observação |
 |---|---|---|---|
 | `ano` | sim | `1995` | |
+| `lancamento` | não | `2026-07-16` | O dia em que a Edição saiu, no formato AAAA-MM-DD. Se só achar o mês, use AAAA-MM (`2026-07`). Se só achar o ano, deixe o campo de fora: o `ano` já basta. O ano precisa ser igual ao do campo `ano`. Não use junto com `em_financiamento: true`. É o que ordena os "Lançamentos recentes" da tela inicial. |
 | `idioma` | sim | `pt-BR` | Para português, use um código que comece com `pt`, como `pt-BR` ou `pt-PT`. |
 | `editora` | sim | `dragao-de-papel` | O nome do arquivo em `catalogo/editoras/`. |
 | `numero` | não | `2` | O número da edição: `2` para "2ª edição". Começa em 1. |

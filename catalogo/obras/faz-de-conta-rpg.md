@@ -10,6 +10,7 @@ edicoes:
     editora: neemias-de-oliveira-guimaraes
     notas: Primeira edição, impressa sob demanda.
   - ano: 2026
+    lancamento: 2026-03
     idioma: pt-BR
     editora: neemias-de-oliveira-guimaraes
     numero: 2

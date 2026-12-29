@@ -6,6 +6,7 @@ autores: [marcelo-p-augusto]
 generos: [fantasia]
 edicoes:
   - ano: 2025
+    lancamento: 2025-04-07
     idioma: pt-BR
     editora: buro
     isbn: "9786581633400"

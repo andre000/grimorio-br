@@ -6,6 +6,7 @@ autores: [guilherme-dei-svaldi, leonel-caldela, miguel-souza, rafael-lange, rafa
 generos: [horror, misterio]
 edicoes:
   - ano: 2024
+    lancamento: 2024-08
     idioma: pt-BR
     editora: jambo
     numero: 1

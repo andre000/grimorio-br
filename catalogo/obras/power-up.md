@@ -5,6 +5,7 @@ sistema: power-up
 autores: [guilherme-moraes]
 edicoes:
   - ano: 2025
+    lancamento: 2025-10
     idioma: pt-BR
     editora: retropunk
     notas: "68 páginas, brochura, miolo P&B."

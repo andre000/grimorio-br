@@ -6,6 +6,7 @@ autores: [bruno-schlatter, marcelo-cassaro, marlon-teske, tiago-orib]
 generos: [fantasia, ficcao-cientifica]
 edicoes:
   - ano: 2025
+    lancamento: 2025-08-12
     idioma: pt-BR
     editora: jambo
     numero: 1

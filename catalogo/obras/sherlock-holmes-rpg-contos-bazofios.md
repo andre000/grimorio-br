@@ -6,6 +6,7 @@ autores: [ettore-cagni]
 generos: [misterio, historico]
 edicoes:
   - ano: 2023
+    lancamento: 2023-06
     idioma: pt-BR
     editora: craftando-jogos
     onde_encontrar:

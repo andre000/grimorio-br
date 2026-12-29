@@ -6,6 +6,7 @@ autores: [rodolfo-vieira-maximiano]
 generos: [fantasia]
 edicoes:
   - ano: 2016
+    lancamento: 2016-08
     idioma: pt-BR
     editora: buro
 ---

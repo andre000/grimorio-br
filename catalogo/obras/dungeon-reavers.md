@@ -6,6 +6,7 @@ autores: [alex-damaceno]
 generos: [fantasia]
 edicoes:
   - ano: 2023
+    lancamento: 2023-12
     idioma: pt-BR
     editora: caramelo-jogos
     onde_encontrar:

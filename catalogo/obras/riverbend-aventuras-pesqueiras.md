@@ -6,6 +6,7 @@ autores: [gustavo-tertoleone, victor-amorim]
 generos: [fantasia]
 edicoes:
   - ano: 2024
+    lancamento: 2024-03
     idioma: pt-BR
     editora: caramelo-jogos
     onde_encontrar:

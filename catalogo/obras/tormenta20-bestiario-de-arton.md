@@ -6,6 +6,7 @@ autores: [rafael-dei-svaldi]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-12
     idioma: pt-BR
     editora: jambo
     numero: 1

@@ -6,6 +6,7 @@ autores: [alexandre-lancaster]
 generos: [ficcao-cientifica]
 edicoes:
   - ano: 2025
+    lancamento: 2025-05-11
     idioma: pt-BR
     editora: jambo
     isbn: 978-65-83375-88-9

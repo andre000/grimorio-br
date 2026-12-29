@@ -6,6 +6,7 @@ autores: [jonas-picholaro]
 generos: [horror]
 edicoes:
   - ano: 2021
+    lancamento: 2021-05
     idioma: pt-BR
     editora: nozes-game-studio
     onde_encontrar:
@@ -18,6 +19,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2024
+    lancamento: 2024-10
     idioma: pt-BR
     editora: nozes-game-studio
     notas: Edição de 5 anos, ampliada com Mitos de Glassmaiden, Livro de Aghma-Toth e Bestiário.

@@ -6,6 +6,7 @@ autores: [leonardo-garbossa]
 generos: [ficcao-cientifica, horror]
 edicoes:
   - ano: 2026
+    lancamento: 2026-11
     idioma: pt-BR
     editora: leonardo-garbossa
     notas: Livreto de 32 páginas.

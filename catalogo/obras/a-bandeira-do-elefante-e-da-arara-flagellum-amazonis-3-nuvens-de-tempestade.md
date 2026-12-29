@@ -6,6 +6,7 @@ autores: [christopher-kastensmidt, marco-poli-de-araujo]
 generos: [fantasia, historico, folclore-brasileiro]
 edicoes:
   - ano: 2025
+    lancamento: 2025-11
     idioma: pt-BR
     editora: avec
     isbn: "9788554472887"

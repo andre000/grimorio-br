@@ -6,6 +6,7 @@ autores: [bruno-schlatter, marcelo-cassaro, marlon-teske, miguel-souza, tiago-or
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-07-07
     idioma: pt-BR
     editora: jambo
     numero: 1

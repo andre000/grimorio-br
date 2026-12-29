@@ -10,6 +10,7 @@ edicoes:
     editora: retropunk
     numero: 1
   - ano: 2016
+    lancamento: 2016-09-10
     idioma: pt-BR
     editora: retropunk
     numero: 2

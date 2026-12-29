@@ -6,6 +6,7 @@ autores: [wallace-menezes]
 generos: [fantasia]
 edicoes:
   - ano: 2026
+    lancamento: 2026-07-15
     idioma: pt-BR
     editora: caramelo-jogos
     onde_encontrar:

@@ -14,6 +14,10 @@ _Evitar_: Produto, item, título
 Uma publicação concreta de uma Obra, com ano, editora, idioma e, quando houver, onde encontrar.
 _Evitar_: Versão, impressão, produto
 
+**Lançamento**:
+A data em que uma Edição saiu, com o dia ou só com o mês, conforme a fonte.
+_Evitar_: Pré-venda, fim da campanha, entrega prevista
+
 **Em financiamento**:
 Uma Edição cuja campanha de financiamento coletivo ainda não terminou de entregar o livro. O ano dela é o ano da campanha.
 _Evitar_: Pré-venda, lançamento, previsto

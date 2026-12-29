@@ -6,6 +6,7 @@ autores: [jorge-valpacos]
 generos: [fantasia]
 edicoes:
   - ano: 2022
+    lancamento: 2022-06-08
     idioma: pt-BR
     editora: avec
     numero: 1

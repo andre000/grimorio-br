@@ -6,6 +6,7 @@ autores: [christopher-kastensmidt, marco-poli-de-araujo]
 generos: [fantasia, historico, folclore-brasileiro]
 edicoes:
   - ano: 2021
+    lancamento: 2021-11-25
     idioma: pt-BR
     editora: devir
     isbn: "978-65-5514-065-1"

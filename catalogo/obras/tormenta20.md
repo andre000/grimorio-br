@@ -6,6 +6,7 @@ autores: [marcelo-cassaro, j-m-trevisan, leonel-caldela, guilherme-dei-svaldi, r
 generos: [fantasia]
 edicoes:
   - ano: 2020
+    lancamento: 2020-12
     idioma: pt-BR
     editora: jambo
     numero: 1

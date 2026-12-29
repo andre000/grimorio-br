@@ -6,6 +6,7 @@ autores: [jefferson-neves]
 generos: [horror]
 edicoes:
   - ano: 2023
+    lancamento: 2023-05-09
     idioma: pt-BR
     editora: lampiao-game-studio
     notas: Versão física.

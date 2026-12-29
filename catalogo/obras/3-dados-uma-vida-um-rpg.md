@@ -5,6 +5,7 @@ sistema: 3-dados-uma-vida-um-rpg
 autores: [tiago-alves]
 edicoes:
   - ano: 2019
+    lancamento: 2019-07
     idioma: pt-BR
     editora: jogador-solo
     onde_encontrar:
@@ -13,6 +14,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2022
+    lancamento: 2022-11-24
     idioma: pt-BR
     editora: jogador-solo
     numero: 3

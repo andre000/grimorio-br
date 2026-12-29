@@ -6,6 +6,7 @@ autores: [pedro-coimbra, silvia-sala]
 generos: [fantasia]
 edicoes:
   - ano: 2024
+    lancamento: 2024-05
     idioma: pt-BR
     editora: capycat
     isbn: "9786583000040"

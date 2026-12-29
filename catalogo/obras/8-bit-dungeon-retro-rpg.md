@@ -6,6 +6,7 @@ autores: [tiago-alves]
 generos: [fantasia]
 edicoes:
   - ano: 2021
+    lancamento: 2021-10
     idioma: pt-BR
     editora: jogador-solo
     notas: Só PDF.
@@ -19,6 +20,7 @@ edicoes:
         verificado_em: 2026-12-22
         estado: ok
   - ano: 2025
+    lancamento: 2025-04-19
     idioma: pt-BR
     editora: jogador-solo
     notas: Impressa.
