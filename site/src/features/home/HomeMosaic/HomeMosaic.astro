@@ -4,7 +4,9 @@ import { type ClosingCampaign, topPublishers, worksByDecade } from "../home.ts";
 import { featuredWork, weekNumber } from "../featured-work.ts";
 import CampaignAgenda from "../CampaignAgenda/CampaignAgenda.astro";
 import type { GenrePage } from "#shared/lists.ts";
-import { recentWorks } from "#shared/recent-works.ts";
+import { coverColorFor } from "#shared/cover.ts";
+import { releaseDateLabel } from "#shared/labels.ts";
+import { recentReleases } from "#shared/recent-works.ts";
 import CoverPlaceholder from "#shared/components/CoverPlaceholder/CoverPlaceholder.astro";
 import SearchForm from "#shared/components/SearchForm/SearchForm.astro";
 import styles from "./HomeMosaic.module.css";
@@ -16,13 +18,14 @@ interface Props {
   genres: GenrePage[];
   decadesWithPage: number[];
   campaigns: ClosingCampaign[];
+  today: string;
 }
 
-const { works, publishers, systemCount, genres, decadesWithPage, campaigns } = Astro.props;
+const { works, publishers, systemCount, genres, decadesWithPage, campaigns, today } = Astro.props;
 
-const recent = recentWorks(works, 4);
+const recent = recentReleases(works, today, 4);
 const firstWeek = weekNumber(new Date());
-const featuredPool = works.filter((work) => !recent.includes(work));
+const featuredPool = works.filter((work) => !recent.some((release) => release.work === work));
 const featuredWorks = Array.from({ length: 26 }, (_, index) => featuredWork(featuredPool, firstWeek + index))
   .filter((work) => work !== undefined);
 const categoryColors = ["green", "blue", "red", "yellow"];
@@ -34,11 +37,9 @@ function count(total: number, singular: string, plural: string): string {
   return `${total.toLocaleString("pt-BR")} ${total === 1 ? singular : plural}`;
 }
 
-function yearsOf(work: Work): string {
-  const years = work.editions.map((edition) => edition.year);
-  const first = Math.min(...years);
-  const last = Math.max(...years);
-  return first === last ? `${first}` : `${first}–${last}`;
+function titleSize(title: string): "short" | "medium" | "long" {
+  if (title.length > 45) return "long";
+  return title.length > 22 ? "medium" : "short";
 }
 
 function search(filter: string, value: string): string {
@@ -64,16 +65,19 @@ function search(filter: string, value: string): string {
 
   {featuredWorks.map((featured, index) => {
     const card = (
-      <a class:list={[styles.tile, styles.featured]} href={`/obras/${featured.slug}/`} data-featured style="--i: 2">
-        <span class={styles.label}>Em destaque</span>
-        <span class={styles.featuredBody}>
-          <span class={styles.featuredCover}>
-            <CoverPlaceholder slug={featured.slug} title={featured.title} category={featured.category.name} size="sm" morph />
-          </span>
-          <span>
-            <strong>{featured.title}</strong>
-            <span class={styles.small}>{featured.system.name} · {yearsOf(featured)}</span>
-          </span>
+      <a
+        class:list={[styles.tile, styles.featured]}
+        href={`/obras/${featured.slug}/`}
+        data-featured
+        data-morph={featured.slug}
+        data-color={coverColorFor(featured.slug)}
+        style="--i: 2"
+      >
+        <span class={styles.featuredBand} aria-hidden="true"></span>
+        <span class={styles.featuredText}>
+          <span class={styles.featuredLabel}>Em destaque</span>
+          <strong data-size={titleSize(featured.title)} data-morph-work-title={featured.slug}>{featured.title}</strong>
+          {featured.notes && <span class={styles.featuredNotes}>{featured.notes}</span>}
         </span>
       </a>
     );
@@ -92,7 +96,6 @@ function search(filter: string, value: string): string {
       href={`/generos/${genre.slug}/`}
       style={`--i: ${index + 3}; --span: ${12 / genres.length}`}
     >
-      <span class={styles.label}>Gênero</span>
       <strong>{genre.name}</strong>
       <span class={styles.small}>{count(genre.works.length, "obra", "obras")}</span>
     </a>
@@ -105,12 +108,12 @@ function search(filter: string, value: string): string {
         <a href="/busca/?ordem=recentes">Ver tudo</a>
       </div>
       <ul class={styles.covers}>
-        {recent.map((work) => (
+        {recent.map(({ work, releaseDate }) => (
           <li>
             <a class={styles.card} href={`/obras/${work.slug}/`}>
               <CoverPlaceholder slug={work.slug} title={work.title} category={work.category.name} morph />
               <strong data-morph-work-title={work.slug}>{work.title}</strong>
-              <span>{work.system.name} · {yearsOf(work)}</span>
+              <span>{work.system.name} · <time datetime={releaseDate}>{releaseDateLabel(releaseDate)}</time></span>
             </a>
           </li>
         ))}

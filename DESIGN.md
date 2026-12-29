@@ -193,8 +193,8 @@ Um papel creme quente com três cores de campo brasileiras saturadas e um amarel
 - **Tinta Terra** (red-ink): texto de aviso sobre papel (link quebrado, "limpar filtros"), onde o vermelho-terra não teria contraste suficiente em corpo pequeno.
 
 ### Tertiary
-- **Azul-Azulejo** (blue): exclusivamente cor de capa e fundo da marca. Não é cor de link nem de interface.
-- **Amarelo-Ipê** (yellow): os quartos de círculo do azulejo, a marca, o anel de foco (3px) e a seleção de texto. Nada mais.
+- **Azul-Azulejo** (blue): cor de capa, fundo da marca e do bloco "Sobre o acervo" da home. Não é cor de link nem de controle.
+- **Amarelo-Ipê** (yellow): os quartos de círculo do azulejo, a marca, o anel de foco (3px), a seleção de texto e, na home, o bloco do total de Obras e um canto de Gênero. Nada mais.
 
 ### Neutral
 - **Papel Creme** (paper): fundo do `body` e do cabeçalho.
@@ -207,7 +207,7 @@ Um papel creme quente com três cores de campo brasileiras saturadas e um amarel
 - **Verde-Névoa** (green-tint): só o realce de termos encontrados (`mark`) nos trechos da busca.
 
 ### Named Rules
-**The Yellow Under Glass Rule.** O amarelo (yellow) existe só no azulejo, na marca, no anel de foco e na seleção. Nunca em botão, nunca em realce de busca, nunca em texto. A raridade é o que faz o foco ser visível.
+**The Yellow Under Glass Rule.** O amarelo (yellow) existe só no azulejo, na marca, no anel de foco, na seleção e no mosaico da home, onde um único bloco (o total de Obras) é amarelo, com texto em tinta. Nunca em botão, nunca em realce de busca, nunca em texto. A raridade é o que faz o foco ser visível.
 
 **The Deterministic Cover Rule.** A cor de cada capa vem do slug da Obra por FNV-1a módulo 3 sobre [green, blue, red]; a mesma Obra tem a mesma cor em todo lugar e em todo build. Nunca escolha a cor de capa à mão.
 
@@ -297,7 +297,7 @@ Um só botão de verdade, sólido e direto.
 - **Rodapé:** campo verde-floresta, nome em Bricolage 800, texto legal em verde claro, precedido pela faixa de azulejo.
 
 ### Cover Placeholder (assinatura)
-Capa gerada em proporção 3:4: faixa de azulejo nos 30% superiores, título em Bricolage 800 (12.5cqi) ancorado embaixo, categoria em linha simples logo abaixo. Cor de campo determinística pelo slug (ver Colors). Na grade, uma Obra com alguma Edição em financiamento ganha uma fita diagonal no canto superior direito: papel creme, texto tinta em Manrope 800, costura tracejada e a sombra da tinta; tudo em `cqi`, para a fita acompanhar o tamanho da capa. Tamanhos sm (raio 0.5rem, sem sombra), md (raio 1rem) e lg (raio 1.75rem). Na grade, hover e foco levantam a capa 4px e giram -1deg em 220ms, e a faixa de azulejo corre 11% em 520ms; o toque afunda a capa para scale(0.98). A home é um mosaico de blocos numa grade de 12 colunas (busca, total de Obras, destaque, Tipos, lançamentos recentes, campanhas perto de fechar, décadas, Editoras), que entram em sequência (560ms, 45ms entre blocos) e sobem 3px no hover. A capa da grade e a capa grande da Obra têm o mesmo `view-transition-name` (`capa-<slug>`, só com a prop `morph`), então a capa cresce até a página da Obra na navegação.
+Capa gerada em proporção 3:4: faixa de azulejo nos 30% superiores, título em Bricolage 800 (12.5cqi) ancorado embaixo, categoria em linha simples logo abaixo. Cor de campo determinística pelo slug (ver Colors). Na grade, uma Obra com alguma Edição em financiamento ganha uma fita diagonal no canto superior direito: papel creme, texto tinta em Manrope 800, costura tracejada e a sombra da tinta; tudo em `cqi`, para a fita acompanhar o tamanho da capa. Tamanhos sm (raio 0.5rem, sem sombra), md (raio 1rem) e lg (raio 1.75rem). Na grade, hover e foco levantam a capa 4px e giram -1deg em 220ms, e a faixa de azulejo corre 11% em 520ms; o toque afunda a capa para scale(0.98). A home é um mosaico de blocos numa grade de 12 colunas (busca, total de Obras, destaque, Gêneros, lançamentos recentes, campanhas perto de fechar, décadas, Editoras), que entram em sequência (560ms, 45ms entre blocos) e sobem 3px no hover. A capa da grade e a capa grande da Obra têm o mesmo `view-transition-name` (`capa-<slug>`, só com a prop `morph`), então a capa cresce até a página da Obra na navegação. O bloco "Em destaque" da home é ele mesmo uma capa larga: cor de campo do slug, faixa de azulejo de 3rem, título em três tamanhos conforme o comprimento (até 3 linhas) e a nota da Obra (até 2 linhas). Ele usa o mesmo `view-transition-name` e cresce até a capa da Obra.
 
 ### Where To Find (assinatura)
 Cartão branco de raio 1.75rem com uma lista de edições em ordem de ano; cada edição tem linhas de link em grade (modalidade em Bricolage 800 à esquerda, domínio com ícone de link externo à direita, data de verificação embaixo).
@@ -341,7 +341,7 @@ Faixa decorativa de 1.5rem de altura, azulejo de 1.5rem em campo verde, sobre o 
 ### Don't:
 - **Don't** adicionar modo escuro nem fundo escuro de página.
 - **Don't** usar amarelo em botões, textos ou no realce de termos da busca; o realce é verde-névoa.
-- **Don't** usar azul como cor de link ou de interface; ele é cor de capa e de marca.
+- **Don't** usar azul como cor de link ou de controle; ele é cor de capa, de marca e do bloco "Sobre o acervo" da home.
 - **Don't** colocar eyebrow ou kicker em caixa alta acima de títulos; a categoria é uma linha simples sob o título da capa.
 - **Don't** escrever `<style>` em páginas ou layouts.
 - **Don't** usar sombra dura, preta ou sem desfoque.

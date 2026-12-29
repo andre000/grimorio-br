@@ -101,6 +101,9 @@ main:focus { outline: none; }
 ::view-transition-old(root) { animation-duration: 160ms; }
 ::view-transition-new(root) { animation-duration: 260ms; animation-delay: 60ms; }
 
+::view-transition-old(capa),
+::view-transition-new(capa) { height: 100%; object-fit: fill; }
+
 ::view-transition-old(titulo-obra) { display: none; }
 ::view-transition-old(titulo-obra):only-child { display: block; animation-duration: 160ms; }
 ::view-transition-new(titulo-obra) { animation: none; }

@@ -20,5 +20,6 @@ const today = todayInBrazil(new Date());
     genres={genrePages(catalog.works).slice(0, 4)}
     decadesWithPage={decadePages(catalog.works).map((page) => page.decade)}
     campaigns={closingCampaigns(catalog.works, today, 4)}
+    today={today}
   />
 </Base>
