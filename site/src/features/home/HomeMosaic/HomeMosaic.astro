@@ -1,6 +1,7 @@
 ---
 import type { Publisher, Work } from "#reader";
 import { type ClosingCampaign, topPublishers, worksByDecade } from "../home.ts";
+import { featuredWork, weekNumber } from "../featured-work.ts";
 import CampaignAgenda from "../CampaignAgenda/CampaignAgenda.astro";
 import type { GenrePage } from "#shared/lists.ts";
 import { recentWorks } from "#shared/recent-works.ts";
@@ -19,7 +20,11 @@ interface Props {
 
 const { works, publishers, systemCount, genres, decadesWithPage, campaigns } = Astro.props;
 
-const [featured, ...recent] = recentWorks(works, 5);
+const recent = recentWorks(works, 4);
+const firstWeek = weekNumber(new Date());
+const featuredPool = works.filter((work) => !recent.includes(work));
+const featuredWorks = Array.from({ length: 26 }, (_, index) => featuredWork(featuredPool, firstWeek + index))
+  .filter((work) => work !== undefined);
 const categoryColors = ["green", "blue", "red", "yellow"];
 const decades = worksByDecade(works);
 const maxDecade = Math.max(...decades.map((decade) => decade.total), 1);
@@ -49,7 +54,7 @@ function search(filter: string, value: string): string {
     <SearchForm variant="hero" />
   </section>
 
-  <a class:list={[styles.tile, styles.stats, !featured && styles.tall]} href="/obras/" style="--i: 1">
+  <a class:list={[styles.tile, styles.stats, featuredWorks.length === 0 && styles.tall]} href="/obras/" style="--i: 1">
     <span class={styles.bigNumber}>{works.length.toLocaleString("pt-BR")}</span>
     <span class={styles.statsText}>
       {works.length === 1 ? "obra" : "obras"} de {count(publishers.length, "editora", "editoras")} e {count(systemCount, "sistema", "sistemas")}
@@ -57,20 +62,28 @@ function search(filter: string, value: string): string {
     <span class={styles.go} aria-hidden="true">→</span>
   </a>
 
-  {featured && (
-    <a class:list={[styles.tile, styles.featured]} href={`/obras/${featured.slug}/`} style="--i: 2">
-      <span class={styles.label}>Em destaque</span>
-      <span class={styles.featuredBody}>
-        <span class={styles.featuredCover}>
-          <CoverPlaceholder slug={featured.slug} title={featured.title} category={featured.category.name} size="sm" morph />
+  {featuredWorks.map((featured, index) => {
+    const card = (
+      <a class:list={[styles.tile, styles.featured]} href={`/obras/${featured.slug}/`} data-featured style="--i: 2">
+        <span class={styles.label}>Em destaque</span>
+        <span class={styles.featuredBody}>
+          <span class={styles.featuredCover}>
+            <CoverPlaceholder slug={featured.slug} title={featured.title} category={featured.category.name} size="sm" morph />
+          </span>
+          <span>
+            <strong>{featured.title}</strong>
+            <span class={styles.small}>{featured.system.name} · {yearsOf(featured)}</span>
+          </span>
         </span>
-        <span>
-          <strong>{featured.title}</strong>
-          <span class={styles.small}>{featured.system.name} · {yearsOf(featured)}</span>
-        </span>
-      </span>
-    </a>
-  )}
+      </a>
+    );
+    return index === 0 ? card : <template data-featured-week={index}>{card}</template>;
+  })}
+  <script is:inline define:vars={{ firstWeek, weeks: featuredWorks.length }}>
+    const week = Math.floor((Date.now() / 86400000 - 3 / 24 + 3) / 7);
+    const next = document.querySelector(`[data-featured-week="${(week - firstWeek) % weeks}"]`);
+    if (next) document.querySelector("[data-featured]").replaceWith(next.content.firstElementChild);
+  </script>
 
   {genres.map((genre, index) => (
     <a
