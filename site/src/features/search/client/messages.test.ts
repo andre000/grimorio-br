@@ -7,6 +7,12 @@ describe("resultCountMessage", () => {
     expect(resultCountMessage(1, "tagmar", 0)).toBe("1 obra encontrada para “tagmar”.");
     expect(resultCountMessage(12, "rpg", 2)).toBe("12 obras encontradas para “rpg”, com 2 filtros.");
   });
+
+  it("asks about the suggested term when there is one", () => {
+    expect(resultCountMessage(0, "tormneta", 0, "Tormenta")).toBe(
+      "Nenhuma obra encontrada para “tormneta”. Você quis dizer “Tormenta”?",
+    );
+  });
 });
 
 describe("emptyHint", () => {

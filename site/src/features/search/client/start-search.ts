@@ -1,17 +1,19 @@
 import type { SearchableEntry } from "../searchable-entries.ts";
 import { find } from "./dom.ts";
 import { createFilters } from "./filters.ts";
+import { exactTitleFirst } from "./exact-title.ts";
 import { emptyHint, resultCountMessage, showResultsLabel } from "./messages.ts";
 import { announce, arrive, measure, rearrange } from "./motion.ts";
 import { loadPagefind, type FilterCounts, type Pagefind, type ResultData, type SearchResult } from "./pagefind.ts";
 import { renderEntries, renderResult } from "./results.ts";
 import { searchQuery, sortOrders } from "./search-query.ts";
+import { suggestTerm } from "./suggest-term.ts";
 
 const pageSize = 50;
 const typingDelay = 200;
 
-function loadEntries(): Promise<SearchableEntry[]> {
-  return fetch("/busca/entradas.json")
+function loadList<T>(url: string): Promise<T[]> {
+  return fetch(url)
     .then((response) => (response.ok ? response.json() : []))
     .catch(() => []);
 }
@@ -38,7 +40,7 @@ export async function startSearch(root: HTMLElement) {
     showFailure();
     return;
   }
-  const entries = await loadEntries();
+  const entries = await loadList<SearchableEntry>("/busca/entradas.json");
 
   const input = root.querySelector<HTMLInputElement>("#search-input")!;
   const sortSelect = find<HTMLSelectElement>(root, "search-sort");
@@ -48,6 +50,7 @@ export async function startSearch(root: HTMLElement) {
   const resultsList = find(root, "search-results");
   const clearButton = find<HTMLButtonElement>(root, "search-clear");
   const emptyTermButton = find<HTMLButtonElement>(root, "search-empty-term");
+  const suggestionButton = find<HTMLButtonElement>(root, "search-suggestion");
   const emptyFiltersButton = find<HTMLButtonElement>(root, "search-empty-filters");
   const moreCount = find(root, "search-more-count");
   const moreButton = find<HTMLButtonElement>(root, "search-more-button");
@@ -65,6 +68,8 @@ export async function startSearch(root: HTMLElement) {
   let shownCount = 0;
   let firstRender = true;
   let latestSearch = 0;
+  let suggestedTerm = "";
+  let words: Promise<string[]> | undefined;
 
   function updateOrder(term: string) {
     relevanceOption.disabled = !term;
@@ -85,19 +90,31 @@ export async function startSearch(root: HTMLElement) {
       ),
     ]);
     const results = search?.results ?? [];
+    const data = await loadData(results, 0);
     const countsByGroup = new Map(groupCounts);
     return {
       results,
-      data: await loadData(results, 0),
+      data: term && !sort ? exactTitleFirst(data, term) : data,
       countsFor: (groupName: string) => countsByGroup.get(groupName) ?? search?.filters,
     };
   }
 
-  function renderEmpty(term: string, filterCount: number) {
+  async function findSuggestion(term: string): Promise<string | undefined> {
+    words ??= loadList<string>("/busca/palavras.json");
+    const suggestion = suggestTerm(term, await words);
+    if (!suggestion) return undefined;
+    const search = await pagefind.search(suggestion, { filters: filters.selection() });
+    return search?.results.length ? suggestion : undefined;
+  }
+
+  function renderEmpty(term: string, filterCount: number, suggestion?: string) {
     const isEmpty = currentResults.length === 0;
     find(root, "search-empty").hidden = !isEmpty;
     clearButton.hidden = isEmpty;
     find(root, "search-empty-hint").textContent = emptyHint(term, filterCount);
+    suggestedTerm = suggestion ?? "";
+    suggestionButton.hidden = !suggestion;
+    suggestionButton.textContent = suggestion ? `Buscar por “${suggestion}”` : "";
     emptyTermButton.hidden = !term;
     emptyFiltersButton.hidden = filterCount === 0;
     find(root, "search-empty-actions").hidden = !term && filterCount === 0;
@@ -131,8 +148,10 @@ export async function startSearch(root: HTMLElement) {
     updateOrder(term);
 
     let found: Awaited<ReturnType<typeof fetchResults>>;
+    let suggestion: string | undefined;
     try {
       found = await fetchResults(term || null);
+      if (term && found.results.length === 0) suggestion = await findSuggestion(term);
     } catch {
       if (searchId === latestSearch) showFailure();
       return;
@@ -142,12 +161,12 @@ export async function startSearch(root: HTMLElement) {
     currentResults = found.results;
     shownCount = found.data.length;
     loader.hidden = true;
-    announce(message, resultCountMessage(currentResults.length, term, filterCount));
+    announce(message, resultCountMessage(currentResults.length, term, filterCount, suggestion));
     showResultsButton.textContent = showResultsLabel(currentResults.length);
     filters.updateCounts(found.countsFor);
     filters.renderActive();
     if (removedIndex !== undefined) focusActiveFilter(removedIndex);
-    renderEmpty(term, filterCount);
+    renderEmpty(term, filterCount, suggestion);
     renderResults(found.data);
     renderEntries(root, entries, term);
     updateMore();
@@ -185,6 +204,11 @@ export async function startSearch(root: HTMLElement) {
 
   clearButton.addEventListener("click", clearFilters);
   emptyFiltersButton.addEventListener("click", clearFilters);
+  suggestionButton.addEventListener("click", () => {
+    input.value = suggestedTerm;
+    void runSearch();
+    input.focus();
+  });
   emptyTermButton.addEventListener("click", () => {
     input.value = "";
     void runSearch();

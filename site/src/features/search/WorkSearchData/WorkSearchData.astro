@@ -29,6 +29,7 @@ const meta = [
   `cover:${coverColorFor(work.slug)}`,
   `years:${firstYear === latestYear ? firstYear : `${firstYear}–${latestYear}`}`,
   `authors:${work.authors.map((author) => author.name).join(", ")}`,
+  `publishers:${[...new Set(work.editions.map((edition) => edition.publisher.name))].join(", ")}`,
 ];
 
 const sorts = [

@@ -2,7 +2,7 @@ function filterCountPhrase(count: number): string {
   return count === 1 ? "1 filtro" : `${count} filtros`;
 }
 
-export function resultCountMessage(count: number, term: string, filterCount: number): string {
+export function resultCountMessage(count: number, term: string, filterCount: number, suggestion?: string): string {
   const found =
     count === 0
       ? "Nenhuma obra encontrada"
@@ -11,7 +11,8 @@ export function resultCountMessage(count: number, term: string, filterCount: num
         : `${count.toLocaleString("pt-BR")} obras encontradas`;
   const forTerm = term ? ` para “${term}”` : "";
   const withFilters = filterCount > 0 ? `, com ${filterCountPhrase(filterCount)}` : "";
-  return `${found}${forTerm}${withFilters}.`;
+  const question = suggestion ? ` Você quis dizer “${suggestion}”?` : "";
+  return `${found}${forTerm}${withFilters}.${question}`;
 }
 
 export function emptyHint(term: string, filterCount: number): string {
